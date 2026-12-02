@@ -1,0 +1,62 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.1 (hand-written fixture in Overpass JSON shape)",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-30T20:00:00Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 123456789,
+      "lat": 53.5522,
+      "lon": 9.9931,
+      "tags": {
+        "name": "Bäckerei Nord",
+        "craft": "bakery",
+        "shop": "bakery",
+        "contact:website": "https://www.baeckerei-nord.example",
+        "contact:phone": "+49 40 123456",
+        "contact:email": "info@baeckerei-nord.example",
+        "addr:street": "Mönckebergstraße",
+        "addr:housenumber": "7",
+        "addr:postcode": "20095",
+        "addr:city": "Hamburg"
+      }
+    },
+    {
+      "type": "way",
+      "id": 987654321,
+      "center": { "lat": 53.5498, "lon": 9.9972 },
+      "nodes": [1, 2, 3, 4, 1],
+      "tags": {
+        "name": "Kanzlei Elbblick",
+        "office": "lawyer",
+        "website": "https://elbblick.example",
+        "phone": "+49 40 987654"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 555000,
+      "center": { "lat": 53.5531, "lon": 9.9890 },
+      "tags": {
+        "name": "Praxis am Hafen",
+        "amenity": "doctors",
+        "healthcare": "doctor"
+      }
+    },
+    {
+      "type": "node",
+      "id": 42,
+      "lat": 53.55,
+      "lon": 9.99,
+      "tags": { "office": "company" }
+    },
+    {
+      "type": "way",
+      "id": 43,
+      "tags": { "name": "Ohne Koordinaten", "office": "company" }
+    }
+  ]
+}

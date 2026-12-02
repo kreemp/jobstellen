@@ -1,0 +1,661 @@
+/// Shared immutable domain models. Plain Dart, no code generation.
+/// Enums serialize by `.name`, DateTime as ISO-8601 strings.
+library;
+
+enum VacancyType { ausbildung, praktikum }
+
+enum TypeFilter { ausbildung, praktikum, both }
+
+enum SourceKind { ba, arbeitnow, osm }
+
+enum SortMode { rating, distance, date }
+
+enum ContactKind { email, phone, person, website }
+
+enum ContactSource { vacancyText, osm, website, wikidata }
+
+enum ScoreComponent { hiring, pay, perspective, transparency, freshness, known }
+
+T _enumByName<T extends Enum>(List<T> values, Object? name) =>
+    values.byName(name as String);
+
+DateTime? _date(Object? v) => v == null ? null : DateTime.parse(v as String);
+
+double? _double(Object? v) => (v as num?)?.toDouble();
+
+class Contact {
+  const Contact({
+    required this.kind,
+    required this.value,
+    this.label,
+    required this.source,
+  });
+
+  final ContactKind kind;
+  final String value;
+  final String? label;
+  final ContactSource source;
+
+  /// Emails: trimmed and lowercased. Phones: digits and a leading plus only.
+  /// Others: trimmed.
+  String get normalizedValue {
+    final v = value.trim();
+    switch (kind) {
+      case ContactKind.email:
+        return v.toLowerCase();
+      case ContactKind.phone:
+        final digits = v.replaceAll(RegExp(r'[^0-9]'), '');
+        return v.startsWith('+') ? '+$digits' : digits;
+      case ContactKind.person:
+      case ContactKind.website:
+        return v;
+    }
+  }
+
+  Contact copyWith({
+    ContactKind? kind,
+    String? value,
+    String? label,
+    ContactSource? source,
+  }) => Contact(
+    kind: kind ?? this.kind,
+    value: value ?? this.value,
+    label: label ?? this.label,
+    source: source ?? this.source,
+  );
+
+  Map<String, dynamic> toJson() => {
+    'kind': kind.name,
+    'value': value,
+    'label': label,
+    'source': source.name,
+  };
+
+  factory Contact.fromJson(Map<String, dynamic> j) => Contact(
+    kind: _enumByName(ContactKind.values, j['kind']),
+    value: j['value'] as String,
+    label: j['label'] as String?,
+    source: _enumByName(ContactSource.values, j['source']),
+  );
+
+  @override
+  bool operator ==(Object other) =>
+      other is Contact &&
+      other.kind == kind &&
+      other.normalizedValue == normalizedValue;
+
+  @override
+  int get hashCode => Object.hash(kind, normalizedValue);
+}
+
+class CityPoint {
+  const CityPoint({
+    required this.name,
+    this.plz,
+    this.state,
+    required this.lat,
+    required this.lon,
+  });
+
+  final String name;
+  final String? plz;
+  final String? state;
+  final double lat;
+  final double lon;
+
+  CityPoint copyWith({
+    String? name,
+    String? plz,
+    String? state,
+    double? lat,
+    double? lon,
+  }) => CityPoint(
+    name: name ?? this.name,
+    plz: plz ?? this.plz,
+    state: state ?? this.state,
+    lat: lat ?? this.lat,
+    lon: lon ?? this.lon,
+  );
+
+  Map<String, dynamic> toJson() => {
+    'name': name,
+    'plz': plz,
+    'state': state,
+    'lat': lat,
+    'lon': lon,
+  };
+
+  factory CityPoint.fromJson(Map<String, dynamic> j) => CityPoint(
+    name: j['name'] as String,
+    plz: j['plz'] as String?,
+    state: j['state'] as String?,
+    lat: (j['lat'] as num).toDouble(),
+    lon: (j['lon'] as num).toDouble(),
+  );
+}
+
+class Vacancy {
+  const Vacancy({
+    required this.refId,
+    required this.source,
+    required this.type,
+    required this.title,
+    this.profession,
+    required this.companyName,
+    this.companyKey,
+    this.lat,
+    this.lon,
+    this.address,
+    this.distanceKm,
+    this.publishedAt,
+    this.startDate,
+    this.payGiven = false,
+    this.isTemp = false,
+    this.isPrivateAgency = false,
+    required this.url,
+    this.description,
+    this.detailsLoaded = false,
+  });
+
+  final String refId;
+  final SourceKind source;
+  final VacancyType type;
+  final String title;
+  final String? profession;
+  final String companyName;
+  final String? companyKey;
+  final double? lat;
+  final double? lon;
+  final String? address;
+  final double? distanceKm;
+  final DateTime? publishedAt;
+  final DateTime? startDate;
+  final bool payGiven;
+  final bool isTemp;
+  final bool isPrivateAgency;
+  final String url;
+  final String? description;
+  final bool detailsLoaded;
+
+  Vacancy copyWith({
+    String? refId,
+    SourceKind? source,
+    VacancyType? type,
+    String? title,
+    String? profession,
+    String? companyName,
+    String? companyKey,
+    double? lat,
+    double? lon,
+    String? address,
+    double? distanceKm,
+    DateTime? publishedAt,
+    DateTime? startDate,
+    bool? payGiven,
+    bool? isTemp,
+    bool? isPrivateAgency,
+    String? url,
+    String? description,
+    bool? detailsLoaded,
+  }) => Vacancy(
+    refId: refId ?? this.refId,
+    source: source ?? this.source,
+    type: type ?? this.type,
+    title: title ?? this.title,
+    profession: profession ?? this.profession,
+    companyName: companyName ?? this.companyName,
+    companyKey: companyKey ?? this.companyKey,
+    lat: lat ?? this.lat,
+    lon: lon ?? this.lon,
+    address: address ?? this.address,
+    distanceKm: distanceKm ?? this.distanceKm,
+    publishedAt: publishedAt ?? this.publishedAt,
+    startDate: startDate ?? this.startDate,
+    payGiven: payGiven ?? this.payGiven,
+    isTemp: isTemp ?? this.isTemp,
+    isPrivateAgency: isPrivateAgency ?? this.isPrivateAgency,
+    url: url ?? this.url,
+    description: description ?? this.description,
+    detailsLoaded: detailsLoaded ?? this.detailsLoaded,
+  );
+
+  Map<String, dynamic> toJson() => {
+    'refId': refId,
+    'source': source.name,
+    'type': type.name,
+    'title': title,
+    'profession': profession,
+    'companyName': companyName,
+    'companyKey': companyKey,
+    'lat': lat,
+    'lon': lon,
+    'address': address,
+    'distanceKm': distanceKm,
+    'publishedAt': publishedAt?.toIso8601String(),
+    'startDate': startDate?.toIso8601String(),
+    'payGiven': payGiven,
+    'isTemp': isTemp,
+    'isPrivateAgency': isPrivateAgency,
+    'url': url,
+    'description': description,
+    'detailsLoaded': detailsLoaded,
+  };
+
+  factory Vacancy.fromJson(Map<String, dynamic> j) => Vacancy(
+    refId: j['refId'] as String,
+    source: _enumByName(SourceKind.values, j['source']),
+    type: _enumByName(VacancyType.values, j['type']),
+    title: j['title'] as String,
+    profession: j['profession'] as String?,
+    companyName: j['companyName'] as String,
+    companyKey: j['companyKey'] as String?,
+    lat: _double(j['lat']),
+    lon: _double(j['lon']),
+    address: j['address'] as String?,
+    distanceKm: _double(j['distanceKm']),
+    publishedAt: _date(j['publishedAt']),
+    startDate: _date(j['startDate']),
+    payGiven: j['payGiven'] as bool? ?? false,
+    isTemp: j['isTemp'] as bool? ?? false,
+    isPrivateAgency: j['isPrivateAgency'] as bool? ?? false,
+    url: j['url'] as String,
+    description: j['description'] as String?,
+    detailsLoaded: j['detailsLoaded'] as bool? ?? false,
+  );
+}
+
+class OsmTagFilter {
+  const OsmTagFilter({required this.key, required this.values});
+
+  final String key;
+  final List<String> values;
+
+  OsmTagFilter copyWith({String? key, List<String>? values}) =>
+      OsmTagFilter(key: key ?? this.key, values: values ?? this.values);
+
+  Map<String, dynamic> toJson() => {'key': key, 'values': values};
+
+  factory OsmTagFilter.fromJson(Map<String, dynamic> j) => OsmTagFilter(
+    key: j['key'] as String,
+    values: (j['values'] as List).cast<String>(),
+  );
+}
+
+class OsmPlace {
+  const OsmPlace({
+    required this.id,
+    required this.name,
+    required this.lat,
+    required this.lon,
+    this.website,
+    this.phone,
+    this.email,
+    this.address,
+    this.categoryKey,
+  });
+
+  final String id;
+  final String name;
+  final double lat;
+  final double lon;
+  final String? website;
+  final String? phone;
+  final String? email;
+  final String? address;
+
+  /// For example `craft:bakery`.
+  final String? categoryKey;
+
+  OsmPlace copyWith({
+    String? id,
+    String? name,
+    double? lat,
+    double? lon,
+    String? website,
+    String? phone,
+    String? email,
+    String? address,
+    String? categoryKey,
+  }) => OsmPlace(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    lat: lat ?? this.lat,
+    lon: lon ?? this.lon,
+    website: website ?? this.website,
+    phone: phone ?? this.phone,
+    email: email ?? this.email,
+    address: address ?? this.address,
+    categoryKey: categoryKey ?? this.categoryKey,
+  );
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name,
+    'lat': lat,
+    'lon': lon,
+    'website': website,
+    'phone': phone,
+    'email': email,
+    'address': address,
+    'categoryKey': categoryKey,
+  };
+
+  factory OsmPlace.fromJson(Map<String, dynamic> j) => OsmPlace(
+    id: j['id'] as String,
+    name: j['name'] as String,
+    lat: (j['lat'] as num).toDouble(),
+    lon: (j['lon'] as num).toDouble(),
+    website: j['website'] as String?,
+    phone: j['phone'] as String?,
+    email: j['email'] as String?,
+    address: j['address'] as String?,
+    categoryKey: j['categoryKey'] as String?,
+  );
+}
+
+class ScoreResult {
+  const ScoreResult({
+    required this.total,
+    required this.parts,
+    required this.applicable,
+    required this.refined,
+  });
+
+  final int total;
+  final Map<ScoreComponent, int> parts;
+  final Set<ScoreComponent> applicable;
+  final bool refined;
+
+  /// 0-5 stars in steps of 0.5.
+  double get stars => (total / 20 * 2).round() / 2;
+
+  ScoreResult copyWith({
+    int? total,
+    Map<ScoreComponent, int>? parts,
+    Set<ScoreComponent>? applicable,
+    bool? refined,
+  }) => ScoreResult(
+    total: total ?? this.total,
+    parts: parts ?? this.parts,
+    applicable: applicable ?? this.applicable,
+    refined: refined ?? this.refined,
+  );
+
+  Map<String, dynamic> toJson() => {
+    'total': total,
+    'parts': {for (final e in parts.entries) e.key.name: e.value},
+    'applicable': [for (final c in applicable) c.name],
+    'refined': refined,
+  };
+
+  factory ScoreResult.fromJson(Map<String, dynamic> j) => ScoreResult(
+    total: j['total'] as int,
+    parts: {
+      for (final e in (j['parts'] as Map).entries)
+        _enumByName(ScoreComponent.values, e.key): e.value as int,
+    },
+    applicable: {
+      for (final n in j['applicable'] as List)
+        _enumByName(ScoreComponent.values, n),
+    },
+    refined: j['refined'] as bool,
+  );
+}
+
+class Insight {
+  const Insight({
+    required this.key,
+    required this.positive,
+    required this.count,
+    required this.total,
+  });
+
+  final String key;
+  final bool positive;
+  final int count;
+  final int total;
+
+  Insight copyWith({String? key, bool? positive, int? count, int? total}) =>
+      Insight(
+        key: key ?? this.key,
+        positive: positive ?? this.positive,
+        count: count ?? this.count,
+        total: total ?? this.total,
+      );
+
+  Map<String, dynamic> toJson() => {
+    'key': key,
+    'positive': positive,
+    'count': count,
+    'total': total,
+  };
+
+  factory Insight.fromJson(Map<String, dynamic> j) => Insight(
+    key: j['key'] as String,
+    positive: j['positive'] as bool,
+    count: j['count'] as int,
+    total: j['total'] as int,
+  );
+}
+
+class CompanyInfo {
+  const CompanyInfo({
+    required this.wikidataId,
+    this.description,
+    this.industry,
+    this.employees,
+    this.website,
+    this.summary,
+  });
+
+  final String wikidataId;
+  final String? description;
+  final String? industry;
+  final int? employees;
+  final String? website;
+  final String? summary;
+
+  CompanyInfo copyWith({
+    String? wikidataId,
+    String? description,
+    String? industry,
+    int? employees,
+    String? website,
+    String? summary,
+  }) => CompanyInfo(
+    wikidataId: wikidataId ?? this.wikidataId,
+    description: description ?? this.description,
+    industry: industry ?? this.industry,
+    employees: employees ?? this.employees,
+    website: website ?? this.website,
+    summary: summary ?? this.summary,
+  );
+
+  Map<String, dynamic> toJson() => {
+    'wikidataId': wikidataId,
+    'description': description,
+    'industry': industry,
+    'employees': employees,
+    'website': website,
+    'summary': summary,
+  };
+
+  factory CompanyInfo.fromJson(Map<String, dynamic> j) => CompanyInfo(
+    wikidataId: j['wikidataId'] as String,
+    description: j['description'] as String?,
+    industry: j['industry'] as String?,
+    employees: (j['employees'] as num?)?.toInt(),
+    website: j['website'] as String?,
+    summary: j['summary'] as String?,
+  );
+}
+
+class Company {
+  const Company({
+    required this.id,
+    required this.name,
+    this.lat,
+    this.lon,
+    this.address,
+    this.distanceKm,
+    this.website,
+    this.categoryKey,
+    this.vacancies = const [],
+    this.contacts = const [],
+    this.sources = const {},
+    this.info,
+    this.score,
+    this.insights = const [],
+  });
+
+  final String id;
+  final String name;
+  final double? lat;
+  final double? lon;
+  final String? address;
+  final double? distanceKm;
+  final String? website;
+  final String? categoryKey;
+  final List<Vacancy> vacancies;
+  final List<Contact> contacts;
+  final Set<SourceKind> sources;
+  final CompanyInfo? info;
+  final ScoreResult? score;
+  final List<Insight> insights;
+
+  bool get hasVacancies => vacancies.isNotEmpty;
+
+  Company copyWith({
+    String? id,
+    String? name,
+    double? lat,
+    double? lon,
+    String? address,
+    double? distanceKm,
+    String? website,
+    String? categoryKey,
+    List<Vacancy>? vacancies,
+    List<Contact>? contacts,
+    Set<SourceKind>? sources,
+    CompanyInfo? info,
+    ScoreResult? score,
+    List<Insight>? insights,
+  }) => Company(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    lat: lat ?? this.lat,
+    lon: lon ?? this.lon,
+    address: address ?? this.address,
+    distanceKm: distanceKm ?? this.distanceKm,
+    website: website ?? this.website,
+    categoryKey: categoryKey ?? this.categoryKey,
+    vacancies: vacancies ?? this.vacancies,
+    contacts: contacts ?? this.contacts,
+    sources: sources ?? this.sources,
+    info: info ?? this.info,
+    score: score ?? this.score,
+    insights: insights ?? this.insights,
+  );
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name,
+    'lat': lat,
+    'lon': lon,
+    'address': address,
+    'distanceKm': distanceKm,
+    'website': website,
+    'categoryKey': categoryKey,
+    'vacancies': [for (final v in vacancies) v.toJson()],
+    'contacts': [for (final c in contacts) c.toJson()],
+    'sources': [for (final s in sources) s.name],
+    'info': info?.toJson(),
+    'score': score?.toJson(),
+    'insights': [for (final i in insights) i.toJson()],
+  };
+
+  factory Company.fromJson(Map<String, dynamic> j) => Company(
+    id: j['id'] as String,
+    name: j['name'] as String,
+    lat: _double(j['lat']),
+    lon: _double(j['lon']),
+    address: j['address'] as String?,
+    distanceKm: _double(j['distanceKm']),
+    website: j['website'] as String?,
+    categoryKey: j['categoryKey'] as String?,
+    vacancies: [
+      for (final v in (j['vacancies'] as List? ?? const []))
+        Vacancy.fromJson(v as Map<String, dynamic>),
+    ],
+    contacts: [
+      for (final c in (j['contacts'] as List? ?? const []))
+        Contact.fromJson(c as Map<String, dynamic>),
+    ],
+    sources: {
+      for (final s in (j['sources'] as List? ?? const []))
+        _enumByName(SourceKind.values, s),
+    },
+    info: j['info'] == null
+        ? null
+        : CompanyInfo.fromJson(j['info'] as Map<String, dynamic>),
+    score: j['score'] == null
+        ? null
+        : ScoreResult.fromJson(j['score'] as Map<String, dynamic>),
+    insights: [
+      for (final i in (j['insights'] as List? ?? const []))
+        Insight.fromJson(i as Map<String, dynamic>),
+    ],
+  );
+}
+
+class SearchQuery {
+  const SearchQuery({
+    this.keyword,
+    this.professionId,
+    required this.city,
+    required this.radiusKm,
+    required this.types,
+    required this.includeInitiative,
+  });
+
+  final String? keyword;
+  final String? professionId;
+  final CityPoint city;
+  final int radiusKm;
+  final TypeFilter types;
+  final bool includeInitiative;
+
+  SearchQuery copyWith({
+    String? keyword,
+    String? professionId,
+    CityPoint? city,
+    int? radiusKm,
+    TypeFilter? types,
+    bool? includeInitiative,
+  }) => SearchQuery(
+    keyword: keyword ?? this.keyword,
+    professionId: professionId ?? this.professionId,
+    city: city ?? this.city,
+    radiusKm: radiusKm ?? this.radiusKm,
+    types: types ?? this.types,
+    includeInitiative: includeInitiative ?? this.includeInitiative,
+  );
+
+  Map<String, dynamic> toJson() => {
+    'keyword': keyword,
+    'professionId': professionId,
+    'city': city.toJson(),
+    'radiusKm': radiusKm,
+    'types': types.name,
+    'includeInitiative': includeInitiative,
+  };
+
+  factory SearchQuery.fromJson(Map<String, dynamic> j) => SearchQuery(
+    keyword: j['keyword'] as String?,
+    professionId: j['professionId'] as String?,
+    city: CityPoint.fromJson(j['city'] as Map<String, dynamic>),
+    radiusKm: j['radiusKm'] as int,
+    types: _enumByName(TypeFilter.values, j['types']),
+    includeInitiative: j['includeInitiative'] as bool,
+  );
+}

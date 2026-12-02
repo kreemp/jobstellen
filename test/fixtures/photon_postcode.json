@@ -1,0 +1,33 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "R",
+    "osm_id": 1103658,
+    "osm_key": "place",
+    "osm_value": "postcode",
+    "type": "other",
+    "name": "20095",
+    "district": "Altstadt",
+    "city": "Hamburg",
+    "country": "Deutschland",
+    "countrycode": "DE",
+    "extent": [
+     9.991343,
+     53.5569902,
+     10.0089277,
+     53.5457261
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.000386358356476,
+     53.55142448955261
+    ]
+   }
+  }
+ ]
+}

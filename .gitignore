@@ -1,0 +1,25 @@
+# project
+.superpowers/
+dist/
+android/keystore/
+android/key.properties
+*.jks
+flutter_*.log
+
+# Flutter/Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+*.iml
+.idea/
+.vscode/
+**/android/.gradle
+**/android/local.properties
+**/android/**/GeneratedPluginRegistrant.java
+**/windows/flutter/ephemeral/
+**/android/app/debug
+**/android/app/profile
+**/android/app/release

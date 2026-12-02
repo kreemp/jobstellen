@@ -1,0 +1,498 @@
+{
+  "@@locale": "ru",
+  "appTitle": "Jobstellen",
+  "@appTitle": {
+    "description": "App name; not translated"
+  },
+  "navSearch": "Поиск",
+  "@navSearch": {
+    "description": "Navigation tab"
+  },
+  "navFavorites": "Избранное",
+  "@navFavorites": {
+    "description": "Navigation tab"
+  },
+  "navSettings": "Настройки",
+  "@navSettings": {
+    "description": "Navigation tab"
+  },
+  "placeholderNote": "Этот экран ещё в работе.",
+  "@placeholderNote": {
+    "description": "Temporary placeholder screens"
+  },
+  "actionRetry": "Повторить",
+  "actionCancel": "Отмена",
+  "actionClose": "Закрыть",
+  "actionCopy": "Копировать",
+  "actionCopied": "Скопировано",
+  "@actionCopied": {
+    "description": "Snackbar after copying"
+  },
+  "actionUndo": "Отменить",
+  "actionDelete": "Удалить",
+  "actionSave": "Сохранить",
+  "actionShowMore": "Показать больше",
+  "actionShowLess": "Свернуть",
+  "actionOpenWebsite": "Открыть сайт",
+  "noData": "Нет данных",
+  "linkOpenFailed": "Не удалось открыть ссылку",
+  "searchTitle": "Ausbildung и практика рядом",
+  "@searchTitle": {
+    "description": "Search screen heading"
+  },
+  "searchProfessionLabel": "Желаемая вакансия или профессия",
+  "searchProfessionHint": "Например, Koch или повар",
+  "searchProfessionHelper": "Можно оставить пустым, тогда покажем всё",
+  "searchRecentQuery": "Недавний запрос",
+  "@searchRecentQuery": {
+    "description": "Marks a recent query in suggestions"
+  },
+  "searchCityLabel": "Город или PLZ",
+  "searchCityHint": "Hamburg или 20095",
+  "searchCityNotFound": "Город не найден. Проверьте написание или введите PLZ.",
+  "searchCityError": "Не удалось загрузить подсказки городов.",
+  "searchMyLocation": "Моё местоположение",
+  "searchLocating": "Определяем местоположение…",
+  "searchLocationFailed": "Не удалось определить местоположение.",
+  "searchRadiusLabel": "Радиус",
+  "radiusKm": "{km} км",
+  "@radiusKm": {
+    "description": "Search radius in kilometres",
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "distanceKm": "{distance} км",
+  "@distanceKm": {
+    "description": "Distance, already formatted with locale decimals",
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "searchTypeLabel": "Тип места",
+  "typeAusbildung": "Ausbildung",
+  "typePraktikum": "Praktikum",
+  "typeBoth": "Оба",
+  "searchIncludeInitiative": "Компании без вакансий",
+  "searchIncludeInitiativeHint": "Для инициативной заявки (Initiativbewerbung)",
+  "searchSubmit": "Найти",
+  "searchNeedCity": "Сначала выберите город",
+  "searchRecentCities": "Недавние города",
+  "searchSubtitle": "Вакансии Bundesagentur für Arbeit и Arbeitnow, а также компании рядом из OpenStreetMap",
+  "@searchSubtitle": {
+    "description": "Line under the search screen heading"
+  },
+  "searchProfessionQueryAs": "В запрос уйдёт: {query}",
+  "@searchProfessionQueryAs": {
+    "description": "Helper under the profession field when the German search term differs from the shown label",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "actionClear": "Очистить",
+  "@actionClear": {
+    "description": "Tooltip of the button that clears a text field"
+  },
+  "resultsTitle": "Результаты",
+  "resultsAnyProfession": "Все профессии",
+  "@resultsAnyProfession": {
+    "description": "Header when no profession was entered"
+  },
+  "resultsCount": "{count, plural, one{{count} компания} few{{count} компании} many{{count} компаний} other{{count} компании}}",
+  "@resultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsNoSearch": "Выберите город на вкладке «Поиск», и здесь появятся компании.",
+  "resultsLoading": "Ищем компании…",
+  "@resultsLoading": {
+    "description": "Shown above the skeleton cards while a search runs"
+  },
+  "sortLabel": "Сортировка",
+  "sortRating": "По рейтингу",
+  "sortDistance": "По расстоянию",
+  "sortDate": "По дате",
+  "viewList": "Список",
+  "viewMap": "Карта",
+  "mapNoCoords": "{count} без координат",
+  "@mapNoCoords": {
+    "description": "Chip on the map: companies that cannot be placed",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "initiativeTitle": "Инициативная заявка",
+  "@initiativeTitle": {
+    "description": "Badge and section title for companies without vacancies"
+  },
+  "initiativeHeader": "Инициативная заявка ({count})",
+  "@initiativeHeader": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "initiativeExplain": "Вакансий сейчас нет, но можно отправить инициативную заявку.",
+  "initiativeUnmatched": "Не подобрано по профессии, показаны все компании рядом",
+  "initiativeSearching": "Ищем компании поблизости…",
+  "loadMore": "Загрузить ещё",
+  "loadMoreFailed": "Не удалось загрузить ещё. Попробуйте снова.",
+  "vacancyCountAusbildung": "{count} Ausbildung",
+  "@vacancyCountAusbildung": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vacancyCountPraktikum": "{count} Praktikum",
+  "@vacancyCountPraktikum": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "emptyResultsTitle": "Ничего не найдено",
+  "emptyResultsBody": "Увеличьте радиус или уберите профессию из запроса.",
+  "emptyResultsAction": "Изменить поиск",
+  "searchFailedTitle": "Поиск не удался",
+  "searchFailedBody": "Ни один источник не ответил. Проверьте подключение к интернету.",
+  "sourceBa": "Bundesagentur für Arbeit",
+  "sourceArbeitnow": "Arbeitnow",
+  "sourceOsm": "OpenStreetMap",
+  "sourceFailedBa": "Вакансии Bundesagentur für Arbeit сейчас недоступны.",
+  "sourceFailedArbeitnow": "Вакансии Arbeitnow сейчас недоступны.",
+  "sourceFailedOsm": "Компании без вакансий временно недоступны.",
+  "mapAttribution": "© OpenStreetMap",
+  "mapMissingCoordinates": "{count, plural, one{{count} компания без координат не показана} few{{count} компании без координат не показаны} many{{count} компаний без координат не показаны} other{{count} компании без координат не показаны}}",
+  "@mapMissingCoordinates": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ratingCaption": "Оценка по открытым данным",
+  "ratingPreliminary": "предварительная",
+  "@ratingPreliminary": {
+    "description": "Shown next to a rating computed from list data only"
+  },
+  "ratingValue": "{value} из 5",
+  "@ratingValue": {
+    "description": "Star rating, value already formatted",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "ratingWhy": "Почему такая оценка",
+  "ratingFewerData": "Мало данных: учтены только прозрачность и известность.",
+  "ratingPoints": "{points} из {max}",
+  "@ratingPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ratingNotApplicable": "не учитывается",
+  "score_hiring": "Активность найма",
+  "score_pay": "Оплата",
+  "score_perspective": "Перспектива",
+  "score_transparency": "Прозрачность",
+  "score_freshness": "Свежесть",
+  "score_known": "Известность",
+  "companyAbout": "О компании",
+  "companyEmployees": "Сотрудников: {count}",
+  "@companyEmployees": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "companyIndustry": "Отрасль",
+  "companyVacancies": "Вакансии ({count})",
+  "@companyVacancies": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companyPros": "Плюсы",
+  "companyCons": "Минусы",
+  "insightCount": "{count} из {total}",
+  "@insightCount": {
+    "description": "For example: Zeitarbeit, 1 of 3 vacancies",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "companyContacts": "Контакты",
+  "contactsNone": "Контакты не найдены",
+  "contactCall": "Позвонить",
+  "contactWrite": "Написать",
+  "contactWebsite": "Сайт",
+  "contactSourceVacancy": "из текста вакансии",
+  "contactSourceOsm": "из OpenStreetMap",
+  "contactSourceWebsite": "с сайта компании",
+  "contactSourceWikidata": "из Wikidata",
+  "openVacancyBa": "На arbeitsagentur.de",
+  "openVacancy": "Открыть вакансию",
+  "contactVacancy": "Вакансия",
+  "contactAddress": "Адрес",
+  "actionBack": "Назад",
+  "companyAttributionWikipedia": "Текст: Wikipedia (CC BY-SA 4.0) · данные: Wikidata",
+  "companyAttributionWikidata": "Данные: Wikidata",
+  "vacancyPublished": "Опубликовано {date}",
+  "@vacancyPublished": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "vacancyStart": "Начало: {date}",
+  "@vacancyStart": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "vacancyShowDescription": "Показать описание",
+  "vacancyHideDescription": "Скрыть описание",
+  "vacancyOriginalText": "Текст вакансии на немецком, как в оригинале.",
+  "companyLoadingDetails": "Загружаем подробности…",
+  "companyNotFound": "Компания не найдена. Повторите поиск.",
+  "companyDetailsFailed": "Не удалось загрузить подробности. Показаны данные из списка.",
+  "favoriteAdd": "В избранное",
+  "favoriteRemove": "Убрать из избранного",
+  "favoriteAdded": "Добавлено в избранное",
+  "favoritesTitle": "Избранное",
+  "favoritesEmptyTitle": "Пока пусто",
+  "favoritesEmptyBody": "Нажмите ♡ на странице компании, чтобы сохранить её здесь.",
+  "favoritesRefreshing": "Обновляем устаревшие данные…",
+  "statusLabel": "Статус",
+  "statusInterested": "Интересно",
+  "statusApplied": "Отправил",
+  "statusInterview": "Собеседование",
+  "statusAccepted": "Принят",
+  "statusRejected": "Отказ",
+  "statusChangedOn": "Статус изменён {date}",
+  "@statusChangedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "favoriteNote": "Заметка",
+  "favoriteNoteHint": "Например, кому вы писали и когда напомнить о себе",
+  "favoriteRemoved": "Удалено из избранного: {name}",
+  "@favoriteRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTitle": "Настройки",
+  "settingsLanguage": "Язык",
+  "settingsLanguageSystem": "Как в системе",
+  "languageRussian": "Русский",
+  "@languageRussian": {
+    "description": "Language name in its own language"
+  },
+  "languageGerman": "Deutsch",
+  "@languageGerman": {
+    "description": "Language name in its own language"
+  },
+  "settingsTheme": "Тема",
+  "themeSystem": "Как в системе",
+  "themeLight": "Светлая",
+  "themeDark": "Тёмная",
+  "settingsReduceMotion": "Меньше анимаций",
+  "settingsReduceMotionHint": "Остаются только короткие затухания",
+  "settingsClearCache": "Очистить кэш",
+  "settingsClearCacheHint": "Избранное сохранится",
+  "settingsClearCacheConfirmTitle": "Очистить кэш?",
+  "settingsClearCacheConfirmBody": "Сохранённые результаты поиска и данные компаний будут удалены. Избранное останется.",
+  "settingsCacheCleared": "Кэш очищен",
+  "settingsAbout": "Источники данных и как считается рейтинг",
+  "aboutSourcesTitle": "Источники данных",
+  "aboutRatingTitle": "Как считается рейтинг",
+  "aboutRatingIntro": "Рейтинг — это не отзывы людей. Он собирается из открытых данных о вакансиях и компании.",
+  "aboutWeight": "Вес",
+  "settingsVersion": "Версия {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCheckUpdates": "Проверить обновления",
+  "updateChecking": "Проверяем…",
+  "updateAvailableTitle": "Доступна версия {version}",
+  "@updateAvailableTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateChangelog": "Что нового",
+  "updateDownload": "Скачать",
+  "updateLater": "Позже",
+  "updateUpToDate": "У вас последняя версия",
+  "updateFailed": "Не удалось проверить обновления. Проверьте подключение к интернету.",
+  "updateNoAsset": "В этом релизе нет файла для вашего устройства.",
+  "updateOpenPage": "Открыть страницу релиза",
+  "errorNetwork": "Нет подключения к интернету",
+  "errorTimeout": "Сервер не ответил вовремя",
+  "errorGeneric": "Что-то пошло не так. Попробуйте ещё раз.",
+  "insight_uebernahme": "Übernahme после обучения",
+  "insight_tarif": "Оплата по Tarif",
+  "insight_bonus_pay": "Weihnachtsgeld или 13-я зарплата",
+  "insight_vacation": "28+ дней отпуска",
+  "insight_ticket": "Jobticket или Deutschlandticket",
+  "insight_training": "Обучение и семинары",
+  "insight_canteen": "Столовая или доплата на еду",
+  "insight_homeoffice": "Homeoffice",
+  "insight_device": "Ноутбук или планшет от компании",
+  "insight_pension": "Корпоративная пенсия",
+  "insight_fitness": "Спорт и фитнес",
+  "insight_mentor": "Наставник и Azubi-встречи",
+  "insight_pay_given": "Оплата указана",
+  "insight_shifts": "Смены, выходные или ночи",
+  "insight_no_pay": "Оплата не указана",
+  "insight_temp_agency": "Zeitarbeit",
+  "insight_private_agency": "Через посредника",
+  "insight_far": "Далеко от центра поиска",
+  "insight_no_contact": "Нет контактов",
+  "insight_stale": "Вакансия старше 60 дней",
+  "osm_craft_bakery": "Пекарня",
+  "osm_shop_bakery": "Пекарня",
+  "osm_craft_confectionery": "Кондитерская",
+  "osm_shop_confectionery": "Кондитерская",
+  "osm_shop_pastry": "Кондитерская",
+  "osm_craft_butcher": "Мясная лавка",
+  "osm_shop_butcher": "Мясная лавка",
+  "osm_craft_brewery": "Пивоварня",
+  "osm_craft_carpenter": "Столярная мастерская",
+  "osm_craft_electrician": "Электромонтаж",
+  "osm_craft_plumber": "Сантехника",
+  "osm_craft_hvac": "Отопление и климат",
+  "osm_craft_painter": "Малярная мастерская",
+  "osm_craft_roofer": "Кровельные работы",
+  "osm_craft_tiler": "Плиточные работы",
+  "osm_craft_metal_construction": "Металлоконструкции",
+  "osm_craft_builder": "Строительная фирма",
+  "osm_craft_gardener": "Озеленение и сады",
+  "osm_craft_glaziery": "Стекольная мастерская",
+  "osm_craft_stonemason": "Каменная мастерская",
+  "osm_craft_dental_technician": "Зуботехническая лаборатория",
+  "osm_craft_photographer": "Фотостудия",
+  "osm_craft_printer": "Типография",
+  "osm_craft_tailor": "Ателье",
+  "osm_craft_jeweller": "Ювелирная мастерская",
+  "osm_craft_yes": "Ремесленная мастерская",
+  "osm_shop_hairdresser": "Парикмахерская",
+  "osm_shop_beauty": "Салон красоты",
+  "osm_shop_optician": "Оптика",
+  "osm_shop_hearing_aids": "Слуховые аппараты",
+  "osm_shop_medical_supply": "Медтехника",
+  "osm_shop_car_repair": "Автосервис",
+  "osm_shop_car": "Автосалон",
+  "osm_shop_bicycle": "Веломагазин",
+  "osm_shop_supermarket": "Супермаркет",
+  "osm_shop_convenience": "Продуктовый магазин",
+  "osm_shop_department_store": "Универмаг",
+  "osm_shop_clothes": "Магазин одежды",
+  "osm_shop_florist": "Цветочный магазин",
+  "osm_shop_books": "Книжный магазин",
+  "osm_office_it": "IT-компания",
+  "osm_office_company": "Офис компании",
+  "osm_office_lawyer": "Адвокатская контора",
+  "osm_office_notary": "Нотариус",
+  "osm_office_tax_advisor": "Налоговый консультант",
+  "osm_office_insurance": "Страхование",
+  "osm_office_financial": "Финансовые услуги",
+  "osm_office_architect": "Архитектурное бюро",
+  "osm_office_engineer": "Инженерное бюро",
+  "osm_office_estate_agent": "Агентство недвижимости",
+  "osm_office_advertising_agency": "Рекламное агентство",
+  "osm_office_logistics": "Логистика",
+  "osm_office_employment_agency": "Кадровое агентство",
+  "osm_office_government": "Госучреждение",
+  "osm_office_yes": "Офис",
+  "osm_industrial_factory": "Завод",
+  "osm_industrial_warehouse": "Склад",
+  "osm_industrial_yes": "Промышленное предприятие",
+  "osm_amenity_restaurant": "Ресторан",
+  "osm_amenity_cafe": "Кафе",
+  "osm_amenity_fast_food": "Фастфуд",
+  "osm_amenity_doctors": "Врачебная практика",
+  "osm_amenity_dentist": "Стоматология",
+  "osm_amenity_clinic": "Клиника",
+  "osm_amenity_hospital": "Больница",
+  "osm_amenity_pharmacy": "Аптека",
+  "osm_amenity_kindergarten": "Детский сад",
+  "osm_amenity_nursing_home": "Дом престарелых",
+  "osm_amenity_veterinary": "Ветеринарная клиника",
+  "osm_amenity_bank": "Банк",
+  "osm_healthcare_doctor": "Врачебная практика",
+  "osm_healthcare_dentist": "Стоматология",
+  "osm_healthcare_clinic": "Клиника",
+  "osm_healthcare_hospital": "Больница",
+  "osm_healthcare_pharmacy": "Аптека",
+  "osm_healthcare_physiotherapist": "Физиотерапия",
+  "osm_healthcare_occupational_therapist": "Эрготерапия",
+  "osm_healthcare_speech_therapist": "Логопедия",
+  "osm_tourism_hotel": "Отель",
+  "osm_tourism_guest_house": "Гостевой дом",
+  "updateNotConfigured": "Обновления пока не настроены",
+  "updateNoReleases": "Опубликованных версий пока нет",
+  "updateRateLimited": "GitHub временно ограничил запросы. Попробуйте позже.",
+  "aboutRule_hiring": "Сколько у компании вакансий: чем больше (до 5), тем выше балл.",
+  "aboutRule_pay": "Указана ли оплата. Дополнительные баллы за сумму в € или тарифную сетку (Tarif, TVöD, IG Metall).",
+  "aboutRule_perspective": "Есть ли в тексте вакансии Übernahme, unbefristet или Übernahmegarantie.",
+  "aboutRule_transparency": "Есть сайт, есть хотя бы один контакт, описание длиннее 600 символов.",
+  "aboutRule_freshness": "Самая свежая вакансия: до 14 дней — полный балл, до 45 дней — половина.",
+  "aboutRule_known": "Компания найдена в Wikidata.",
+  "aboutRatingNoVacancies": "Для компаний без вакансий учитываются только прозрачность и известность, итог пересчитывается к 100.",
+  "aboutRatingPreliminary": "Предварительная оценка считается по данным списка. Уточнённая появляется после открытия карточки.",
+  "aboutSourcesIntro": "Приложение обращается в интернет только по вашему действию: при поиске, открытии карточки и проверке обновлений.",
+  "aboutSrcBa": "Bundesagentur für Arbeit — основные вакансии Ausbildung и Praktikum.",
+  "aboutSrcArbeitnow": "Arbeitnow — дополнительные вакансии.",
+  "aboutSrcOsm": "OpenStreetMap — компании без вакансий: адреса и контакты.",
+  "aboutSrcPhoton": "Photon — подсказки городов и координаты.",
+  "aboutSrcWikidata": "Wikidata и Wikipedia — чем занимается компания.",
+  "aboutSrcWebsite": "Сайты компаний — контакты из разделов Impressum и Kontakt.",
+  "aboutNoAi": "Нет ИИ и личных ключей API: рейтинг считается по фиксированным правилам."
+}

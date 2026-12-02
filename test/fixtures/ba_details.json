@@ -1,0 +1,45 @@
+{
+ "stellenangebotsart": "AUSBILDUNG",
+ "ausbildungsart": "AUSBILDUNG",
+ "stellenangebotsTitel": "Ausbildung zum Fachinformatiker (m/w/d) für Anwendungsentwicklung",
+ "stellenangebotsBeschreibung": "# Über uns\n\nWir sind ADCELL – eines der schnellstwachsenden Affiliate-Marketing-Netzwerke im deutschsprachigen Raum! Seit unserer Gründung im Jahr 2003 setzen wir konsequent auf Technologie, Daten und Innovation, um maßgeschneiderte Lösungen zu entwickeln und Advertiser und Publisher erfolgreich miteinander zu verbinden. Unser inhabergeführtes Team besteht aus knapp 50 hochqualifizierten Mitarbeitenden, die täglich an spannenden Projekten im Bereich Online-Marketing arbeiten. In unserem modern ausgestatteten, knapp 1000 m² großen Büro in Berlin bieten wir nicht nur eine optimale Arbeitsumgebung, sondern auch regelmäßige Get2gethers mit Fun, Facts, Pizza und Drinks.\n\n# Deine Rolle\n\nDu suchst den Einstieg in die Berufswelt über eine **Ausbildung als Fachinformatiker (m/w/d) für Anwendungsentwicklung** inklusive eines tollen Teams und möchtest gern lernen, Web-Anwendungen professionell zu entwickeln? In unserem Unternehmen bekommst Du die Chance an der gemeinsamen Umsetzung von Projekten praxisnah Erfahrungen zu sammeln.\n\nDu lernst\n\n- wie man Software gemeinsam im Team plant und umsetzt.\n- wie man moderne Web-Anwendungen in PHP, Javascript und weiteren Programmiersprachen konzipiert u",
+ "geforderterBildungsabschluss": "FACHHOCHSCHULREIFE",
+ "arbeitszeitSchichtNachtWochenende": false,
+ "arbeitszeitTeilzeitAbend": false,
+ "arbeitszeitTeilzeitNachmittag": false,
+ "arbeitszeitTeilzeitVormittag": false,
+ "arbeitszeitTeilzeitFlexibel": false,
+ "arbeitszeitVollzeit": true,
+ "eintrittszeitraum": {
+  "von": "2027-08-01"
+ },
+ "verguetungsangabe": "KEINE_ANGABEN",
+ "vertragsdauer": "KEINE_ANGABE",
+ "stellenlokationen": [
+  {
+   "adresse": {
+    "strasse": "Rosenfelder Str.",
+    "hausnummer": "15-16",
+    "plz": "10315",
+    "ort": "Berlin",
+    "region": "BERLIN",
+    "land": "DEUTSCHLAND"
+   },
+   "breite": 52.510041,
+   "laenge": 13.5042975
+  }
+ ],
+ "istPrivateArbeitsvermittlung": false,
+ "veroeffentlichungszeitraum": {
+  "von": "2026-11-05"
+ },
+ "datumErsteVeroeffentlichung": "2026-11-05",
+ "aenderungsdatum": "2026-11-05T10:07:37.821",
+ "istBetreut": true,
+ "hauptberuf": "Fachinformatiker/in - Anwendungsentwicklung",
+ "firma": "Firstlead GmbH",
+ "arbeitgeberKundennummerHash": "a7n_om9oy9lBtVKgwKRk1nOHIwORpxMuObDRWdPe-fY=",
+ "allianzpartnerUrl": "http://www.arbeitsagentur.de",
+ "allianzpartnerName": "arbeitsagentur.de",
+ "referenznummer": "10000-1208540025-S"
+}

@@ -1,0 +1,5245 @@
+[
+ {
+  "id": "koch",
+  "de": "Koch/Köchin",
+  "ru": "Повар",
+  "synonyms": [
+   "Küchenhelfer",
+   "Köchin",
+   "повар-кулинар",
+   "кулинар"
+  ],
+  "osm": [
+   {
+    "key": "amenity",
+    "values": [
+     "restaurant",
+     "cafe"
+    ]
+   },
+   {
+    "key": "tourism",
+    "values": [
+     "hotel"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fachkraft-gastgewerbe",
+  "de": "Fachkraft im Gastgewerbe",
+  "ru": "Специалист в гостиничном и ресторанном деле",
+  "synonyms": [
+   "Gastgewerbe",
+   "работник гостиничного дела"
+  ],
+  "osm": [
+   {
+    "key": "amenity",
+    "values": [
+     "restaurant",
+     "cafe"
+    ]
+   },
+   {
+    "key": "tourism",
+    "values": [
+     "hotel"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "restaurantfachmann",
+  "de": "Restaurantfachmann/-frau",
+  "ru": "Специалист по ресторанному сервису",
+  "synonyms": [
+   "Kellner",
+   "Servicekraft",
+   "официант",
+   "кельнер"
+  ],
+  "osm": [
+   {
+    "key": "amenity",
+    "values": [
+     "restaurant",
+     "cafe"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "hotelfachmann",
+  "de": "Hotelfachmann/-frau",
+  "ru": "Специалист по гостиничному делу",
+  "synonyms": [
+   "Rezeption",
+   "администратор отеля",
+   "отельер"
+  ],
+  "osm": [
+   {
+    "key": "tourism",
+    "values": [
+     "hotel",
+     "guest_house"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "hotelkaufmann",
+  "de": "Hotelkaufmann/-frau",
+  "ru": "Коммерсант в гостиничном деле",
+  "synonyms": [
+   "Hotelmanagement",
+   "менеджер отеля"
+  ],
+  "osm": [
+   {
+    "key": "tourism",
+    "values": [
+     "hotel"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fachkraft-fuer-gastronomie",
+  "de": "Fachkraft für Gastronomie",
+  "ru": "Специалист по гастрономии",
+  "synonyms": [
+   "Gastronomie",
+   "работник общепита"
+  ],
+  "osm": [
+   {
+    "key": "amenity",
+    "values": [
+     "restaurant",
+     "cafe",
+     "fast_food"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fachmann-systemgastronomie",
+  "de": "Fachmann/-frau für Systemgastronomie",
+  "ru": "Специалист по системной гастрономии",
+  "synonyms": [
+   "Fast Food",
+   "фастфуд",
+   "системная гастрономия"
+  ],
+  "osm": [
+   {
+    "key": "amenity",
+    "values": [
+     "fast_food",
+     "restaurant"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "baecker",
+  "de": "Bäcker/in",
+  "ru": "Пекарь",
+  "synonyms": [
+   "Bäckerei",
+   "Backwaren",
+   "хлебопёк",
+   "пекарня"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "bakery"
+    ]
+   },
+   {
+    "key": "shop",
+    "values": [
+     "bakery"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "konditor",
+  "de": "Konditor/in",
+  "ru": "Кондитер",
+  "synonyms": [
+   "Patissier",
+   "Torten",
+   "торты"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "pastry",
+     "confectionery"
+    ]
+   },
+   {
+    "key": "craft",
+    "values": [
+     "confectionery"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fleischer",
+  "de": "Fleischer/in",
+  "ru": "Мясник",
+  "synonyms": [
+   "Metzger",
+   "Fleischerei",
+   "колбасник",
+   "мясник-колбасник"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "butcher"
+    ]
+   },
+   {
+    "key": "craft",
+    "values": [
+     "butcher"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fachverkaeufer-lebensmittelhandwerk",
+  "de": "Fachverkäufer/in im Lebensmittelhandwerk",
+  "ru": "Продавец в пищевом ремесле",
+  "synonyms": [
+   "Bäckereiverkäufer",
+   "продавец в пекарне",
+   "продавец-кондитер"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "bakery",
+     "butcher"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "brauer-und-maelzer",
+  "de": "Brauer/in und Mälzer/in",
+  "ru": "Пивовар и солодовник",
+  "synonyms": [
+   "Brauerei",
+   "Bier",
+   "пивоварня"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "brewery"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "weintechnologe",
+  "de": "Weintechnologe/-technologin",
+  "ru": "Технолог виноделия",
+  "synonyms": [
+   "Winzer",
+   "Weinbau",
+   "винодел",
+   "виноделие"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "winery"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fachkraft-lebensmitteltechnik",
+  "de": "Fachkraft für Lebensmitteltechnik",
+  "ru": "Специалист по пищевой технологии",
+  "synonyms": [
+   "Lebensmittelproduktion",
+   "пищевое производство"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "fachkraft-suesswarentechnik",
+  "de": "Fachkraft für Süßwarentechnik",
+  "ru": "Специалист по кондитерским изделиям",
+  "synonyms": [
+   "Süßwaren",
+   "сладости",
+   "кондитерская технология"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "milchtechnologe",
+  "de": "Milchtechnologe/-technologin",
+  "ru": "Технолог молочной продукции",
+  "synonyms": [
+   "Molkerei",
+   "молочное производство"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "milchwirtschaftlicher-laborant",
+  "de": "Milchwirtschaftliche/r Laborant/in",
+  "ru": "Лаборант молочной промышленности",
+  "synonyms": [
+   "Molkereilabor",
+   "лаборант молочного производства"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "fachkraft-fruchtsafttechnik",
+  "de": "Fachkraft für Fruchtsafttechnik",
+  "ru": "Специалист по производству соков",
+  "synonyms": [
+   "Fruchtsaft",
+   "соки"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "destillateur",
+  "de": "Destillateur/in",
+  "ru": "Винокур",
+  "synonyms": [
+   "Brennerei",
+   "спирт",
+   "ликёроводочное производство"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "bestattungsfachkraft",
+  "de": "Bestattungsfachkraft",
+  "ru": "Специалист по организации похорон",
+  "synonyms": [
+   "Bestatter",
+   "ритуальные услуги"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "funeral_directors"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "kaufmann-einzelhandel",
+  "de": "Kaufmann/-frau im Einzelhandel",
+  "ru": "Коммерсант в розничной торговле",
+  "synonyms": [
+   "Einzelhandel",
+   "Verkäufer",
+   "продавец",
+   "розница"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "supermarket",
+     "clothes",
+     "department_store"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "verkaeufer",
+  "de": "Verkäufer/in",
+  "ru": "Продавец",
+  "synonyms": [
+   "Verkauf",
+   "Handel",
+   "торговый работник"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "supermarket",
+     "clothes",
+     "convenience"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "kaufmann-grosshandelsmanagement",
+  "de": "Kaufmann/-frau für Groß- und Außenhandelsmanagement",
+  "ru": "Коммерсант по управлению оптовой торговлей",
+  "synonyms": [
+   "Außenhandelsmanagement",
+   "внешняя торговля"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "company"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "kaufmann-e-commerce",
+  "de": "Kaufmann/-frau im E-Commerce",
+  "ru": "Коммерсант в электронной коммерции",
+  "synonyms": [
+   "Online-Handel",
+   "онлайн-торговля",
+   "интернет-магазин"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "company"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "kaufmann-bueromanagement",
+  "de": "Kaufmann/-frau für Büromanagement",
+  "ru": "Коммерсант по офисному менеджменту",
+  "synonyms": [
+   "Büromanagement",
+   "Bürokaufmann",
+   "офис-менеджер",
+   "секретарь"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "company"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "kaufmann-digitalisierungsmanagement",
+  "de": "Kaufmann/-frau für Digitalisierungsmanagement",
+  "ru": "Коммерсант по управлению цифровизацией",
+  "synonyms": [
+   "Digitalisierung",
+   "цифровизация"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "it",
+     "company"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "kaufmann-it-system-management",
+  "de": "Kaufmann/-frau für IT-System-Management",
+  "ru": "Коммерсант по управлению IT-системами",
+  "synonyms": [
+   "IT-System-Management",
+   "IT-менеджмент"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "it",
+     "company"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "industriekaufmann",
+  "de": "Industriekaufmann/-frau",
+  "ru": "Промышленный коммерсант",
+  "synonyms": [
+   "Industriekaufleute",
+   "Industrie",
+   "коммерсант в промышленности"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "company"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "bankkaufmann",
+  "de": "Bankkaufmann/-frau",
+  "ru": "Банковский служащий",
+  "synonyms": [
+   "Bank",
+   "Sparkasse",
+   "банковское дело",
+   "банкир"
+  ],
+  "osm": [
+   {
+    "key": "amenity",
+    "values": [
+     "bank"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "kaufmann-versicherungen-finanzanlagen",
+  "de": "Kaufmann/-frau für Versicherungen und Finanzanlagen",
+  "ru": "Коммерсант по страхованию и финансовым вложениям",
+  "synonyms": [
+   "Versicherungskaufmann",
+   "страховой агент",
+   "страхование"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "insurance"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "immobilienkaufmann",
+  "de": "Immobilienkaufmann/-frau",
+  "ru": "Коммерсант по недвижимости",
+  "synonyms": [
+   "Immobilien",
+   "Makler",
+   "риелтор",
+   "недвижимость"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "estate_agent"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "steuerfachangestellter",
+  "de": "Steuerfachangestellte/r",
+  "ru": "Налоговый ассистент",
+  "synonyms": [
+   "Steuerberater",
+   "Steuerkanzlei",
+   "налоговый консультант"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "tax_advisor"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "rechtsanwaltsfachangestellter",
+  "de": "Rechtsanwaltsfachangestellte/r",
+  "ru": "Помощник адвоката",
+  "synonyms": [
+   "Anwaltsgehilfe",
+   "Kanzlei",
+   "юридический ассистент",
+   "секретарь юриста"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "lawyer"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "notarfachangestellter",
+  "de": "Notarfachangestellte/r",
+  "ru": "Помощник нотариуса",
+  "synonyms": [
+   "Notar",
+   "нотариальный ассистент"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "notary"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "rechtsanwalts-und-notarfachangestellter",
+  "de": "Rechtsanwalts- und Notarfachangestellte/r",
+  "ru": "Помощник адвоката и нотариуса",
+  "synonyms": [
+   "Anwaltskanzlei",
+   "Notariat",
+   "юридический помощник"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "lawyer",
+     "notary"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "verwaltungsfachangestellter",
+  "de": "Verwaltungsfachangestellte/r",
+  "ru": "Служащий администрации",
+  "synonyms": [
+   "Verwaltung",
+   "Behörde",
+   "Amt",
+   "государственная служба",
+   "чиновник"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "government"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "sozialversicherungsfachangestellter",
+  "de": "Sozialversicherungsfachangestellte/r",
+  "ru": "Специалист по социальному страхованию",
+  "synonyms": [
+   "Krankenkasse",
+   "Rentenversicherung",
+   "социальное страхование"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "insurance"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fachangestellter-arbeitsmarktdienstleistungen",
+  "de": "Fachangestellte/r für Arbeitsmarktdienstleistungen",
+  "ru": "Специалист по услугам рынка труда",
+  "synonyms": [
+   "Arbeitsagentur",
+   "Jobcenter",
+   "биржа труда"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "employment_agency"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "personaldienstleistungskaufmann",
+  "de": "Personaldienstleistungskaufmann/-frau",
+  "ru": "Коммерсант по кадровым услугам",
+  "synonyms": [
+   "Personalvermittlung",
+   "Zeitarbeit",
+   "подбор персонала",
+   "кадровое агентство"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "employment_agency"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "kaufmann-marketingkommunikation",
+  "de": "Kaufmann/-frau für Marketingkommunikation",
+  "ru": "Коммерсант по маркетинговым коммуникациям",
+  "synonyms": [
+   "Marketing",
+   "Werbung",
+   "реклама",
+   "маркетолог"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "advertising_agency",
+     "company"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "kaufmann-spedition-logistik",
+  "de": "Kaufmann/-frau für Spedition und Logistikdienstleistung",
+  "ru": "Коммерсант по экспедированию и логистике",
+  "synonyms": [
+   "Spedition",
+   "Logistik",
+   "экспедитор",
+   "логистика"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "logistics",
+     "company"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "kaufmann-verkehrsservice",
+  "de": "Kaufmann/-frau für Verkehrsservice",
+  "ru": "Коммерсант по транспортному сервису",
+  "synonyms": [
+   "Bahn",
+   "Verkehrsbetriebe",
+   "железная дорога"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "kaufmann-tourismus-freizeit",
+  "de": "Kaufmann/-frau für Tourismus und Freizeit",
+  "ru": "Коммерсант по туризму и досугу",
+  "synonyms": [
+   "Tourismus",
+   "Freizeit",
+   "туризм"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "travel_agency"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "kaufmann-privat-geschaeftsreisen",
+  "de": "Kaufmann/-frau für Privat- und Geschäftsreisen",
+  "ru": "Коммерсант по частным и деловым поездкам",
+  "synonyms": [
+   "Reisebüro",
+   "Reisekaufmann",
+   "турагент",
+   "турагентство"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "travel_agency"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "kaufmann-hotelmanagement",
+  "de": "Kaufmann/-frau für Hotelmanagement",
+  "ru": "Коммерсант по управлению отелем",
+  "synonyms": [
+   "Hotelmanagement",
+   "гостиничный менеджмент"
+  ],
+  "osm": [
+   {
+    "key": "tourism",
+    "values": [
+     "hotel"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "veranstaltungskaufmann",
+  "de": "Veranstaltungskaufmann/-frau",
+  "ru": "Коммерсант по организации мероприятий",
+  "synonyms": [
+   "Eventmanagement",
+   "Event",
+   "организатор мероприятий",
+   "ивент"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "sport-und-fitnesskaufmann",
+  "de": "Sport- und Fitnesskaufmann/-frau",
+  "ru": "Коммерсант в спорте и фитнесе",
+  "synonyms": [
+   "Fitnessstudio",
+   "Fitness",
+   "фитнес-клуб",
+   "спортивный менеджмент"
+  ],
+  "osm": [
+   {
+    "key": "leisure",
+    "values": [
+     "fitness_centre"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "kaufmann-gesundheitswesen",
+  "de": "Kaufmann/-frau im Gesundheitswesen",
+  "ru": "Коммерсант в здравоохранении",
+  "synonyms": [
+   "Gesundheitsverwaltung",
+   "Krankenhausverwaltung",
+   "управление в здравоохранении"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "company"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "kaufmann-audiovisuelle-medien",
+  "de": "Kaufmann/-frau für audiovisuelle Medien",
+  "ru": "Коммерсант по аудиовизуальным медиа",
+  "synonyms": [
+   "Medien",
+   "Film",
+   "медиа",
+   "кино"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "buchhaendler",
+  "de": "Buchhändler/in",
+  "ru": "Книготорговец",
+  "synonyms": [
+   "Buchhandlung",
+   "Buchhandel",
+   "книжный магазин",
+   "продавец книг"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "books"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "medienkaufmann",
+  "de": "Medienkaufmann/-frau Digital und Print",
+  "ru": "Медиакоммерсант (цифровые и печатные медиа)",
+  "synonyms": [
+   "Verlag",
+   "Medien",
+   "издательство"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "publisher"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fachangestellter-medien-informationsdienste",
+  "de": "Fachangestellte/r für Medien- und Informationsdienste",
+  "ru": "Специалист по медиа и информационным службам",
+  "synonyms": [
+   "Bibliothek",
+   "Archiv",
+   "библиотекарь",
+   "архивист"
+  ],
+  "osm": [
+   {
+    "key": "amenity",
+    "values": [
+     "library"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "investmentfondskaufmann",
+  "de": "Investmentfondskaufmann/-frau",
+  "ru": "Коммерсант по инвестиционным фондам",
+  "synonyms": [
+   "Fonds",
+   "Kapitalanlage",
+   "инвестиционные фонды"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "financial"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "finanzassistent",
+  "de": "Finanzassistent/in",
+  "ru": "Финансовый ассистент",
+  "synonyms": [
+   "Finanzen",
+   "финансы",
+   "финансовый помощник"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "financial"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fluggeraetmechaniker",
+  "de": "Fluggerätmechaniker/in",
+  "ru": "Механик авиационной техники",
+  "synonyms": [
+   "Flugzeugmechaniker",
+   "Flughafen",
+   "авиамеханик",
+   "авиатехник"
+  ],
+  "osm": [
+   {
+    "key": "aeroway",
+    "values": [
+     "aerodrome"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "luftverkehrskaufmann",
+  "de": "Luftverkehrskaufmann/-frau",
+  "ru": "Коммерсант в воздушном транспорте",
+  "synonyms": [
+   "Flughafen",
+   "Airline",
+   "авиакомпания",
+   "аэропорт"
+  ],
+  "osm": [
+   {
+    "key": "aeroway",
+    "values": [
+     "aerodrome"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fluggeraeteelektroniker",
+  "de": "Fluggerätelektroniker/in",
+  "ru": "Электронщик авиационной техники",
+  "synonyms": [
+   "Avionik",
+   "авионика"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "fachkraft-lagerlogistik",
+  "de": "Fachkraft für Lagerlogistik",
+  "ru": "Специалист по складской логистике",
+  "synonyms": [
+   "Lagerist",
+   "Lager",
+   "кладовщик",
+   "складской работник"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "fachlagerist",
+  "de": "Fachlagerist/in",
+  "ru": "Квалифицированный кладовщик",
+  "synonyms": [
+   "Lagerarbeiter",
+   "Lagerhelfer",
+   "складской работник"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "fachkraft-kurier-express-post",
+  "de": "Fachkraft für Kurier-, Express- und Postdienstleistungen",
+  "ru": "Специалист по курьерским, экспресс и почтовым услугам",
+  "synonyms": [
+   "Paketzusteller",
+   "Post",
+   "курьер",
+   "почтальон"
+  ],
+  "osm": [
+   {
+    "key": "amenity",
+    "values": [
+     "post_office"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fachkraft-hafenlogistik",
+  "de": "Fachkraft für Hafenlogistik",
+  "ru": "Специалист по портовой логистике",
+  "synonyms": [
+   "Hafen",
+   "порт"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "berufskraftfahrer",
+  "de": "Berufskraftfahrer/in",
+  "ru": "Профессиональный водитель",
+  "synonyms": [
+   "LKW-Fahrer",
+   "Busfahrer",
+   "водитель грузовика",
+   "дальнобойщик"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "eisenbahner-betriebsdienst",
+  "de": "Eisenbahner/in im Betriebsdienst",
+  "ru": "Железнодорожник (эксплуатация)",
+  "synonyms": [
+   "Lokführer",
+   "Bahn",
+   "машинист",
+   "железная дорога"
+  ],
+  "osm": [
+   {
+    "key": "railway",
+    "values": [
+     "station"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fachkraft-schutz-sicherheit",
+  "de": "Fachkraft für Schutz und Sicherheit",
+  "ru": "Специалист по охране и безопасности",
+  "synonyms": [
+   "Sicherheitsdienst",
+   "охранник",
+   "охрана"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "security"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "servicekraft-schutz-sicherheit",
+  "de": "Servicekraft für Schutz und Sicherheit",
+  "ru": "Сотрудник службы безопасности",
+  "synonyms": [
+   "Wachdienst",
+   "охрана"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "security"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "binnenschiffer",
+  "de": "Binnenschiffer/in",
+  "ru": "Речной судоводитель",
+  "synonyms": [
+   "Schiffer",
+   "Binnenschifffahrt",
+   "речное судоходство"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "schiffsmechaniker",
+  "de": "Schiffsmechaniker/in",
+  "ru": "Судовой механик",
+  "synonyms": [
+   "Seemann",
+   "Seeschifffahrt",
+   "моряк",
+   "морской механик"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "fachinformatiker",
+  "de": "Fachinformatiker/in",
+  "ru": "Программист (Фахинформатик)",
+  "synonyms": [
+   "IT",
+   "Informatiker",
+   "IT-Spezialist",
+   "фахинформатик",
+   "айти"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "it",
+     "company"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fachinformatiker-anwendungsentwicklung",
+  "de": "Fachinformatiker/in - Anwendungsentwicklung",
+  "ru": "Программист (разработка приложений)",
+  "synonyms": [
+   "Softwareentwickler",
+   "Programmierer",
+   "разработчик",
+   "фахинформатик"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "it",
+     "company"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fachinformatiker-systemintegration",
+  "de": "Fachinformatiker/in - Systemintegration",
+  "ru": "Системный администратор (интеграция систем)",
+  "synonyms": [
+   "Systemadministrator",
+   "IT-Administrator",
+   "сисадмин",
+   "фахинформатик"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "it",
+     "company"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fachinformatiker-daten-und-prozessanalyse",
+  "de": "Fachinformatiker/in - Daten- und Prozessanalyse",
+  "ru": "Аналитик данных и процессов",
+  "synonyms": [
+   "Datenanalyse",
+   "аналитик данных",
+   "фахинформатик"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "it",
+     "company"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fachinformatiker-digitale-vernetzung",
+  "de": "Fachinformatiker/in - Digitale Vernetzung",
+  "ru": "Специалист по цифровым сетям",
+  "synonyms": [
+   "Vernetzung",
+   "IoT",
+   "цифровые сети",
+   "фахинформатик"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "it",
+     "company"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "it-systemelektroniker",
+  "de": "IT-Systemelektroniker/in",
+  "ru": "IT-системный электронщик",
+  "synonyms": [
+   "IT-Elektroniker",
+   "Netzwerktechnik",
+   "сетевой техник"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "it",
+     "company"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "mathematisch-technischer-softwareentwickler",
+  "de": "Mathematisch-technische/r Softwareentwickler/in",
+  "ru": "Математико-технический разработчик ПО",
+  "synonyms": [
+   "Mathe",
+   "Softwareentwicklung",
+   "математика",
+   "разработчик"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "it",
+     "company"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "mediengestalter-digital-print",
+  "de": "Mediengestalter/in Digital und Print",
+  "ru": "Медиадизайнер (цифровые и печатные медиа)",
+  "synonyms": [
+   "Grafikdesign",
+   "Grafiker",
+   "графический дизайнер",
+   "дизайнер"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "printer"
+    ]
+   },
+   {
+    "key": "office",
+    "values": [
+     "advertising_agency"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "mediengestalter-bild-und-ton",
+  "de": "Mediengestalter/in Bild und Ton",
+  "ru": "Медиадизайнер (изображение и звук)",
+  "synonyms": [
+   "Video",
+   "Tontechnik",
+   "видеомонтаж",
+   "звукорежиссёр"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "medientechnologe-druck",
+  "de": "Medientechnologe/-technologin Druck",
+  "ru": "Медиатехнолог (печать)",
+  "synonyms": [
+   "Drucker",
+   "Druckerei",
+   "печатник",
+   "типография"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "printer"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "medientechnologe-siebdruck",
+  "de": "Medientechnologe/-technologin Siebdruck",
+  "ru": "Медиатехнолог (трафаретная печать)",
+  "synonyms": [
+   "Siebdruck",
+   "шелкография"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "printer"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "medientechnologe-druckverarbeitung",
+  "de": "Medientechnologe/-technologin Druckverarbeitung",
+  "ru": "Медиатехнолог (послепечатная обработка)",
+  "synonyms": [
+   "Druckweiterverarbeitung",
+   "послепечатная обработка"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "printer"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "packmitteltechnologe",
+  "de": "Packmitteltechnologe/-technologin",
+  "ru": "Технолог упаковочных материалов",
+  "synonyms": [
+   "Verpackung",
+   "упаковка"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "buchbinder",
+  "de": "Buchbinder/in",
+  "ru": "Переплётчик",
+  "synonyms": [
+   "Buchbinderei",
+   "книжный переплёт"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "bookbinder"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fotograf",
+  "de": "Fotograf/in",
+  "ru": "Фотограф",
+  "synonyms": [
+   "Fotografie",
+   "Fotostudio",
+   "фотография",
+   "фотостудия"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "photographer"
+    ]
+   },
+   {
+    "key": "shop",
+    "values": [
+     "photo"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fotomedienfachmann",
+  "de": "Fotomedienfachmann/-frau",
+  "ru": "Специалист по фотомедиа",
+  "synonyms": [
+   "Fotolabor",
+   "фотолаборатория"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "photo"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "film-und-videoeditor",
+  "de": "Film- und Videoeditor/in",
+  "ru": "Видеомонтажёр",
+  "synonyms": [
+   "Schnitt",
+   "Videoschnitt",
+   "монтаж",
+   "видеоредактор"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "bauzeichner",
+  "de": "Bauzeichner/in",
+  "ru": "Чертёжник-строитель",
+  "synonyms": [
+   "Zeichner",
+   "Architekturbüro",
+   "чертёжник",
+   "проектировщик"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "architect"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "technischer-systemplaner",
+  "de": "Technische/r Systemplaner/in",
+  "ru": "Технический проектировщик систем",
+  "synonyms": [
+   "Systemplaner",
+   "Konstruktion",
+   "проектирование систем"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "engineer"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "technischer-produktdesigner",
+  "de": "Technische/r Produktdesigner/in",
+  "ru": "Технический продакт-дизайнер",
+  "synonyms": [
+   "Konstruktion",
+   "CAD",
+   "конструктор",
+   "САПР"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "engineer"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "technischer-modellbauer",
+  "de": "Technische/r Modellbauer/in",
+  "ru": "Технический макетчик",
+  "synonyms": [
+   "Modellbau",
+   "моделирование"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "vermessungstechniker",
+  "de": "Vermessungstechniker/in",
+  "ru": "Геодезист-техник",
+  "synonyms": [
+   "Vermessung",
+   "Geodäsie",
+   "геодезия"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "surveyor"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "geomatiker",
+  "de": "Geomatiker/in",
+  "ru": "Геоматик",
+  "synonyms": [
+   "Kartografie",
+   "GIS",
+   "картография"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "surveyor"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "kartograph",
+  "de": "Kartograf/in",
+  "ru": "Картограф",
+  "synonyms": [
+   "Karten",
+   "карты"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "bauwerksmechaniker",
+  "de": "Bauwerksmechaniker/in für Abbruch und Betontrenntechnik",
+  "ru": "Механик по сносу и резке бетона",
+  "synonyms": [
+   "Abbruch",
+   "снос"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "maurer",
+  "de": "Maurer/in",
+  "ru": "Каменщик",
+  "synonyms": [
+   "Mauer",
+   "Bau",
+   "Rohbau",
+   "строитель"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "builder"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "beton-und-stahlbetonbauer",
+  "de": "Beton- und Stahlbetonbauer/in",
+  "ru": "Бетонщик и арматурщик",
+  "synonyms": [
+   "Betonbauer",
+   "бетонные работы"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "builder"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "zimmerer",
+  "de": "Zimmerer/Zimmerin",
+  "ru": "Плотник-кровельщик",
+  "synonyms": [
+   "Zimmermann",
+   "Holzbau",
+   "плотник"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "carpenter"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "dachdecker",
+  "de": "Dachdecker/in",
+  "ru": "Кровельщик",
+  "synonyms": [
+   "Dach",
+   "Dachdeckerei",
+   "крыша",
+   "кровля"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "roofer"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "tiefbaufacharbeiter",
+  "de": "Tiefbaufacharbeiter/in",
+  "ru": "Квалифицированный рабочий подземного строительства",
+  "synonyms": [
+   "Tiefbau",
+   "подземное строительство"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "builder"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "strassenbauer",
+  "de": "Straßenbauer/in",
+  "ru": "Дорожный строитель",
+  "synonyms": [
+   "Straßenbau",
+   "Asphalt",
+   "дорожник"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "builder"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "kanalbauer",
+  "de": "Kanalbauer/in",
+  "ru": "Строитель канализации",
+  "synonyms": [
+   "Kanal",
+   "канализация"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "rohrleitungsbauer",
+  "de": "Rohrleitungsbauer/in",
+  "ru": "Строитель трубопроводов",
+  "synonyms": [
+   "Rohrleitung",
+   "трубопровод"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "brunnenbauer",
+  "de": "Brunnenbauer/in",
+  "ru": "Строитель колодцев",
+  "synonyms": [
+   "Brunnen",
+   "колодцы"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "gleisbauer",
+  "de": "Gleisbauer/in",
+  "ru": "Строитель железнодорожных путей",
+  "synonyms": [
+   "Gleis",
+   "рельсы",
+   "ж/д пути"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "spezialtiefbauer",
+  "de": "Spezialtiefbauer/in",
+  "ru": "Специалист по специальному подземному строительству",
+  "synonyms": [
+   "Tiefbau",
+   "фундаменты"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "stuckateur",
+  "de": "Stuckateur/in",
+  "ru": "Штукатур-лепщик",
+  "synonyms": [
+   "Putz",
+   "Verputzer",
+   "штукатур"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "plasterer"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "trockenbaumonteur",
+  "de": "Trockenbaumonteur/in",
+  "ru": "Монтажник сухого строительства",
+  "synonyms": [
+   "Trockenbau",
+   "гипсокартон"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "plasterer"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fliesenleger",
+  "de": "Fliesen-, Platten- und Mosaikleger/in",
+  "ru": "Плиточник и мозаичник",
+  "synonyms": [
+   "Fliesenleger",
+   "плитка",
+   "плиточник"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "tiler"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "estrichleger",
+  "de": "Estrichleger/in",
+  "ru": "Укладчик стяжки",
+  "synonyms": [
+   "Estrich",
+   "стяжка пола"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "isolierer",
+  "de": "Wärme-, Kälte- und Schallschutzisolierer/in",
+  "ru": "Изолировщик (тепло, холод, звук)",
+  "synonyms": [
+   "Isolierer",
+   "Dämmung",
+   "изоляция"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "maler-und-lackierer",
+  "de": "Maler/in und Lackierer/in",
+  "ru": "Маляр и лакировщик",
+  "synonyms": [
+   "Maler",
+   "Lackierer",
+   "Anstreicher",
+   "маляр"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "painter"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fahrzeuglackierer",
+  "de": "Fahrzeuglackierer/in",
+  "ru": "Автомобильный маляр",
+  "synonyms": [
+   "Autolackierer",
+   "Lackierer",
+   "автопокраска"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "painter"
+    ]
+   },
+   {
+    "key": "shop",
+    "values": [
+     "car_repair"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "bauten-und-objektbeschichter",
+  "de": "Bauten- und Objektbeschichter/in",
+  "ru": "Специалист по покрытиям зданий и объектов",
+  "synonyms": [
+   "Beschichter",
+   "покрытия"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "painter"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "glaser",
+  "de": "Glaser/in",
+  "ru": "Стекольщик",
+  "synonyms": [
+   "Glas",
+   "Fensterbau",
+   "стекло"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "glaziery"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fensterbauer",
+  "de": "Fenster-/Türenbauer",
+  "ru": "Мастер по окнам и дверям",
+  "synonyms": [
+   "Fensterbau",
+   "окна"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "window_construction"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "rollladen-und-sonnenschutzmechatroniker",
+  "de": "Rollladen- und Sonnenschutzmechatroniker/in",
+  "ru": "Мехатроник жалюзи и солнцезащитных систем",
+  "synonyms": [
+   "Rollladen",
+   "жалюзи"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "parkettleger",
+  "de": "Parkettleger/in",
+  "ru": "Паркетчик",
+  "synonyms": [
+   "Parkett",
+   "паркет"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "floorer"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "raumausstatter",
+  "de": "Raumausstatter/in",
+  "ru": "Декоратор интерьеров",
+  "synonyms": [
+   "Polsterer",
+   "Gardinen",
+   "обивщик",
+   "интерьер"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "carpenter",
+     "upholsterer"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "tischler",
+  "de": "Tischler/in",
+  "ru": "Столяр",
+  "synonyms": [
+   "Schreiner",
+   "Möbel",
+   "столяр",
+   "мебель"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "carpenter"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "holzmechaniker",
+  "de": "Holzmechaniker/in",
+  "ru": "Механик по дереву",
+  "synonyms": [
+   "Holzverarbeitung",
+   "деревообработка"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "carpenter"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "holzbearbeitungsmechaniker",
+  "de": "Holzbearbeitungsmechaniker/in",
+  "ru": "Механик деревообработки",
+  "synonyms": [
+   "Sägewerk",
+   "лесопилка"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "sawmill"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "bootsbauer",
+  "de": "Boots- und Schiffbauer/in",
+  "ru": "Строитель лодок и судов",
+  "synonyms": [
+   "Bootsbau",
+   "Werft",
+   "судостроитель",
+   "верфь"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "boatbuilder"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "segelmacher",
+  "de": "Segelmacher/in",
+  "ru": "Парусный мастер",
+  "synonyms": [
+   "Segel",
+   "паруса"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "sailmaker"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fachkraft-abwassertechnik",
+  "de": "Fachkraft für Abwassertechnik",
+  "ru": "Специалист по водоотведению",
+  "synonyms": [
+   "Abwasser",
+   "Kläranlage",
+   "очистка сточных вод"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "fachkraft-wasserversorgungstechnik",
+  "de": "Fachkraft für Wasserversorgungstechnik",
+  "ru": "Специалист по водоснабжению",
+  "synonyms": [
+   "Wasserwerk",
+   "водоснабжение"
+  ],
+  "osm": [
+   {
+    "key": "man_made",
+    "values": [
+     "water_works"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fachkraft-kreislauf-abfallwirtschaft",
+  "de": "Fachkraft für Kreislauf- und Abfallwirtschaft",
+  "ru": "Специалист по циркулярной экономике и отходам",
+  "synonyms": [
+   "Müllabfuhr",
+   "Recycling",
+   "переработка отходов"
+  ],
+  "osm": [
+   {
+    "key": "amenity",
+    "values": [
+     "recycling"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fachkraft-rohr-kanal-industrieservice",
+  "de": "Fachkraft für Rohr-, Kanal- und Industrieservice",
+  "ru": "Специалист по трубам, канализации и промышленному сервису",
+  "synonyms": [
+   "Kanalreinigung",
+   "прочистка труб"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "umwelttechnologe-abwasser",
+  "de": "Umwelttechnologe/-technologin für Abwasserbewirtschaftung",
+  "ru": "Экотехнолог (сточные воды)",
+  "synonyms": [
+   "Abwasser",
+   "Umwelttechnik",
+   "экология"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "umwelttechnologe-wasserversorgung",
+  "de": "Umwelttechnologe/-technologin für Wasserversorgung",
+  "ru": "Экотехнолог (водоснабжение)",
+  "synonyms": [
+   "Wasser",
+   "вода"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "umwelttechnologe-rohrnetze",
+  "de": "Umwelttechnologe/-technologin für Rohrleitungsnetze und Industrieanlagen",
+  "ru": "Экотехнолог (трубопроводные сети)",
+  "synonyms": [
+   "Rohrnetz",
+   "сети"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "umwelttechnologe-kreislaufwirtschaft",
+  "de": "Umwelttechnologe/-technologin für Kreislauf- und Abfallwirtschaft",
+  "ru": "Экотехнолог (циркулярная экономика)",
+  "synonyms": [
+   "Abfall",
+   "отходы"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "anlagenmechaniker-shk",
+  "de": "Anlagenmechaniker/in für Sanitär-, Heizungs- und Klimatechnik",
+  "ru": "Механик по сантехнике, отоплению и климатической технике",
+  "synonyms": [
+   "SHK",
+   "Klempner",
+   "Installateur",
+   "сантехник",
+   "установщик отопления"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "plumber",
+     "hvac"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "klempner",
+  "de": "Klempner/in",
+  "ru": "Жестянщик-сантехник",
+  "synonyms": [
+   "Spengler",
+   "Flaschner",
+   "жестянщик"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "plumber"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "ofen-und-luftheizungsbauer",
+  "de": "Ofen- und Luftheizungsbauer/in",
+  "ru": "Печник",
+  "synonyms": [
+   "Ofenbauer",
+   "Kachelofen",
+   "печник"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "stove_fitter"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "behaelter-und-apparatebauer",
+  "de": "Behälter- und Apparatebauer/in",
+  "ru": "Изготовитель ёмкостей и аппаратов",
+  "synonyms": [
+   "Apparatebau",
+   "аппаратостроение"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "elektroniker-energie-gebaeudetechnik",
+  "de": "Elektroniker/in für Energie- und Gebäudetechnik",
+  "ru": "Электроник по энергетике и инженерии зданий",
+  "synonyms": [
+   "Elektriker",
+   "Elektroinstallateur",
+   "электрик"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "electrician"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "elektroniker-automatisierungstechnik",
+  "de": "Elektroniker/in für Automatisierungstechnik",
+  "ru": "Электроник по автоматизации",
+  "synonyms": [
+   "Automatisierung",
+   "автоматизация"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "electrician"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "elektroniker-betriebstechnik",
+  "de": "Elektroniker/in für Betriebstechnik",
+  "ru": "Электроник по производственной технике",
+  "synonyms": [
+   "Betriebselektriker",
+   "промышленный электрик"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "electrician"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "elektroniker-geraete-und-systeme",
+  "de": "Elektroniker/in für Geräte und Systeme",
+  "ru": "Электроник по приборам и системам",
+  "synonyms": [
+   "Gerätetechnik",
+   "электронные приборы"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "electrician"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "elektroniker-maschinen-und-antriebstechnik",
+  "de": "Elektroniker/in für Maschinen und Antriebstechnik",
+  "ru": "Электроник по машинам и приводам",
+  "synonyms": [
+   "Antriebstechnik",
+   "электроприводы"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "electrician"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "elektroniker-informations-und-systemtechnik",
+  "de": "Elektroniker/in für Informations- und Systemtechnik",
+  "ru": "Электроник по информационным системам",
+  "synonyms": [
+   "Kommunikationstechnik",
+   "информационные системы"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "electrician"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "elektroniker-luftfahrttechnische-systeme",
+  "de": "Elektroniker/in für luftfahrttechnische Systeme",
+  "ru": "Электроник авиационных систем",
+  "synonyms": [
+   "Luftfahrt",
+   "авиация"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "elektroniker",
+  "de": "Elektroniker/in",
+  "ru": "Электроник",
+  "synonyms": [
+   "Elektriker",
+   "Elektrotechnik",
+   "электрик",
+   "электротехник"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "electrician"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "elektroniker-gebaeude-infrastruktursysteme",
+  "de": "Elektroniker/in für Gebäude- und Infrastruktursysteme",
+  "ru": "Электроник по системам зданий и инфраструктуры",
+  "synonyms": [
+   "Gebäudetechnik",
+   "Infrastruktur",
+   "инженерные системы зданий"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "electrician"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fachkraft-veranstaltungstechnik",
+  "de": "Fachkraft für Veranstaltungstechnik",
+  "ru": "Специалист по технике мероприятий",
+  "synonyms": [
+   "Bühnentechnik",
+   "Lichttechnik",
+   "Tontechnik",
+   "сценическая техника",
+   "свет и звук"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "mechatroniker",
+  "de": "Mechatroniker/in",
+  "ru": "Мехатроник",
+  "synonyms": [
+   "Mechatronik",
+   "мехатроника"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "electrician"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "mechatroniker-kaeltetechnik",
+  "de": "Mechatroniker/in für Kältetechnik",
+  "ru": "Мехатроник по холодильной технике",
+  "synonyms": [
+   "Kältetechnik",
+   "Klima",
+   "холодильная техника",
+   "кондиционеры"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "hvac"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "kfz-mechatroniker",
+  "de": "Kfz-Mechatroniker/in",
+  "ru": "Автомеханик-мехатроник",
+  "synonyms": [
+   "Autowerkstatt",
+   "Autoschlosser",
+   "Kfz",
+   "автомеханик",
+   "автослесарь"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "car_repair",
+     "car"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "kfz-mechatroniker-pkw",
+  "de": "Kfz-Mechatroniker/in - Personenkraftwagentechnik",
+  "ru": "Автомеханик-мехатроник (легковые автомобили)",
+  "synonyms": [
+   "Pkw",
+   "Autowerkstatt",
+   "легковые авто"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "car_repair",
+     "car"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "kfz-mechatroniker-nutzfahrzeug",
+  "de": "Kfz-Mechatroniker/in - Nutzfahrzeugtechnik",
+  "ru": "Автомеханик-мехатроник (грузовые автомобили)",
+  "synonyms": [
+   "Lkw",
+   "Nutzfahrzeug",
+   "грузовики"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "car_repair",
+     "truck"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "kfz-mechatroniker-motorrad",
+  "de": "Kfz-Mechatroniker/in - Motorradtechnik",
+  "ru": "Автомеханик-мехатроник (мотоциклы)",
+  "synonyms": [
+   "Motorrad",
+   "мотоциклы"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "motorcycle",
+     "motorcycle_repair"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "karosserie-fahrzeugbaumechaniker",
+  "de": "Karosserie- und Fahrzeugbaumechaniker/in",
+  "ru": "Механик по кузовам и транспортным средствам",
+  "synonyms": [
+   "Karosseriebauer",
+   "кузовной ремонт",
+   "кузовщик"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "car_repair"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "zweiradmechatroniker",
+  "de": "Zweiradmechatroniker/in",
+  "ru": "Мехатроник по двухколёсным ТС",
+  "synonyms": [
+   "Fahrrad",
+   "Motorrad",
+   "велосипед",
+   "мотоцикл"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "bicycle",
+     "motorcycle"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "land-und-baumaschinenmechatroniker",
+  "de": "Land- und Baumaschinenmechatroniker/in",
+  "ru": "Мехатроник сельхоз- и строительных машин",
+  "synonyms": [
+   "Landmaschinen",
+   "Baumaschinen",
+   "сельхозтехника"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "agrarian"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fahrzeuginnenausstatter",
+  "de": "Fahrzeuginnenausstatter/in",
+  "ru": "Мастер по салонам автомобилей",
+  "synonyms": [
+   "Autosattler",
+   "обивка салона"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "automobilkaufmann",
+  "de": "Automobilkaufmann/-frau",
+  "ru": "Автомобильный коммерсант",
+  "synonyms": [
+   "Autohaus",
+   "Autoverkauf",
+   "автосалон",
+   "продажа автомобилей"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "car"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fahrradmonteur",
+  "de": "Fahrradmonteur/in",
+  "ru": "Сборщик велосипедов",
+  "synonyms": [
+   "Fahrrad",
+   "Radmonteur",
+   "велосипед"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "bicycle"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "industriemechaniker",
+  "de": "Industriemechaniker/in",
+  "ru": "Промышленный механик",
+  "synonyms": [
+   "Maschinenbau",
+   "Mechaniker",
+   "механик-наладчик",
+   "слесарь"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "metal_construction"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "zerspanungsmechaniker",
+  "de": "Zerspanungsmechaniker/in",
+  "ru": "Механик по резанию металла",
+  "synonyms": [
+   "Dreher",
+   "Fräser",
+   "CNC",
+   "токарь",
+   "фрезеровщик"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "metal_construction"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "werkzeugmechaniker",
+  "de": "Werkzeugmechaniker/in",
+  "ru": "Инструментальщик",
+  "synonyms": [
+   "Werkzeugbau",
+   "инструментальный механик"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "toolmaker"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "feinwerkmechaniker",
+  "de": "Feinwerkmechaniker/in",
+  "ru": "Механик точных изделий",
+  "synonyms": [
+   "Feinmechaniker",
+   "точная механика"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "metal_construction"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "konstruktionsmechaniker",
+  "de": "Konstruktionsmechaniker/in",
+  "ru": "Механик по металлоконструкциям",
+  "synonyms": [
+   "Stahlbau",
+   "Schweißer",
+   "металлоконструкции",
+   "сварщик"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "metal_construction"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "metallbauer",
+  "de": "Metallbauer/in",
+  "ru": "Металлист-конструктор",
+  "synonyms": [
+   "Schlosser",
+   "Metallbau",
+   "слесарь",
+   "металлоконструкции"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "metal_construction",
+     "blacksmith"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "anlagenmechaniker",
+  "de": "Anlagenmechaniker/in",
+  "ru": "Механик установок",
+  "synonyms": [
+   "Anlagenbau",
+   "установки"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "metal_construction"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "kunststoff-kautschuktechnologe",
+  "de": "Kunststoff- und Kautschuktechnologe/-technologin",
+  "ru": "Технолог по пластмассам и каучуку",
+  "synonyms": [
+   "Kunststoff",
+   "Gummi",
+   "пластмассы"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "verfahrensmechaniker-huettentechnik",
+  "de": "Verfahrensmechaniker/in in der Hütten- und Halbzeugindustrie",
+  "ru": "Механик металлургической промышленности",
+  "synonyms": [
+   "Hütte",
+   "металлургия"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "verfahrensmechaniker-glastechnik",
+  "de": "Verfahrensmechaniker/in Glastechnik",
+  "ru": "Механик по стеклу",
+  "synonyms": [
+   "Glasherstellung",
+   "стекольное производство"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "verfahrensmechaniker-beschichtungstechnik",
+  "de": "Verfahrensmechaniker/in für Beschichtungstechnik",
+  "ru": "Механик по технике покрытий",
+  "synonyms": [
+   "Beschichtung",
+   "нанесение покрытий"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "verfahrensmechaniker-brillenoptik",
+  "de": "Verfahrensmechaniker/in Brillenoptik",
+  "ru": "Механик очковой оптики",
+  "synonyms": [
+   "Brillenglas",
+   "линзы"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "maschinen-und-anlagenfuehrer",
+  "de": "Maschinen- und Anlagenführer/in",
+  "ru": "Оператор машин и установок",
+  "synonyms": [
+   "Maschinenführer",
+   "Anlagenführer",
+   "оператор станков"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "fertigungsmechaniker",
+  "de": "Fertigungsmechaniker/in",
+  "ru": "Механик производства",
+  "synonyms": [
+   "Fertigung",
+   "производство"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "industrieelektriker",
+  "de": "Industrieelektriker/in",
+  "ru": "Промышленный электрик",
+  "synonyms": [
+   "Betriebstechnik",
+   "электрик на производстве"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "electrician"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fachkraft-metalltechnik",
+  "de": "Fachkraft für Metalltechnik",
+  "ru": "Специалист по металлообработке",
+  "synonyms": [
+   "Metall",
+   "металл"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "metal_construction"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fachkraft-holz-bautenschutz",
+  "de": "Fachkraft für Holz- und Bautenschutzarbeiten",
+  "ru": "Специалист по защите дерева и зданий",
+  "synonyms": [
+   "Holzschutz",
+   "защита древесины"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "werkstoffpruefer",
+  "de": "Werkstoffprüfer/in",
+  "ru": "Испытатель материалов",
+  "synonyms": [
+   "Materialprüfung",
+   "контроль материалов"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "physiklaborant",
+  "de": "Physiklaborant/in",
+  "ru": "Лаборант-физик",
+  "synonyms": [
+   "Physik",
+   "физика"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "chemielaborant",
+  "de": "Chemielaborant/in",
+  "ru": "Лаборант-химик",
+  "synonyms": [
+   "Labor",
+   "Chemie",
+   "химия",
+   "лаборант"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "laboratory"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "chemikant",
+  "de": "Chemikant/in",
+  "ru": "Химик-технолог",
+  "synonyms": [
+   "Chemieproduktion",
+   "химическое производство"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "pharmakant",
+  "de": "Pharmakant/in",
+  "ru": "Фармацевтический оператор",
+  "synonyms": [
+   "Pharmaproduktion",
+   "фармацевтическое производство"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "biologielaborant",
+  "de": "Biologielaborant/in",
+  "ru": "Лаборант-биолог",
+  "synonyms": [
+   "Biologie",
+   "биология"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "laboratory"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "lacklaborant",
+  "de": "Lacklaborant/in",
+  "ru": "Лаборант по лакокрасочным материалам",
+  "synonyms": [
+   "Lack",
+   "Farbe",
+   "лаки и краски"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "produktionsfachkraft-chemie",
+  "de": "Produktionsfachkraft Chemie",
+  "ru": "Производственный специалист (химия)",
+  "synonyms": [
+   "Chemieproduktion",
+   "химия"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "textillaborant",
+  "de": "Textillaborant/in",
+  "ru": "Лаборант-текстильщик",
+  "synonyms": [
+   "Textil",
+   "текстиль"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "tierpfleger",
+  "de": "Tierpfleger/in",
+  "ru": "Смотритель животных",
+  "synonyms": [
+   "Zoo",
+   "Tierheim",
+   "зоопарк",
+   "приют для животных"
+  ],
+  "osm": [
+   {
+    "key": "tourism",
+    "values": [
+     "zoo"
+    ]
+   },
+   {
+    "key": "amenity",
+    "values": [
+     "animal_shelter"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "pferdewirt",
+  "de": "Pferdewirt/in",
+  "ru": "Коневод",
+  "synonyms": [
+   "Pferde",
+   "Reitstall",
+   "лошади",
+   "конюх"
+  ],
+  "osm": [
+   {
+    "key": "leisure",
+    "values": [
+     "horse_riding"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "tiermedizinischer-fachangestellter",
+  "de": "Tiermedizinische/r Fachangestellte/r",
+  "ru": "Ассистент ветеринара",
+  "synonyms": [
+   "Tierarzthelfer",
+   "Tierarztpraxis",
+   "ветеринар",
+   "ветклиника"
+  ],
+  "osm": [
+   {
+    "key": "amenity",
+    "values": [
+     "veterinary"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "landwirt",
+  "de": "Landwirt/in",
+  "ru": "Фермер",
+  "synonyms": [
+   "Landwirtschaft",
+   "Bauer",
+   "сельское хозяйство",
+   "агро"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "agricultural"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fachkraft-agrarservice",
+  "de": "Fachkraft Agrarservice",
+  "ru": "Специалист по агросервису",
+  "synonyms": [
+   "Agrarservice",
+   "агросервис"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "tierwirt",
+  "de": "Tierwirt/in",
+  "ru": "Животновод",
+  "synonyms": [
+   "Tierhaltung",
+   "Viehzucht",
+   "животноводство"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "fischwirt",
+  "de": "Fischwirt/in",
+  "ru": "Рыбовод",
+  "synonyms": [
+   "Fischerei",
+   "Fischzucht",
+   "рыбоводство"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "forstwirt",
+  "de": "Forstwirt/in",
+  "ru": "Лесник",
+  "synonyms": [
+   "Forst",
+   "Wald",
+   "Förster",
+   "лесное хозяйство"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "revierjaeger",
+  "de": "Revierjäger/in",
+  "ru": "Егерь",
+  "synonyms": [
+   "Jäger",
+   "охотник"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "gaertner",
+  "de": "Gärtner/in",
+  "ru": "Садовник",
+  "synonyms": [
+   "Garten",
+   "Gartenbau",
+   "садоводство"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "garden_centre"
+    ]
+   },
+   {
+    "key": "craft",
+    "values": [
+     "gardener"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "gaertner-garten-landschaftsbau",
+  "de": "Gärtner/in - Garten- und Landschaftsbau",
+  "ru": "Садовник (ландшафтное строительство)",
+  "synonyms": [
+   "Landschaftsgärtner",
+   "Landschaftsbau",
+   "ландшафтный дизайн"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "gardener"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "gaertner-zierpflanzenbau",
+  "de": "Gärtner/in - Zierpflanzenbau",
+  "ru": "Садовник (декоративные растения)",
+  "synonyms": [
+   "Zierpflanzen",
+   "Gärtnerei",
+   "декоративные растения"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "garden_centre"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "gaertner-gemuesebau",
+  "de": "Gärtner/in - Gemüsebau",
+  "ru": "Садовник (овощеводство)",
+  "synonyms": [
+   "Gemüse",
+   "овощи"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "gaertner-baumschule",
+  "de": "Gärtner/in - Baumschule",
+  "ru": "Садовник (питомник)",
+  "synonyms": [
+   "Baumschule",
+   "питомник растений"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "garden_centre"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "florist",
+  "de": "Florist/in",
+  "ru": "Флорист",
+  "synonyms": [
+   "Blumen",
+   "Blumenladen",
+   "цветы",
+   "цветочный магазин"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "florist"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "winzer",
+  "de": "Winzer/in",
+  "ru": "Виноградарь",
+  "synonyms": [
+   "Weinbau",
+   "виноградарство"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "winery"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "pflanzentechnologe",
+  "de": "Pflanzentechnologe/-technologin",
+  "ru": "Технолог растений",
+  "synonyms": [
+   "Pflanzenzucht",
+   "селекция растений"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "hauswirtschafter",
+  "de": "Hauswirtschafter/in",
+  "ru": "Домоправитель",
+  "synonyms": [
+   "Hauswirtschaft",
+   "домашнее хозяйство"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "gebaeudereiniger",
+  "de": "Gebäudereiniger/in",
+  "ru": "Уборщик зданий",
+  "synonyms": [
+   "Reinigung",
+   "Reinigungskraft",
+   "клининг",
+   "уборка"
+  ],
+  "osm": [
+   {
+    "key": "office",
+    "values": [
+     "cleaning"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "textil-und-modenaeher",
+  "de": "Textil- und Modenäher/in",
+  "ru": "Швея-текстильщик",
+  "synonyms": [
+   "Näher",
+   "швея",
+   "шитьё"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "tailor"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "textilreiniger",
+  "de": "Textilreiniger/in",
+  "ru": "Работник химчистки",
+  "synonyms": [
+   "Wäscherei",
+   "химчистка",
+   "прачечная"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "dry_cleaning",
+     "laundry"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "maskenbildner",
+  "de": "Maskenbildner/in",
+  "ru": "Гримёр",
+  "synonyms": [
+   "Maske",
+   "Theater",
+   "грим"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "friseur",
+  "de": "Friseur/in",
+  "ru": "Парикмахер",
+  "synonyms": [
+   "Frisör",
+   "Haarschnitt",
+   "Salon",
+   "парикмахерская",
+   "стилист"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "hairdresser"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "kosmetiker",
+  "de": "Kosmetiker/in",
+  "ru": "Косметолог",
+  "synonyms": [
+   "Kosmetik",
+   "Kosmetikstudio",
+   "косметика"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "beauty"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "medizinische-fachangestellte",
+  "de": "Medizinische/r Fachangestellte/r",
+  "ru": "Медицинский ассистент",
+  "synonyms": [
+   "MFA",
+   "Arzthelferin",
+   "Arztpraxis",
+   "помощник врача",
+   "медсестра в клинике"
+  ],
+  "osm": [
+   {
+    "key": "amenity",
+    "values": [
+     "doctors",
+     "clinic"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "zahnmedizinische-fachangestellte",
+  "de": "Zahnmedizinische/r Fachangestellte/r",
+  "ru": "Стоматологический ассистент",
+  "synonyms": [
+   "ZFA",
+   "Zahnarzthelferin",
+   "Zahnarztpraxis",
+   "ассистент стоматолога",
+   "зубной помощник"
+  ],
+  "osm": [
+   {
+    "key": "amenity",
+    "values": [
+     "dentist"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "pflegefachmann",
+  "de": "Pflegefachmann/-frau",
+  "ru": "Специалист по уходу (медбрат/медсестра)",
+  "synonyms": [
+   "Pflege",
+   "Krankenpfleger",
+   "Altenpfleger",
+   "Krankenschwester",
+   "медсестра"
+  ],
+  "osm": [
+   {
+    "key": "amenity",
+    "values": [
+     "hospital",
+     "clinic",
+     "nursing_home"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "pflegeassistent",
+  "de": "Pflegeassistent/in",
+  "ru": "Ассистент по уходу",
+  "synonyms": [
+   "Pflegehelfer",
+   "помощник по уходу"
+  ],
+  "osm": [
+   {
+    "key": "amenity",
+    "values": [
+     "nursing_home"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "altenpflegehelfer",
+  "de": "Altenpflegehelfer/in",
+  "ru": "Помощник по уходу за пожилыми",
+  "synonyms": [
+   "Pflegehelfer",
+   "помощник сиделки"
+  ],
+  "osm": [
+   {
+    "key": "amenity",
+    "values": [
+     "nursing_home"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "heilerziehungspfleger",
+  "de": "Heilerziehungspfleger/in",
+  "ru": "Специальный педагог по уходу",
+  "synonyms": [
+   "Behindertenhilfe",
+   "помощь людям с инвалидностью",
+   "инклюзия"
+  ],
+  "osm": [
+   {
+    "key": "amenity",
+    "values": [
+     "social_facility"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "erzieher",
+  "de": "Erzieher/in",
+  "ru": "Воспитатель",
+  "synonyms": [
+   "Kita",
+   "Kindergarten",
+   "воспитатель детского сада",
+   "детсад"
+  ],
+  "osm": [
+   {
+    "key": "amenity",
+    "values": [
+     "kindergarten"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "kinderpfleger",
+  "de": "Kinderpfleger/in",
+  "ru": "Няня-помощник воспитателя",
+  "synonyms": [
+   "Kita-Helfer",
+   "Kinderbetreuung",
+   "помощник воспитателя"
+  ],
+  "osm": [
+   {
+    "key": "amenity",
+    "values": [
+     "kindergarten"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "sozialpaedagogischer-assistent",
+  "de": "Sozialpädagogische/r Assistent/in",
+  "ru": "Социально-педагогический ассистент",
+  "synonyms": [
+   "SPA",
+   "Kita",
+   "педагогический ассистент"
+  ],
+  "osm": [
+   {
+    "key": "amenity",
+    "values": [
+     "kindergarten"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "ergotherapeut",
+  "de": "Ergotherapeut/in",
+  "ru": "Эрготерапевт",
+  "synonyms": [
+   "Ergotherapie",
+   "трудотерапия",
+   "эрготерапия"
+  ],
+  "osm": [
+   {
+    "key": "healthcare",
+    "values": [
+     "occupational_therapist"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "physiotherapeut",
+  "de": "Physiotherapeut/in",
+  "ru": "Физиотерапевт",
+  "synonyms": [
+   "Krankengymnast",
+   "Physiotherapie",
+   "физиотерапия",
+   "массажист"
+  ],
+  "osm": [
+   {
+    "key": "healthcare",
+    "values": [
+     "physiotherapist"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "masseur-und-medizinischer-bademeister",
+  "de": "Masseur/in und medizinische/r Bademeister/in",
+  "ru": "Массажист и бальнеолог",
+  "synonyms": [
+   "Massage",
+   "Bademeister",
+   "массаж"
+  ],
+  "osm": [
+   {
+    "key": "healthcare",
+    "values": [
+     "physiotherapist"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "logopaede",
+  "de": "Logopäde/Logopädin",
+  "ru": "Логопед",
+  "synonyms": [
+   "Logopädie",
+   "Sprachtherapie",
+   "речевая терапия"
+  ],
+  "osm": [
+   {
+    "key": "healthcare",
+    "values": [
+     "speech_therapist"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "diaetassistent",
+  "de": "Diätassistent/in",
+  "ru": "Диетолог-ассистент",
+  "synonyms": [
+   "Ernährung",
+   "Diät",
+   "диетология",
+   "питание"
+  ],
+  "osm": [
+   {
+    "key": "healthcare",
+    "values": [
+     "dietitian"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "pharmazeutisch-kaufmaennischer-angestellter",
+  "de": "Pharmazeutisch-kaufmännische/r Angestellte/r",
+  "ru": "Фармацевтический коммерческий сотрудник",
+  "synonyms": [
+   "PKA",
+   "Apotheke",
+   "аптека"
+  ],
+  "osm": [
+   {
+    "key": "amenity",
+    "values": [
+     "pharmacy"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "pharmazeutisch-technischer-assistent",
+  "de": "Pharmazeutisch-technische/r Assistent/in",
+  "ru": "Фармацевтический технический ассистент",
+  "synonyms": [
+   "PTA",
+   "Apotheke",
+   "аптекарь",
+   "аптека"
+  ],
+  "osm": [
+   {
+    "key": "amenity",
+    "values": [
+     "pharmacy"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "operationstechnischer-assistent",
+  "de": "Operationstechnische/r Assistent/in",
+  "ru": "Операционный ассистент",
+  "synonyms": [
+   "OTA",
+   "OP",
+   "операционная",
+   "хирургический ассистент"
+  ],
+  "osm": [
+   {
+    "key": "amenity",
+    "values": [
+     "hospital"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "anaesthesietechnischer-assistent",
+  "de": "Anästhesietechnische/r Assistent/in",
+  "ru": "Ассистент анестезиолога",
+  "synonyms": [
+   "ATA",
+   "Anästhesie",
+   "анестезия"
+  ],
+  "osm": [
+   {
+    "key": "amenity",
+    "values": [
+     "hospital"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "notfallsanitaeter",
+  "de": "Notfallsanitäter/in",
+  "ru": "Парамедик",
+  "synonyms": [
+   "Rettungsdienst",
+   "Rettungssanitäter",
+   "скорая помощь",
+   "спасатель"
+  ],
+  "osm": [
+   {
+    "key": "emergency",
+    "values": [
+     "ambulance_station"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "zahntechniker",
+  "de": "Zahntechniker/in",
+  "ru": "Зубной техник",
+  "synonyms": [
+   "Zahnlabor",
+   "Dentallabor",
+   "зубное протезирование"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "dental_technician"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "augenoptiker",
+  "de": "Augenoptiker/in",
+  "ru": "Оптик",
+  "synonyms": [
+   "Brille",
+   "Optiker",
+   "очки",
+   "оптика"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "optician"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "hoergeraeteakustiker",
+  "de": "Hörakustiker/in",
+  "ru": "Слухопротезист",
+  "synonyms": [
+   "Hörgeräte",
+   "слуховые аппараты"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "hearing_aids"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "orthopaedietechniker",
+  "de": "Orthopädietechnik-Mechaniker/in",
+  "ru": "Техник-ортопед",
+  "synonyms": [
+   "Orthopädie",
+   "Prothesen",
+   "протезирование",
+   "ортопедия"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "medical_supply"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "orthopaedieschuhmacher",
+  "de": "Orthopädieschuhmacher/in",
+  "ru": "Ортопедический сапожник",
+  "synonyms": [
+   "Orthopädische Schuhe",
+   "ортопедическая обувь"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "shoes",
+     "medical_supply"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "chirurgiemechaniker",
+  "de": "Chirurgiemechaniker/in",
+  "ru": "Механик хирургических инструментов",
+  "synonyms": [
+   "Medizintechnik",
+   "медтехника"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "sportfachmann",
+  "de": "Sportfachmann/-frau",
+  "ru": "Спортивный специалист",
+  "synonyms": [
+   "Sport",
+   "спорт",
+   "спортивный работник"
+  ],
+  "osm": [
+   {
+    "key": "leisure",
+    "values": [
+     "sports_centre"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "schwimmmeister",
+  "de": "Fachangestellte/r für Bäderbetriebe",
+  "ru": "Специалист по банно-бассейновому хозяйству",
+  "synonyms": [
+   "Schwimmbad",
+   "Bademeister",
+   "бассейн",
+   "спасатель на воде"
+  ],
+  "osm": [
+   {
+    "key": "leisure",
+    "values": [
+     "swimming_pool"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "justizfachangestellter",
+  "de": "Justizfachangestellte/r",
+  "ru": "Специалист по юстиции",
+  "synonyms": [
+   "Gericht",
+   "Justiz",
+   "суд",
+   "секретарь суда"
+  ],
+  "osm": [
+   {
+    "key": "amenity",
+    "values": [
+     "courthouse"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "musikfachhaendler",
+  "de": "Musikfachhändler/in",
+  "ru": "Продавец музыкальных товаров",
+  "synonyms": [
+   "Musikalienhandel",
+   "музыкальный магазин"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "musical_instrument"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "geigenbauer",
+  "de": "Geigenbauer/in",
+  "ru": "Скрипичный мастер",
+  "synonyms": [
+   "Streichinstrument",
+   "скрипки"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "instrument_maker"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "holzblasinstrumentenmacher",
+  "de": "Holzblasinstrumentenmacher/in",
+  "ru": "Мастер духовых деревянных инструментов",
+  "synonyms": [
+   "Flöte",
+   "Klarinette",
+   "духовые инструменты"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "instrument_maker"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "metallblasinstrumentenmacher",
+  "de": "Metallblasinstrumentenmacher/in",
+  "ru": "Мастер медных духовых инструментов",
+  "synonyms": [
+   "Trompete",
+   "труба",
+   "медные духовые"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "instrument_maker"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "klavier-und-cembalobauer",
+  "de": "Klavier- und Cembalobauer/in",
+  "ru": "Мастер фортепиано и клавесинов",
+  "synonyms": [
+   "Klavier",
+   "Piano",
+   "пианино",
+   "рояль"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "instrument_maker"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "orgelbauer",
+  "de": "Orgelbauer/in",
+  "ru": "Органный мастер",
+  "synonyms": [
+   "Orgel",
+   "орган"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "instrument_maker"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "zupfinstrumentenmacher",
+  "de": "Zupfinstrumentenmacher/in",
+  "ru": "Мастер щипковых инструментов",
+  "synonyms": [
+   "Gitarre",
+   "гитара"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "instrument_maker"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "goldschmied",
+  "de": "Goldschmied/in",
+  "ru": "Золотых дел мастер",
+  "synonyms": [
+   "Schmuck",
+   "Juwelier",
+   "ювелир",
+   "украшения"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "jeweller"
+    ]
+   },
+   {
+    "key": "shop",
+    "values": [
+     "jewelry"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "silberschmied",
+  "de": "Silberschmied/in",
+  "ru": "Серебряных дел мастер",
+  "synonyms": [
+   "Silber",
+   "серебро"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "jeweller"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "uhrmacher",
+  "de": "Uhrmacher/in",
+  "ru": "Часовщик",
+  "synonyms": [
+   "Uhren",
+   "Uhrenreparatur",
+   "часы",
+   "часовой мастер"
+  ],
+  "osm": [
+   {
+    "key": "shop",
+    "values": [
+     "watches"
+    ]
+   },
+   {
+    "key": "craft",
+    "values": [
+     "watchmaker"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "graveur",
+  "de": "Graveur/in",
+  "ru": "Гравёр",
+  "synonyms": [
+   "Gravur",
+   "гравировка"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "engraver"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "steinmetz",
+  "de": "Steinmetz/in und Steinbildhauer/in",
+  "ru": "Каменотёс и скульптор по камню",
+  "synonyms": [
+   "Steinmetz",
+   "Bildhauer",
+   "Grabmal",
+   "каменотёс"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "stonemason"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "natursteinmechaniker",
+  "de": "Naturwerksteinmechaniker/in",
+  "ru": "Механик по натуральному камню",
+  "synonyms": [
+   "Naturstein",
+   "природный камень"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "stonemason"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "keramiker",
+  "de": "Keramiker/in",
+  "ru": "Керамист",
+  "synonyms": [
+   "Töpfer",
+   "Keramik",
+   "гончар",
+   "керамика"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "pottery"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "glasapparatebauer",
+  "de": "Glasapparatebauer/in",
+  "ru": "Мастер стеклянных приборов",
+  "synonyms": [
+   "Laborglas",
+   "лабораторное стекло"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "glaziery"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "glasveredler",
+  "de": "Glasveredler/in",
+  "ru": "Мастер по художественной обработке стекла",
+  "synonyms": [
+   "Glasmalerei",
+   "витраж"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "glaziery"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "holzbildhauer",
+  "de": "Holzbildhauer/in",
+  "ru": "Резчик по дереву",
+  "synonyms": [
+   "Holzschnitzer",
+   "резьба по дереву"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "carver"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "drechsler",
+  "de": "Drechsler/in (Elfenbeinschnitzer)",
+  "ru": "Токарь по дереву",
+  "synonyms": [
+   "Drechselei",
+   "деревянные изделия"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "carpenter"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "schuhmacher",
+  "de": "Schuhmacher/in",
+  "ru": "Сапожник",
+  "synonyms": [
+   "Schuhreparatur",
+   "Schuster",
+   "ремонт обуви",
+   "сапожник"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "shoemaker"
+    ]
+   },
+   {
+    "key": "shop",
+    "values": [
+     "shoe_repair"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "sattler",
+  "de": "Sattler/in",
+  "ru": "Шорник",
+  "synonyms": [
+   "Sattlerei",
+   "шорное дело"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "saddler"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "massschneider",
+  "de": "Maßschneider/in",
+  "ru": "Портной",
+  "synonyms": [
+   "Schneider",
+   "Schneiderei",
+   "Änderungsschneiderei",
+   "ателье",
+   "портной"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "tailor"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "modist",
+  "de": "Modist/in",
+  "ru": "Модистка",
+  "synonyms": [
+   "Hut",
+   "Hutmacher",
+   "шляпы"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "hatmaker"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "textil-und-modeschneider",
+  "de": "Textil- und Modeschneider/in",
+  "ru": "Модельер-закройщик",
+  "synonyms": [
+   "Mode",
+   "Bekleidung",
+   "мода",
+   "одежда"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "tailor"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "produktveredler-textil",
+  "de": "Produktveredler/in Textil",
+  "ru": "Мастер отделки текстиля",
+  "synonyms": [
+   "Textilveredelung",
+   "отделка тканей"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "textilgestalter",
+  "de": "Textilgestalter/in im Handwerk",
+  "ru": "Дизайнер текстиля",
+  "synonyms": [
+   "Textil",
+   "Stickerei",
+   "вышивка"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "polster-und-dekorationsnaeher",
+  "de": "Polster- und Dekorationsnäher/in",
+  "ru": "Швея по обивке и декору",
+  "synonyms": [
+   "Polsterei",
+   "Dekoration",
+   "обивка"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "upholsterer"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "schornsteinfeger",
+  "de": "Schornsteinfeger/in",
+  "ru": "Трубочист",
+  "synonyms": [
+   "Kaminkehrer",
+   "Kamin",
+   "печные трубы"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "chimney_sweeper"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "bergbautechnologe",
+  "de": "Bergbautechnologe/-technologin",
+  "ru": "Технолог горного дела",
+  "synonyms": [
+   "Bergbau",
+   "Bergmann",
+   "горное дело",
+   "шахтёр"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "geruestbauer",
+  "de": "Gerüstbauer/in",
+  "ru": "Строитель лесов",
+  "synonyms": [
+   "Gerüst",
+   "строительные леса"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "scaffolder"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "baugeraetefuehrer",
+  "de": "Baugeräteführer/in",
+  "ru": "Машинист строительной техники",
+  "synonyms": [
+   "Baumaschinen",
+   "Bagger",
+   "экскаваторщик",
+   "строительная техника"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "builder"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "feuerungs-und-schornsteinbauer",
+  "de": "Feuerungs- und Schornsteinbauer/in",
+  "ru": "Печной и дымоходный мастер",
+  "synonyms": [
+   "Schornsteinbau",
+   "дымоходы"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "bauwerksabdichter",
+  "de": "Bauwerksabdichter/in",
+  "ru": "Гидроизолировщик",
+  "synonyms": [
+   "Abdichtung",
+   "гидроизоляция"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "roofer"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "giesserei-mechaniker",
+  "de": "Gießereimechaniker/in",
+  "ru": "Литейщик-механик",
+  "synonyms": [
+   "Gießerei",
+   "литьё",
+   "литейное производство"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "oberflaechenbeschichter",
+  "de": "Oberflächenbeschichter/in",
+  "ru": "Специалист по обработке поверхностей",
+  "synonyms": [
+   "Galvanik",
+   "гальваника"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "fachkraft-fuer-automatenservice",
+  "de": "Fachkraft für Automatenservice",
+  "ru": "Специалист по обслуживанию автоматов",
+  "synonyms": [
+   "Automaten",
+   "торговые автоматы"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "fachkraft-fuer-moebel-kuechen-umzugsservice",
+  "de": "Fachkraft für Möbel-, Küchen- und Umzugsservice",
+  "ru": "Специалист по мебели, кухням и переездам",
+  "synonyms": [
+   "Umzug",
+   "Möbelpacker",
+   "переезд",
+   "грузчик"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "elektroniker-gebaeudesystemintegration",
+  "de": "Elektroniker/in für Gebäudesystemintegration",
+  "ru": "Электроник по интеграции систем зданий",
+  "synonyms": [
+   "Smart Home",
+   "Gebäudeautomation",
+   "умный дом"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "electrician"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "verfahrenstechnologe-metall",
+  "de": "Verfahrenstechnologe/-technologin Metall",
+  "ru": "Технолог металлургических процессов",
+  "synonyms": [
+   "Stahlwerk",
+   "металлургический технолог"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "verfahrenstechnologe-muehlen",
+  "de": "Verfahrenstechnologe/-technologin in der Mühlen- und Getreidewirtschaft",
+  "ru": "Технолог мукомольной промышленности",
+  "synonyms": [
+   "Müller",
+   "Mühle",
+   "мукомол",
+   "мельница"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "mill"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "fachkraft-strassen-verkehrstechnik",
+  "de": "Fachkraft für Straßen- und Verkehrstechnik",
+  "ru": "Специалист по дорожной и транспортной технике",
+  "synonyms": [
+   "Straßenmeisterei",
+   "дорожная служба"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "wasserbauer",
+  "de": "Wasserbauer/in",
+  "ru": "Гидротехник-строитель",
+  "synonyms": [
+   "Wasserbau",
+   "гидротехника"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "hochbaufacharbeiter",
+  "de": "Hochbaufacharbeiter/in",
+  "ru": "Квалифицированный рабочий наземного строительства",
+  "synonyms": [
+   "Hochbau",
+   "наземное строительство"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "builder"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "ausbaufacharbeiter",
+  "de": "Ausbaufacharbeiter/in",
+  "ru": "Квалифицированный рабочий по отделке",
+  "synonyms": [
+   "Ausbau",
+   "отделочные работы"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "builder"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "schilder-und-lichtreklamehersteller",
+  "de": "Schilder- und Lichtreklamehersteller/in",
+  "ru": "Изготовитель вывесок и светореклам",
+  "synonyms": [
+   "Lichtwerbung",
+   "Beschriftung",
+   "наружная реклама"
+  ],
+  "osm": [
+   {
+    "key": "craft",
+    "values": [
+     "sign_maker"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "mikrotechnologe",
+  "de": "Mikrotechnologe/-technologin",
+  "ru": "Микротехнолог",
+  "synonyms": [
+   "Mikrosystemtechnik",
+   "Halbleiter",
+   "микротехнологии"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "produktionstechnologe",
+  "de": "Produktionstechnologe/-technologin",
+  "ru": "Технолог производства",
+  "synonyms": [
+   "Produktionstechnik",
+   "производственные технологии"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "servicefahrer",
+  "de": "Servicefahrer/in",
+  "ru": "Водитель-сервисмен",
+  "synonyms": [
+   "Fahrer",
+   "Zusteller",
+   "водитель",
+   "доставка"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "gestalter-visuelles-marketing",
+  "de": "Gestalter/in für visuelles Marketing",
+  "ru": "Дизайнер визуального маркетинга",
+  "synonyms": [
+   "Dekorateur",
+   "Schaufenster",
+   "оформитель витрин"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "kaufmann-kurier-express-post",
+  "de": "Kaufmann/-frau für Kurier-, Express- und Postdienstleistungen",
+  "ru": "Коммерсант по курьерским, экспресс и почтовым услугам",
+  "synonyms": [
+   "KEP",
+   "Post",
+   "курьерская служба"
+  ],
+  "osm": [
+   {
+    "key": "amenity",
+    "values": [
+     "post_office"
+    ]
+   }
+  ],
+  "praktikumField": false
+ },
+ {
+  "id": "leichtflugzeugbauer",
+  "de": "Leichtflugzeugbauer/in",
+  "ru": "Строитель лёгких самолётов",
+  "synonyms": [
+   "Flugzeugbau",
+   "авиастроение"
+  ],
+  "osm": [],
+  "praktikumField": false
+ },
+ {
+  "id": "field-marketing",
+  "de": "Marketing",
+  "ru": "Маркетинг",
+  "synonyms": [
+   "Werbung",
+   "Öffentlichkeitsarbeit",
+   "реклама",
+   "PR"
+  ],
+  "osm": [],
+  "praktikumField": true
+ },
+ {
+  "id": "field-it-softwareentwicklung",
+  "de": "IT/Softwareentwicklung",
+  "ru": "IT / разработка ПО",
+  "synonyms": [
+   "Informatik",
+   "Programmierung",
+   "информатика",
+   "программирование"
+  ],
+  "osm": [],
+  "praktikumField": true
+ },
+ {
+  "id": "field-pflege",
+  "de": "Pflege",
+  "ru": "Уход и медицина (Pflege)",
+  "synonyms": [
+   "Krankenhaus",
+   "Altenheim",
+   "уход",
+   "больница"
+  ],
+  "osm": [],
+  "praktikumField": true
+ },
+ {
+  "id": "field-buero-verwaltung",
+  "de": "Büro/Verwaltung",
+  "ru": "Офис / администрация",
+  "synonyms": [
+   "Büro",
+   "Sekretariat",
+   "офис",
+   "секретариат"
+  ],
+  "osm": [],
+  "praktikumField": true
+ },
+ {
+  "id": "field-handwerk",
+  "de": "Handwerk",
+  "ru": "Ремесло",
+  "synonyms": [
+   "Werkstatt",
+   "мастерская",
+   "ремесленник"
+  ],
+  "osm": [],
+  "praktikumField": true
+ },
+ {
+  "id": "field-einzelhandel",
+  "de": "Einzelhandel",
+  "ru": "Розничная торговля",
+  "synonyms": [
+   "Laden",
+   "Verkauf",
+   "магазин",
+   "продажи"
+  ],
+  "osm": [],
+  "praktikumField": true
+ },
+ {
+  "id": "field-gastronomie",
+  "de": "Gastronomie",
+  "ru": "Гастрономия / общепит",
+  "synonyms": [
+   "Restaurant",
+   "Küche",
+   "ресторан",
+   "кухня"
+  ],
+  "osm": [],
+  "praktikumField": true
+ },
+ {
+  "id": "field-logistik",
+  "de": "Logistik",
+  "ru": "Логистика",
+  "synonyms": [
+   "Lager",
+   "Transport",
+   "склад",
+   "транспорт"
+  ],
+  "osm": [],
+  "praktikumField": true
+ },
+ {
+  "id": "field-erziehung",
+  "de": "Erziehung",
+  "ru": "Воспитание и образование",
+  "synonyms": [
+   "Kita",
+   "Schule",
+   "детский сад",
+   "школа"
+  ],
+  "osm": [],
+  "praktikumField": true
+ },
+ {
+  "id": "field-medizin",
+  "de": "Medizin",
+  "ru": "Медицина",
+  "synonyms": [
+   "Arztpraxis",
+   "Klinik",
+   "врач",
+   "клиника"
+  ],
+  "osm": [],
+  "praktikumField": true
+ },
+ {
+  "id": "field-recht",
+  "de": "Recht",
+  "ru": "Право",
+  "synonyms": [
+   "Kanzlei",
+   "Jura",
+   "юриспруденция",
+   "адвокат"
+  ],
+  "osm": [],
+  "praktikumField": true
+ },
+ {
+  "id": "field-finanzen",
+  "de": "Finanzen",
+  "ru": "Финансы",
+  "synonyms": [
+   "Bank",
+   "Versicherung",
+   "банк",
+   "страхование"
+  ],
+  "osm": [],
+  "praktikumField": true
+ },
+ {
+  "id": "field-design",
+  "de": "Design",
+  "ru": "Дизайн",
+  "synonyms": [
+   "Grafik",
+   "Gestaltung",
+   "графика",
+   "оформление"
+  ],
+  "osm": [],
+  "praktikumField": true
+ },
+ {
+  "id": "field-medien",
+  "de": "Medien",
+  "ru": "Медиа",
+  "synonyms": [
+   "Journalismus",
+   "Film",
+   "журналистика",
+   "кино"
+  ],
+  "osm": [],
+  "praktikumField": true
+ },
+ {
+  "id": "field-elektrotechnik",
+  "de": "Elektrotechnik",
+  "ru": "Электротехника",
+  "synonyms": [
+   "Elektrik",
+   "Elektronik",
+   "электрика",
+   "электроника"
+  ],
+  "osm": [],
+  "praktikumField": true
+ },
+ {
+  "id": "field-maschinenbau",
+  "de": "Maschinenbau",
+  "ru": "Машиностроение",
+  "synonyms": [
+   "Mechanik",
+   "Konstruktion",
+   "механика",
+   "конструирование"
+  ],
+  "osm": [],
+  "praktikumField": true
+ },
+ {
+  "id": "field-bau",
+  "de": "Bau",
+  "ru": "Строительство",
+  "synonyms": [
+   "Baustelle",
+   "Architektur",
+   "стройка",
+   "архитектура"
+  ],
+  "osm": [],
+  "praktikumField": true
+ },
+ {
+  "id": "field-hotel",
+  "de": "Hotel",
+  "ru": "Гостиничное дело",
+  "synonyms": [
+   "Rezeption",
+   "Hotellerie",
+   "отель",
+   "ресепшн"
+  ],
+  "osm": [],
+  "praktikumField": true
+ },
+ {
+  "id": "field-tourismus",
+  "de": "Tourismus",
+  "ru": "Туризм",
+  "synonyms": [
+   "Reisebüro",
+   "Reisen",
+   "турагентство",
+   "путешествия"
+  ],
+  "osm": [],
+  "praktikumField": true
+ },
+ {
+  "id": "field-personalwesen",
+  "de": "Personalwesen",
+  "ru": "Кадры (HR)",
+  "synonyms": [
+   "HR",
+   "Recruiting",
+   "отдел кадров",
+   "рекрутинг"
+  ],
+  "osm": [],
+  "praktikumField": true
+ },
+ {
+  "id": "field-vertrieb",
+  "de": "Vertrieb",
+  "ru": "Продажи / сбыт",
+  "synonyms": [
+   "Verkauf",
+   "Sales",
+   "продажи",
+   "сбыт"
+  ],
+  "osm": [],
+  "praktikumField": true
+ },
+ {
+  "id": "field-labor",
+  "de": "Labor",
+  "ru": "Лаборатория",
+  "synonyms": [
+   "Forschung",
+   "Chemie",
+   "исследования",
+   "химия"
+  ],
+  "osm": [],
+  "praktikumField": true
+ },
+ {
+  "id": "field-sozialarbeit",
+  "de": "Sozialarbeit",
+  "ru": "Социальная работа",
+  "synonyms": [
+   "Soziales",
+   "Jugendhilfe",
+   "социальная сфера",
+   "помощь молодёжи"
+  ],
+  "osm": [],
+  "praktikumField": true
+ },
+ {
+  "id": "field-landwirtschaft",
+  "de": "Landwirtschaft",
+  "ru": "Сельское хозяйство",
+  "synonyms": [
+   "Bauernhof",
+   "Gartenbau",
+   "ферма",
+   "садоводство"
+  ],
+  "osm": [],
+  "praktikumField": true
+ },
+ {
+  "id": "field-kfz",
+  "de": "Kfz",
+  "ru": "Автомобили (Kfz)",
+  "synonyms": [
+   "Autowerkstatt",
+   "Autohaus",
+   "автосервис",
+   "автосалон"
+  ],
+  "osm": [],
+  "praktikumField": true
+ }
+]

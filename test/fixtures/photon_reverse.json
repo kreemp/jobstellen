@@ -1,0 +1,34 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "W",
+    "osm_id": 997873161,
+    "osm_key": "highway",
+    "osm_value": "secondary",
+    "type": "street",
+    "name": "Steinstraße",
+    "district": "Altstadt",
+    "city": "Hamburg",
+    "country": "Deutschland",
+    "postcode": "20095",
+    "countrycode": "DE",
+    "extent": [
+     9.9994529,
+     53.5499737,
+     10.0002008,
+     53.5499277
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.9998268,
+     53.5499509
+    ]
+   }
+  }
+ ]
+}

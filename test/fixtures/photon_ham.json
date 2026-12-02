@@ -1,0 +1,254 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "R",
+    "osm_id": 62782,
+    "osm_key": "place",
+    "osm_value": "city",
+    "type": "city",
+    "name": "Hamburg",
+    "country": "Deutschland",
+    "countrycode": "DE",
+    "extra": {
+     "admin_level": "4"
+    },
+    "extent": [
+     8.1044993,
+     54.02765,
+     10.3252805,
+     53.3951118
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.0013165,
+     53.5501721
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "R",
+    "osm_id": 120256,
+    "osm_key": "place",
+    "osm_value": "village",
+    "type": "city",
+    "name": "Ham unter Warsberg",
+    "county": "Moselle",
+    "state": "Groß-Osten",
+    "country": "Frankreich",
+    "postcode": "57880",
+    "countrycode": "FR",
+    "extra": {
+     "admin_level": "8"
+    },
+    "extent": [
+     6.628242,
+     49.1981447,
+     6.6776446,
+     49.1636091
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6467482,
+     49.1792357
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "R",
+    "osm_id": 62499,
+    "osm_key": "place",
+    "osm_value": "city",
+    "type": "city",
+    "name": "Hamm",
+    "state": "Nordrhein-Westfalen",
+    "country": "Deutschland",
+    "countrycode": "DE",
+    "extra": {
+     "admin_level": "6"
+    },
+    "extent": [
+     7.6747699,
+     51.744595,
+     7.9974351,
+     51.5778398
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.8191185,
+     51.681281
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "R",
+    "osm_id": 1152578,
+    "osm_key": "place",
+    "osm_value": "village",
+    "type": "city",
+    "name": "Hampat",
+    "county": "Moselle",
+    "state": "Groß-Osten",
+    "country": "Frankreich",
+    "postcode": "57670",
+    "countrycode": "FR",
+    "extra": {
+     "admin_level": "8"
+    },
+    "extent": [
+     6.9037015,
+     48.9400792,
+     6.9282042,
+     48.9171206
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.9192069,
+     48.923935
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "R",
+    "osm_id": 120266,
+    "osm_key": "place",
+    "osm_value": "village",
+    "type": "city",
+    "name": "Hambach",
+    "county": "Moselle",
+    "state": "Groß-Osten",
+    "country": "Frankreich",
+    "postcode": "57910",
+    "countrycode": "FR",
+    "extra": {
+     "admin_level": "8"
+    },
+    "extent": [
+     7.002221,
+     49.0931091,
+     7.0784901,
+     49.0303156
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.0372308,
+     49.0613593
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "R",
+    "osm_id": 2927776,
+    "osm_key": "place",
+    "osm_value": "village",
+    "type": "city",
+    "name": "Hammeville",
+    "county": "Meurthe-et-Moselle",
+    "state": "Groß-Osten",
+    "country": "Frankreich",
+    "postcode": "54330",
+    "countrycode": "FR",
+    "extra": {
+     "admin_level": "8"
+    },
+    "extent": [
+     6.0550031,
+     48.519148,
+     6.0963371,
+     48.4816486
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.0666054,
+     48.4999526
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "R",
+    "osm_id": 1730383,
+    "osm_key": "place",
+    "osm_value": "town",
+    "type": "city",
+    "name": "Hameln",
+    "county": "Landkreis Hameln-Pyrmont",
+    "state": "Niedersachsen",
+    "country": "Deutschland",
+    "countrycode": "DE",
+    "extra": {
+     "admin_level": "8"
+    },
+    "extent": [
+     9.2592036,
+     52.1675652,
+     9.4617832,
+     52.0453418
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.3563956,
+     52.1041243
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "R",
+    "osm_id": 1152685,
+    "osm_key": "place",
+    "osm_value": "village",
+    "type": "city",
+    "name": "Hamm",
+    "county": "Eifelkreis Bitburg-Prüm",
+    "state": "Rheinland-Pfalz",
+    "country": "Deutschland",
+    "countrycode": "DE",
+    "extra": {
+     "admin_level": "8"
+    },
+    "extent": [
+     6.4099448,
+     50.0241676,
+     6.4328185,
+     50.0090781
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.4184628,
+     50.0165178
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,999 @@
+// ignore_for_file: deprecated_member_use
+
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for German (`de`).
+class AppLocalizationsDe extends AppLocalizations {
+  AppLocalizationsDe([String locale = 'de']) : super(locale);
+
+  @override
+  String get appTitle => 'Jobstellen';
+
+  @override
+  String get navSearch => 'Suche';
+
+  @override
+  String get navFavorites => 'Favoriten';
+
+  @override
+  String get navSettings => 'Einstellungen';
+
+  @override
+  String get placeholderNote => 'Dieser Bildschirm ist noch in Arbeit.';
+
+  @override
+  String get actionRetry => 'Erneut versuchen';
+
+  @override
+  String get actionCancel => 'Abbrechen';
+
+  @override
+  String get actionClose => 'Schließen';
+
+  @override
+  String get actionCopy => 'Kopieren';
+
+  @override
+  String get actionCopied => 'Kopiert';
+
+  @override
+  String get actionUndo => 'Rückgängig';
+
+  @override
+  String get actionDelete => 'Löschen';
+
+  @override
+  String get actionSave => 'Speichern';
+
+  @override
+  String get actionShowMore => 'Mehr anzeigen';
+
+  @override
+  String get actionShowLess => 'Weniger anzeigen';
+
+  @override
+  String get actionOpenWebsite => 'Website öffnen';
+
+  @override
+  String get noData => 'Keine Daten';
+
+  @override
+  String get linkOpenFailed => 'Link konnte nicht geöffnet werden';
+
+  @override
+  String get searchTitle => 'Ausbildung und Praktikum in deiner Nähe';
+
+  @override
+  String get searchProfessionLabel => 'Wunschberuf oder Stelle';
+
+  @override
+  String get searchProfessionHint => 'Zum Beispiel Koch oder Bäcker';
+
+  @override
+  String get searchProfessionHelper => 'Leer lassen, um alle Stellen zu sehen';
+
+  @override
+  String get searchRecentQuery => 'Letzte Suche';
+
+  @override
+  String get searchCityLabel => 'Ort oder PLZ';
+
+  @override
+  String get searchCityHint => 'Hamburg oder 20095';
+
+  @override
+  String get searchCityNotFound =>
+      'Ort nicht gefunden. Prüfe die Schreibweise oder gib eine PLZ ein.';
+
+  @override
+  String get searchCityError => 'Ortsvorschläge konnten nicht geladen werden.';
+
+  @override
+  String get searchMyLocation => 'Mein Standort';
+
+  @override
+  String get searchLocating => 'Standort wird ermittelt…';
+
+  @override
+  String get searchLocationFailed => 'Standort konnte nicht ermittelt werden.';
+
+  @override
+  String get searchRadiusLabel => 'Umkreis';
+
+  @override
+  String radiusKm(int km) {
+    return '$km km';
+  }
+
+  @override
+  String distanceKm(String distance) {
+    return '$distance km';
+  }
+
+  @override
+  String get searchTypeLabel => 'Art der Stelle';
+
+  @override
+  String get typeAusbildung => 'Ausbildung';
+
+  @override
+  String get typePraktikum => 'Praktikum';
+
+  @override
+  String get typeBoth => 'Beides';
+
+  @override
+  String get searchIncludeInitiative => 'Firmen ohne Stellenangebote';
+
+  @override
+  String get searchIncludeInitiativeHint => 'Für eine Initiativbewerbung';
+
+  @override
+  String get searchSubmit => 'Suchen';
+
+  @override
+  String get searchNeedCity => 'Wähle zuerst einen Ort';
+
+  @override
+  String get searchRecentCities => 'Zuletzt gesuchte Orte';
+
+  @override
+  String get searchSubtitle =>
+      'Stellen der Bundesagentur für Arbeit und von Arbeitnow, dazu Firmen in der Nähe aus OpenStreetMap';
+
+  @override
+  String searchProfessionQueryAs(String query) {
+    return 'Gesucht wird: $query';
+  }
+
+  @override
+  String get actionClear => 'Leeren';
+
+  @override
+  String get resultsTitle => 'Ergebnisse';
+
+  @override
+  String get resultsAnyProfession => 'Alle Berufe';
+
+  @override
+  String resultsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Firmen',
+      one: '$count Firma',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resultsNoSearch =>
+      'Wähle im Tab „Suche“ einen Ort, dann erscheinen hier die Firmen.';
+
+  @override
+  String get resultsLoading => 'Firmen werden gesucht…';
+
+  @override
+  String get sortLabel => 'Sortierung';
+
+  @override
+  String get sortRating => 'Nach Bewertung';
+
+  @override
+  String get sortDistance => 'Nach Entfernung';
+
+  @override
+  String get sortDate => 'Nach Datum';
+
+  @override
+  String get viewList => 'Liste';
+
+  @override
+  String get viewMap => 'Karte';
+
+  @override
+  String mapNoCoords(int count) {
+    return '$count ohne Koordinaten';
+  }
+
+  @override
+  String get initiativeTitle => 'Initiativbewerbung';
+
+  @override
+  String initiativeHeader(int count) {
+    return 'Initiativbewerbung ($count)';
+  }
+
+  @override
+  String get initiativeExplain =>
+      'Gerade keine offenen Stellen, aber eine Initiativbewerbung ist möglich.';
+
+  @override
+  String get initiativeUnmatched =>
+      'Nicht nach Beruf gefiltert, alle Firmen in der Nähe';
+
+  @override
+  String get initiativeSearching => 'Suche Firmen in der Nähe…';
+
+  @override
+  String get loadMore => 'Mehr laden';
+
+  @override
+  String get loadMoreFailed =>
+      'Weitere Ergebnisse konnten nicht geladen werden. Versuch es noch einmal.';
+
+  @override
+  String vacancyCountAusbildung(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Ausbildungsplätze',
+      one: '$count Ausbildungsplatz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String vacancyCountPraktikum(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Praktika',
+      one: '$count Praktikum',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get emptyResultsTitle => 'Nichts gefunden';
+
+  @override
+  String get emptyResultsBody =>
+      'Vergrößere den Umkreis oder lass den Beruf weg.';
+
+  @override
+  String get emptyResultsAction => 'Suche ändern';
+
+  @override
+  String get searchFailedTitle => 'Suche fehlgeschlagen';
+
+  @override
+  String get searchFailedBody =>
+      'Keine Quelle hat geantwortet. Prüfe deine Internetverbindung.';
+
+  @override
+  String get sourceBa => 'Bundesagentur für Arbeit';
+
+  @override
+  String get sourceArbeitnow => 'Arbeitnow';
+
+  @override
+  String get sourceOsm => 'OpenStreetMap';
+
+  @override
+  String get sourceFailedBa =>
+      'Stellen der Bundesagentur für Arbeit sind gerade nicht erreichbar.';
+
+  @override
+  String get sourceFailedArbeitnow =>
+      'Stellen von Arbeitnow sind gerade nicht erreichbar.';
+
+  @override
+  String get sourceFailedOsm =>
+      'Firmen ohne Stellenangebote sind vorübergehend nicht verfügbar.';
+
+  @override
+  String get mapAttribution => '© OpenStreetMap';
+
+  @override
+  String mapMissingCoordinates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Firmen ohne Koordinaten werden nicht angezeigt',
+      one: '$count Firma ohne Koordinaten wird nicht angezeigt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ratingCaption => 'Bewertung aus offenen Daten';
+
+  @override
+  String get ratingPreliminary => 'vorläufig';
+
+  @override
+  String ratingValue(String value) {
+    return '$value von 5';
+  }
+
+  @override
+  String get ratingWhy => 'Warum diese Bewertung';
+
+  @override
+  String get ratingFewerData =>
+      'Wenige Daten: nur Transparenz und Bekanntheit fließen ein.';
+
+  @override
+  String ratingPoints(int points, int max) {
+    return '$points von $max';
+  }
+
+  @override
+  String get ratingNotApplicable => 'nicht berücksichtigt';
+
+  @override
+  String get score_hiring => 'Einstellungsaktivität';
+
+  @override
+  String get score_pay => 'Vergütung';
+
+  @override
+  String get score_perspective => 'Perspektive';
+
+  @override
+  String get score_transparency => 'Transparenz';
+
+  @override
+  String get score_freshness => 'Aktualität';
+
+  @override
+  String get score_known => 'Bekanntheit';
+
+  @override
+  String get companyAbout => 'Über die Firma';
+
+  @override
+  String companyEmployees(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString Mitarbeitende';
+  }
+
+  @override
+  String get companyIndustry => 'Branche';
+
+  @override
+  String companyVacancies(int count) {
+    return 'Stellen ($count)';
+  }
+
+  @override
+  String get companyPros => 'Vorteile';
+
+  @override
+  String get companyCons => 'Nachteile';
+
+  @override
+  String insightCount(int count, int total) {
+    return '$count von $total';
+  }
+
+  @override
+  String get companyContacts => 'Kontakt';
+
+  @override
+  String get contactsNone => 'Keine Kontaktdaten gefunden';
+
+  @override
+  String get contactCall => 'Anrufen';
+
+  @override
+  String get contactWrite => 'E-Mail schreiben';
+
+  @override
+  String get contactWebsite => 'Website';
+
+  @override
+  String get contactSourceVacancy => 'aus der Stellenanzeige';
+
+  @override
+  String get contactSourceOsm => 'aus OpenStreetMap';
+
+  @override
+  String get contactSourceWebsite => 'von der Firmenwebsite';
+
+  @override
+  String get contactSourceWikidata => 'aus Wikidata';
+
+  @override
+  String get openVacancyBa => 'Auf arbeitsagentur.de';
+
+  @override
+  String get openVacancy => 'Stelle öffnen';
+
+  @override
+  String get contactVacancy => 'Stellenanzeige';
+
+  @override
+  String get contactAddress => 'Adresse';
+
+  @override
+  String get actionBack => 'Zurück';
+
+  @override
+  String get companyAttributionWikipedia =>
+      'Text: Wikipedia (CC BY-SA 4.0) · Daten: Wikidata';
+
+  @override
+  String get companyAttributionWikidata => 'Daten: Wikidata';
+
+  @override
+  String vacancyPublished(String date) {
+    return 'Veröffentlicht am $date';
+  }
+
+  @override
+  String vacancyStart(String date) {
+    return 'Beginn: $date';
+  }
+
+  @override
+  String get vacancyShowDescription => 'Beschreibung anzeigen';
+
+  @override
+  String get vacancyHideDescription => 'Beschreibung ausblenden';
+
+  @override
+  String get vacancyOriginalText => 'Originaltext der Stellenanzeige.';
+
+  @override
+  String get companyLoadingDetails => 'Details werden geladen…';
+
+  @override
+  String get companyNotFound =>
+      'Firma nicht gefunden. Starte die Suche erneut.';
+
+  @override
+  String get companyDetailsFailed =>
+      'Details konnten nicht geladen werden. Angezeigt werden die Daten aus der Liste.';
+
+  @override
+  String get favoriteAdd => 'Merken';
+
+  @override
+  String get favoriteRemove => 'Nicht mehr merken';
+
+  @override
+  String get favoriteAdded => 'Gemerkt';
+
+  @override
+  String get favoritesTitle => 'Favoriten';
+
+  @override
+  String get favoritesEmptyTitle => 'Noch nichts gemerkt';
+
+  @override
+  String get favoritesEmptyBody =>
+      'Tippe auf der Firmenseite auf ♡, um sie hier zu speichern.';
+
+  @override
+  String get favoritesRefreshing => 'Veraltete Daten werden aktualisiert…';
+
+  @override
+  String get statusLabel => 'Status';
+
+  @override
+  String get statusInterested => 'Interessant';
+
+  @override
+  String get statusApplied => 'Beworben';
+
+  @override
+  String get statusInterview => 'Vorstellungsgespräch';
+
+  @override
+  String get statusAccepted => 'Zusage';
+
+  @override
+  String get statusRejected => 'Absage';
+
+  @override
+  String statusChangedOn(String date) {
+    return 'Status geändert am $date';
+  }
+
+  @override
+  String get favoriteNote => 'Notiz';
+
+  @override
+  String get favoriteNoteHint =>
+      'Zum Beispiel, wem du geschrieben hast und wann du nachfragst';
+
+  @override
+  String favoriteRemoved(String name) {
+    return '$name entfernt';
+  }
+
+  @override
+  String get settingsTitle => 'Einstellungen';
+
+  @override
+  String get settingsLanguage => 'Sprache';
+
+  @override
+  String get settingsLanguageSystem => 'Systemsprache';
+
+  @override
+  String get languageRussian => 'Русский';
+
+  @override
+  String get languageGerman => 'Deutsch';
+
+  @override
+  String get settingsTheme => 'Design';
+
+  @override
+  String get themeSystem => 'Wie im System';
+
+  @override
+  String get themeLight => 'Hell';
+
+  @override
+  String get themeDark => 'Dunkel';
+
+  @override
+  String get settingsReduceMotion => 'Weniger Animationen';
+
+  @override
+  String get settingsReduceMotionHint => 'Nur kurze Überblendungen bleiben';
+
+  @override
+  String get settingsClearCache => 'Cache leeren';
+
+  @override
+  String get settingsClearCacheHint => 'Favoriten bleiben erhalten';
+
+  @override
+  String get settingsClearCacheConfirmTitle => 'Cache leeren?';
+
+  @override
+  String get settingsClearCacheConfirmBody =>
+      'Gespeicherte Suchergebnisse und Firmendaten werden gelöscht. Deine Favoriten bleiben.';
+
+  @override
+  String get settingsCacheCleared => 'Cache geleert';
+
+  @override
+  String get settingsAbout => 'Datenquellen und Bewertung';
+
+  @override
+  String get aboutSourcesTitle => 'Datenquellen';
+
+  @override
+  String get aboutRatingTitle => 'So entsteht die Bewertung';
+
+  @override
+  String get aboutRatingIntro =>
+      'Die Bewertung stammt nicht von Mitarbeitenden. Sie wird aus offenen Daten über Stellen und Firma berechnet.';
+
+  @override
+  String get aboutWeight => 'Gewicht';
+
+  @override
+  String settingsVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get settingsCheckUpdates => 'Nach Updates suchen';
+
+  @override
+  String get updateChecking => 'Wird geprüft…';
+
+  @override
+  String updateAvailableTitle(String version) {
+    return 'Version $version ist verfügbar';
+  }
+
+  @override
+  String get updateChangelog => 'Neuerungen';
+
+  @override
+  String get updateDownload => 'Herunterladen';
+
+  @override
+  String get updateLater => 'Später';
+
+  @override
+  String get updateUpToDate => 'Du hast die neueste Version';
+
+  @override
+  String get updateFailed =>
+      'Updates konnten nicht geprüft werden. Prüfe deine Internetverbindung.';
+
+  @override
+  String get updateNoAsset =>
+      'Dieses Release enthält keine Datei für dein Gerät.';
+
+  @override
+  String get updateOpenPage => 'Release-Seite öffnen';
+
+  @override
+  String get errorNetwork => 'Keine Internetverbindung';
+
+  @override
+  String get errorTimeout => 'Der Server hat nicht rechtzeitig geantwortet';
+
+  @override
+  String get errorGeneric =>
+      'Etwas ist schiefgelaufen. Versuch es noch einmal.';
+
+  @override
+  String get insight_uebernahme => 'Übernahmechance';
+
+  @override
+  String get insight_tarif => 'Tarifliche Vergütung';
+
+  @override
+  String get insight_bonus_pay => 'Weihnachts- oder Urlaubsgeld';
+
+  @override
+  String get insight_vacation => '28+ Urlaubstage';
+
+  @override
+  String get insight_ticket => 'Jobticket';
+
+  @override
+  String get insight_training => 'Weiterbildung';
+
+  @override
+  String get insight_canteen => 'Kantine oder Essenszuschuss';
+
+  @override
+  String get insight_homeoffice => 'Homeoffice';
+
+  @override
+  String get insight_device => 'Laptop oder Tablet gestellt';
+
+  @override
+  String get insight_pension => 'Betriebliche Altersvorsorge';
+
+  @override
+  String get insight_fitness => 'Fitnessangebot';
+
+  @override
+  String get insight_mentor => 'Mentoring und Azubi-Events';
+
+  @override
+  String get insight_pay_given => 'Vergütung angegeben';
+
+  @override
+  String get insight_shifts => 'Schicht-, Wochenend- oder Nachtarbeit';
+
+  @override
+  String get insight_no_pay => 'Keine Angabe zur Vergütung';
+
+  @override
+  String get insight_temp_agency => 'Zeitarbeit';
+
+  @override
+  String get insight_private_agency => 'Private Arbeitsvermittlung';
+
+  @override
+  String get insight_far => 'Weit vom Suchort entfernt';
+
+  @override
+  String get insight_no_contact => 'Keine Kontaktdaten';
+
+  @override
+  String get insight_stale => 'Anzeige älter als 60 Tage';
+
+  @override
+  String get osm_craft_bakery => 'Bäckerei';
+
+  @override
+  String get osm_shop_bakery => 'Bäckerei';
+
+  @override
+  String get osm_craft_confectionery => 'Konditorei';
+
+  @override
+  String get osm_shop_confectionery => 'Konditorei';
+
+  @override
+  String get osm_shop_pastry => 'Konditorei';
+
+  @override
+  String get osm_craft_butcher => 'Metzgerei';
+
+  @override
+  String get osm_shop_butcher => 'Metzgerei';
+
+  @override
+  String get osm_craft_brewery => 'Brauerei';
+
+  @override
+  String get osm_craft_carpenter => 'Tischlerei';
+
+  @override
+  String get osm_craft_electrician => 'Elektrobetrieb';
+
+  @override
+  String get osm_craft_plumber => 'Sanitärbetrieb';
+
+  @override
+  String get osm_craft_hvac => 'Heizung und Klima';
+
+  @override
+  String get osm_craft_painter => 'Malerbetrieb';
+
+  @override
+  String get osm_craft_roofer => 'Dachdeckerei';
+
+  @override
+  String get osm_craft_tiler => 'Fliesenleger';
+
+  @override
+  String get osm_craft_metal_construction => 'Metallbau';
+
+  @override
+  String get osm_craft_builder => 'Baufirma';
+
+  @override
+  String get osm_craft_gardener => 'Garten- und Landschaftsbau';
+
+  @override
+  String get osm_craft_glaziery => 'Glaserei';
+
+  @override
+  String get osm_craft_stonemason => 'Steinmetz';
+
+  @override
+  String get osm_craft_dental_technician => 'Dentallabor';
+
+  @override
+  String get osm_craft_photographer => 'Fotostudio';
+
+  @override
+  String get osm_craft_printer => 'Druckerei';
+
+  @override
+  String get osm_craft_tailor => 'Schneiderei';
+
+  @override
+  String get osm_craft_jeweller => 'Goldschmiede';
+
+  @override
+  String get osm_craft_yes => 'Handwerksbetrieb';
+
+  @override
+  String get osm_shop_hairdresser => 'Friseursalon';
+
+  @override
+  String get osm_shop_beauty => 'Kosmetikstudio';
+
+  @override
+  String get osm_shop_optician => 'Optiker';
+
+  @override
+  String get osm_shop_hearing_aids => 'Hörakustik';
+
+  @override
+  String get osm_shop_medical_supply => 'Sanitätshaus';
+
+  @override
+  String get osm_shop_car_repair => 'Kfz-Werkstatt';
+
+  @override
+  String get osm_shop_car => 'Autohaus';
+
+  @override
+  String get osm_shop_bicycle => 'Fahrradladen';
+
+  @override
+  String get osm_shop_supermarket => 'Supermarkt';
+
+  @override
+  String get osm_shop_convenience => 'Lebensmittelgeschäft';
+
+  @override
+  String get osm_shop_department_store => 'Kaufhaus';
+
+  @override
+  String get osm_shop_clothes => 'Modegeschäft';
+
+  @override
+  String get osm_shop_florist => 'Blumenladen';
+
+  @override
+  String get osm_shop_books => 'Buchhandlung';
+
+  @override
+  String get osm_office_it => 'IT-Firma';
+
+  @override
+  String get osm_office_company => 'Firmenbüro';
+
+  @override
+  String get osm_office_lawyer => 'Anwaltskanzlei';
+
+  @override
+  String get osm_office_notary => 'Notariat';
+
+  @override
+  String get osm_office_tax_advisor => 'Steuerberatung';
+
+  @override
+  String get osm_office_insurance => 'Versicherung';
+
+  @override
+  String get osm_office_financial => 'Finanzdienstleister';
+
+  @override
+  String get osm_office_architect => 'Architekturbüro';
+
+  @override
+  String get osm_office_engineer => 'Ingenieurbüro';
+
+  @override
+  String get osm_office_estate_agent => 'Immobilienmakler';
+
+  @override
+  String get osm_office_advertising_agency => 'Werbeagentur';
+
+  @override
+  String get osm_office_logistics => 'Logistik';
+
+  @override
+  String get osm_office_employment_agency => 'Personalvermittlung';
+
+  @override
+  String get osm_office_government => 'Behörde';
+
+  @override
+  String get osm_office_yes => 'Büro';
+
+  @override
+  String get osm_industrial_factory => 'Fabrik';
+
+  @override
+  String get osm_industrial_warehouse => 'Lager';
+
+  @override
+  String get osm_industrial_yes => 'Industriebetrieb';
+
+  @override
+  String get osm_amenity_restaurant => 'Restaurant';
+
+  @override
+  String get osm_amenity_cafe => 'Café';
+
+  @override
+  String get osm_amenity_fast_food => 'Imbiss';
+
+  @override
+  String get osm_amenity_doctors => 'Arztpraxis';
+
+  @override
+  String get osm_amenity_dentist => 'Zahnarztpraxis';
+
+  @override
+  String get osm_amenity_clinic => 'Klinik';
+
+  @override
+  String get osm_amenity_hospital => 'Krankenhaus';
+
+  @override
+  String get osm_amenity_pharmacy => 'Apotheke';
+
+  @override
+  String get osm_amenity_kindergarten => 'Kita';
+
+  @override
+  String get osm_amenity_nursing_home => 'Pflegeheim';
+
+  @override
+  String get osm_amenity_veterinary => 'Tierarztpraxis';
+
+  @override
+  String get osm_amenity_bank => 'Bank';
+
+  @override
+  String get osm_healthcare_doctor => 'Arztpraxis';
+
+  @override
+  String get osm_healthcare_dentist => 'Zahnarztpraxis';
+
+  @override
+  String get osm_healthcare_clinic => 'Klinik';
+
+  @override
+  String get osm_healthcare_hospital => 'Krankenhaus';
+
+  @override
+  String get osm_healthcare_pharmacy => 'Apotheke';
+
+  @override
+  String get osm_healthcare_physiotherapist => 'Physiotherapie';
+
+  @override
+  String get osm_healthcare_occupational_therapist => 'Ergotherapie';
+
+  @override
+  String get osm_healthcare_speech_therapist => 'Logopädie';
+
+  @override
+  String get osm_tourism_hotel => 'Hotel';
+
+  @override
+  String get osm_tourism_guest_house => 'Pension';
+
+  @override
+  String get updateNotConfigured => 'Updates sind noch nicht eingerichtet';
+
+  @override
+  String get updateNoReleases => 'Es gibt noch keine veröffentlichte Version';
+
+  @override
+  String get updateRateLimited =>
+      'GitHub hat Anfragen vorübergehend begrenzt. Versuche es später erneut.';
+
+  @override
+  String get aboutRule_hiring =>
+      'Wie viele Stellen die Firma hat: je mehr (bis 5), desto mehr Punkte.';
+
+  @override
+  String get aboutRule_pay =>
+      'Ob die Vergütung angegeben ist. Zusatzpunkte für einen Betrag in € oder Tarif (Tarif, TVöD, IG Metall).';
+
+  @override
+  String get aboutRule_perspective =>
+      'Ob im Stellentext Übernahme, unbefristet oder Übernahmegarantie steht.';
+
+  @override
+  String get aboutRule_transparency =>
+      'Website vorhanden, mindestens ein Kontakt, Beschreibung über 600 Zeichen.';
+
+  @override
+  String get aboutRule_freshness =>
+      'Neueste Stelle: bis 14 Tage volle Punkte, bis 45 Tage die Hälfte.';
+
+  @override
+  String get aboutRule_known => 'Die Firma ist in Wikidata zu finden.';
+
+  @override
+  String get aboutRatingNoVacancies =>
+      'Bei Firmen ohne Stellen zählen nur Transparenz und Bekanntheit; das Ergebnis wird auf 100 hochgerechnet.';
+
+  @override
+  String get aboutRatingPreliminary =>
+      'Die vorläufige Bewertung beruht auf den Listendaten. Die genauere folgt, sobald die Karte geöffnet wird.';
+
+  @override
+  String get aboutSourcesIntro =>
+      'Die App geht nur auf deine Aktion ins Internet: bei der Suche, beim Öffnen einer Karte und bei der Update-Prüfung.';
+
+  @override
+  String get aboutSrcBa =>
+      'Bundesagentur für Arbeit — die wichtigsten Stellen für Ausbildung und Praktikum.';
+
+  @override
+  String get aboutSrcArbeitnow => 'Arbeitnow — zusätzliche Stellen.';
+
+  @override
+  String get aboutSrcOsm =>
+      'OpenStreetMap — Firmen ohne Stellen: Adressen und Kontakte.';
+
+  @override
+  String get aboutSrcPhoton => 'Photon — Ortsvorschläge und Koordinaten.';
+
+  @override
+  String get aboutSrcWikidata =>
+      'Wikidata und Wikipedia — was die Firma macht.';
+
+  @override
+  String get aboutSrcWebsite =>
+      'Firmenwebsites — Kontakte aus Impressum und Kontakt.';
+
+  @override
+  String get aboutNoAi =>
+      'Keine KI und keine persönlichen API-Schlüssel: Die Bewertung folgt festen Regeln.';
+}

@@ -1,0 +1,191 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "R",
+    "osm_id": 62782,
+    "osm_key": "place",
+    "osm_value": "city",
+    "type": "city",
+    "name": "Hamburg",
+    "country": "Deutschland",
+    "countrycode": "DE",
+    "extra": {
+     "admin_level": "4"
+    },
+    "extent": [
+     8.1044993,
+     54.02765,
+     10.3252805,
+     53.3951118
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.0013165,
+     53.5501721
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "R",
+    "osm_id": 324756,
+    "osm_key": "place",
+    "osm_value": "village",
+    "type": "city",
+    "name": "Wentorf bei Hamburg",
+    "county": "Kreis Herzogtum Lauenburg",
+    "state": "Schleswig-Holstein",
+    "country": "Deutschland",
+    "countrycode": "DE",
+    "extra": {
+     "admin_level": "8"
+    },
+    "extent": [
+     10.2345401,
+     53.5089987,
+     10.2876139,
+     53.4789784
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.25,
+     53.5
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "R",
+    "osm_id": 1259833,
+    "osm_key": "place",
+    "osm_value": "village",
+    "type": "city",
+    "name": "Hambuch",
+    "county": "Cochem-Zell",
+    "state": "Rheinland-Pfalz",
+    "country": "Deutschland",
+    "countrycode": "DE",
+    "extra": {
+     "admin_level": "8"
+    },
+    "extent": [
+     7.1489471,
+     50.2359328,
+     7.1929167,
+     50.212301
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1841561,
+     50.2257528
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "R",
+    "osm_id": 532397,
+    "osm_key": "place",
+    "osm_value": "village",
+    "type": "city",
+    "name": "Hamberge",
+    "county": "Stormarn",
+    "state": "Schleswig-Holstein",
+    "country": "Deutschland",
+    "countrycode": "DE",
+    "extra": {
+     "admin_level": "8"
+    },
+    "extent": [
+     10.5526256,
+     53.8564783,
+     10.6217012,
+     53.834171
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.5858554,
+     53.8399681
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "R",
+    "osm_id": 1684320,
+    "osm_key": "place",
+    "osm_value": "village",
+    "type": "city",
+    "name": "Habsburg",
+    "county": "Bezirk Brugg",
+    "state": "Aargau",
+    "country": "Schweiz",
+    "postcode": "5245",
+    "countrycode": "CH",
+    "extra": {
+     "admin_level": "8"
+    },
+    "extent": [
+     8.1708841,
+     47.471481,
+     8.2005569,
+     47.4519062
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.1871807,
+     47.4620655
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_type": "R",
+    "osm_id": 659753,
+    "osm_key": "place",
+    "osm_value": "municipality",
+    "type": "city",
+    "name": "Hainburg",
+    "county": "Landkreis Offenbach",
+    "state": "Hessen",
+    "country": "Deutschland",
+    "postcode": "63512",
+    "countrycode": "DE",
+    "extra": {
+     "admin_level": "8"
+    },
+    "extent": [
+     8.9051525,
+     50.0904262,
+     8.9914287,
+     50.0450051
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.9524104,
+     50.0715908
+    ]
+   }
+  }
+ ]
+}
