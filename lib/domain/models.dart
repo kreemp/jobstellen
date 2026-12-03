@@ -30,6 +30,24 @@ const Set<SourceKind> kVacancySources = {
 
 enum SortMode { rating, distance, date }
 
+/// School-leaving certificate, lowest first (the order is used to compare).
+enum SchoolLevel { hauptschule, realschule, abitur }
+
+/// [SchoolLevel] for a Bundesagentur `geforderterBildungsabschluss` value;
+/// null when none is required or the value is unknown.
+SchoolLevel? schoolLevelFromBa(String? value) {
+  final v = value?.toUpperCase() ?? '';
+  if (v.isEmpty || v.contains('KEIN')) return null;
+  if (v.contains('HAUPTSCHUL')) return SchoolLevel.hauptschule;
+  if (v.contains('MITTLERE') || v.contains('REALSCHUL')) {
+    return SchoolLevel.realschule;
+  }
+  if (v.contains('ABITUR') || v.contains('HOCHSCHULREIFE')) {
+    return SchoolLevel.abitur;
+  }
+  return null;
+}
+
 enum ContactKind { email, phone, person, website }
 
 enum ContactSource { vacancyText, osm, website, wikidata }
@@ -211,6 +229,7 @@ class Vacancy {
     this.description,
     this.detailsLoaded = false,
     this.links = const [],
+    this.requiredSchool,
   });
 
   final String refId;
@@ -236,6 +255,9 @@ class Vacancy {
   /// Other sources that publish the same vacancy; [url]/[source] stay primary.
   final List<VacancyLink> links;
 
+  /// School certificate the employer asks for, when the source says so.
+  final SchoolLevel? requiredSchool;
+
   Vacancy copyWith({
     String? refId,
     SourceKind? source,
@@ -257,6 +279,7 @@ class Vacancy {
     String? description,
     bool? detailsLoaded,
     List<VacancyLink>? links,
+    SchoolLevel? requiredSchool,
   }) => Vacancy(
     refId: refId ?? this.refId,
     source: source ?? this.source,
@@ -278,6 +301,7 @@ class Vacancy {
     description: description ?? this.description,
     detailsLoaded: detailsLoaded ?? this.detailsLoaded,
     links: links ?? this.links,
+    requiredSchool: requiredSchool ?? this.requiredSchool,
   );
 
   Map<String, dynamic> toJson() => {
@@ -301,6 +325,7 @@ class Vacancy {
     'description': description,
     'detailsLoaded': detailsLoaded,
     'links': [for (final l in links) l.toJson()],
+    if (requiredSchool != null) 'requiredSchool': requiredSchool!.name,
   };
 
   factory Vacancy.fromJson(Map<String, dynamic> j) => Vacancy(
@@ -318,6 +343,7 @@ class Vacancy {
     distanceKm: _double(j['distanceKm']),
     publishedAt: _date(j['publishedAt']),
     startDate: _date(j['startDate']),
+    requiredSchool: _schoolOrNull(j['requiredSchool']),
     payGiven: j['payGiven'] as bool? ?? false,
     isTemp: j['isTemp'] as bool? ?? false,
     isPrivateAgency: j['isPrivateAgency'] as bool? ?? false,
@@ -659,8 +685,7 @@ class Company {
         Contact.fromJson(c as Map<String, dynamic>),
     ],
     sources: {
-      for (final s in (j['sources'] as List? ?? const []))
-        ?_sourceOrNull(s),
+      for (final s in (j['sources'] as List? ?? const [])) ?_sourceOrNull(s),
     },
     info: j['info'] == null
         ? null
@@ -684,6 +709,8 @@ class SearchQuery {
     required this.types,
     required this.includeInitiative,
     this.sources = kAllSources,
+    this.startYear,
+    this.mySchool,
   });
 
   final String? keyword;
@@ -696,6 +723,27 @@ class SearchQuery {
   /// Sources to ask for this search.
   final Set<SourceKind> sources;
 
+  /// Only vacancies starting in this year (when their start is known).
+  final int? startYear;
+
+  /// The searcher's certificate: vacancies known to require a higher one are
+  /// hidden.
+  final SchoolLevel? mySchool;
+
+  /// Whether [v] passes the start-year and certificate filters. Unknown data
+  /// never excludes a vacancy.
+  bool accepts(Vacancy v) {
+    final year = startYear, school = mySchool;
+    if (year != null && v.startDate != null && v.startDate!.year != year) {
+      return false;
+    }
+    final need = v.requiredSchool;
+    if (school != null && need != null && need.index > school.index) {
+      return false;
+    }
+    return true;
+  }
+
   SearchQuery copyWith({
     String? keyword,
     String? professionId,
@@ -704,6 +752,8 @@ class SearchQuery {
     TypeFilter? types,
     bool? includeInitiative,
     Set<SourceKind>? sources,
+    Object? startYear = _unset,
+    Object? mySchool = _unset,
   }) => SearchQuery(
     keyword: keyword ?? this.keyword,
     professionId: professionId ?? this.professionId,
@@ -712,6 +762,12 @@ class SearchQuery {
     types: types ?? this.types,
     includeInitiative: includeInitiative ?? this.includeInitiative,
     sources: sources ?? this.sources,
+    startYear: identical(startYear, _unset)
+        ? this.startYear
+        : startYear as int?,
+    mySchool: identical(mySchool, _unset)
+        ? this.mySchool
+        : mySchool as SchoolLevel?,
   );
 
   Map<String, dynamic> toJson() => {
@@ -722,6 +778,8 @@ class SearchQuery {
     'types': types.name,
     'includeInitiative': includeInitiative,
     'sources': [for (final s in sources) s.name],
+    if (startYear != null) 'startYear': startYear,
+    if (mySchool != null) 'mySchool': mySchool!.name,
   };
 
   factory SearchQuery.fromJson(Map<String, dynamic> j) => SearchQuery(
@@ -733,8 +791,17 @@ class SearchQuery {
     includeInitiative: j['includeInitiative'] as bool,
     sources: j['sources'] == null
         ? kAllSources
-        : {
-            for (final s in j['sources'] as List) ?_sourceOrNull(s),
-          },
+        : {for (final s in j['sources'] as List) ?_sourceOrNull(s)},
+    startYear: j['startYear'] as int?,
+    mySchool: _schoolOrNull(j['mySchool']),
   );
+}
+
+const Object _unset = Object();
+
+SchoolLevel? _schoolOrNull(Object? name) {
+  for (final l in SchoolLevel.values) {
+    if (l.name == name) return l;
+  }
+  return null;
 }

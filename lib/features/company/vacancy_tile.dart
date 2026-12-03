@@ -8,6 +8,11 @@ import 'package:jobstellen/app/motion.dart';
 import 'package:jobstellen/app/theme.dart';
 import 'package:jobstellen/domain/models.dart';
 import 'package:jobstellen/features/company/links.dart';
+import 'package:jobstellen/features/company/share.dart';
+import 'package:jobstellen/features/profession/profession_name.dart';
+import 'package:jobstellen/features/profession/profession_sheet.dart';
+import 'package:jobstellen/features/saved/saved_searches.dart';
+import 'package:jobstellen/features/saved/saved_searches_list.dart';
 import 'package:jobstellen/l10n/app_localizations.dart';
 import 'package:jobstellen/l10n/labels.dart';
 import 'package:material_ui/material_ui.dart';
@@ -38,6 +43,7 @@ class _VacancyTileState extends ConsumerState<VacancyTile> {
     final dates = DateFormat.yMMMd(l.localeName);
     final link = webUri(v.url);
     final profession = v.profession?.trim();
+    final professionName = professionNameOf(v);
     final also = <(SourceKind, Uri)>[
       for (final k in v.links)
         if (k.url != v.url)
@@ -63,6 +69,10 @@ class _VacancyTileState extends ConsumerState<VacancyTile> {
                 Row(
                   children: [
                     _TypeTag(type: v.type),
+                    if (isNewVacancy(ref, v)) ...[
+                      const SizedBox(width: AppTokens.spaceXs + 2),
+                      const NewBadge(),
+                    ],
                     const SizedBox(width: AppTokens.spaceSm),
                     Expanded(
                       child: Text(
@@ -150,6 +160,24 @@ class _VacancyTileState extends ConsumerState<VacancyTile> {
                               : l.vacancyShowDescription,
                         ),
                       ),
+                    if (professionName != null)
+                      TextButton.icon(
+                        key: const Key('company.vacancy.profession'),
+                        onPressed: () =>
+                            showProfessionInfo(context, professionName),
+                        icon: const Icon(Icons.info_outline_rounded, size: 18),
+                        label: Text(l.profAbout),
+                      ),
+                    IconButton(
+                      key: const Key('company.vacancy.share'),
+                      tooltip: l.shareAction,
+                      onPressed: () => shareText(
+                        context,
+                        vacancyShareText(l, v),
+                        subject: v.title,
+                      ),
+                      icon: const Icon(Icons.share_outlined, size: 20),
+                    ),
                     if (link != null)
                       OutlinedButton.icon(
                         key: const Key('company.vacancy.open'),

@@ -14,8 +14,12 @@ import 'package:jobstellen/features/results/results_map.dart';
 import 'package:jobstellen/features/results/results_screen.dart';
 import 'package:jobstellen/features/results/skeleton.dart';
 import 'package:jobstellen/features/results/star_rating.dart';
+import 'package:jobstellen/features/saved/saved_search_repository.dart';
+import 'package:jobstellen/features/saved/saved_searches.dart';
 import 'package:jobstellen/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'saved_fakes.dart';
 
 const _hamburg = CityPoint(name: 'Hamburg', lat: 53.55, lon: 10.0);
 
@@ -172,11 +176,13 @@ Future<FakeResults> pumpResults(
   Object? loadMoreError,
   Size size = const Size(420, 1400),
   bool settle = true,
+  FakeSavedRepo? savedRepo,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final fake = FakeResults(initial, loadMoreError: loadMoreError);
+  final repo = savedRepo ?? FakeSavedRepo();
   final router = GoRouter(
     initialLocation: AppRoutes.results,
     routes: [
@@ -203,6 +209,8 @@ Future<FakeResults> pumpResults(
         searchControllerProvider.overrideWith(() => fake),
         mapTileLayerProvider.overrideWithValue(() => const SizedBox.shrink()),
         lastQueryProvider.overrideWith(() => FixedQuery(query)),
+        savedSearchRepositoryProvider.overrideWith((ref) async => repo),
+        savedSearchesProvider.overrideWith(() => SyncSavedSearches(repo)),
       ],
       child: MaterialApp.router(
         theme: AppTheme.light(),
@@ -589,5 +597,127 @@ void main() {
     );
     expect(tester.takeException(), isNull);
     expect(find.byType(CompanyCard).evaluate().length, lessThan(30));
+  });
+
+  group('filters and saved searches', () {
+    testWidgets('header lists the active filters', (tester) async {
+      await pumpResults(
+        tester,
+        () => _outcome(),
+        query: _query.copyWith(
+          startYear: 2027,
+          mySchool: SchoolLevel.realschule,
+        ),
+      );
+      expect(
+        find.textContaining(
+          '25 км · Оба · 2027 · Realschule',
+          findRichText: true,
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('save and unsave the search from the header', (tester) async {
+      final repo = FakeSavedRepo();
+      await pumpResults(
+        tester,
+        () => _outcome(),
+        savedRepo: repo,
+        size: const Size(900, 1400),
+      );
+      final save = find.byKey(const Key('results.save'));
+      expect(
+        find.descendant(of: save, matching: find.text('Сохранить поиск')),
+        findsOneWidget,
+      );
+
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+      expect(repo.items, hasLength(1));
+      expect(sameSearch(repo.items.single.query, _query), isTrue);
+      expect(
+        find.descendant(of: save, matching: find.text('Сохранено')),
+        findsOneWidget,
+      );
+      // The results on screen count as seen: nothing is "new" yet.
+      expect(repo.seenSets[repo.items.single.id], contains('Otto Group-0'));
+      expect(find.byKey(const Key('card.new')), findsNothing);
+
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+      expect(repo.items, isEmpty);
+      expect(
+        find.descendant(of: save, matching: find.text('Сохранить поиск')),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('narrow window: the save button is an icon; a snack bar '
+        'confirms', (tester) async {
+      final repo = FakeSavedRepo();
+      await pumpResults(
+        tester,
+        // Initiative badges do not fit 360 px in the test font.
+        () => _outcome(initiative: const []),
+        size: const Size(360, 900),
+        savedRepo: repo,
+      );
+      final save = find.byKey(const Key('results.save'));
+      expect(save, findsOneWidget);
+      expect(
+        find.descendant(of: save, matching: find.text('Сохранить поиск')),
+        findsNothing,
+      );
+      expect(tester.takeException(), isNull);
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+      expect(find.text('Поиск сохранён'), findsOneWidget);
+      expect(repo.items, hasLength(1));
+    });
+
+    testWidgets('vacancies not seen before get an "N новых" chip', (
+      tester,
+    ) async {
+      final saved = SavedSearch(
+        id: 's1',
+        query: _query,
+        createdAt: DateTime(2026, 12, 1),
+        lastRunAt: DateTime(2026, 12, 2),
+      );
+      final repo = FakeSavedRepo([saved]);
+      // Otto's vacancies 0 and 100 are new, the rest was seen.
+      repo.seenSets['s1'] = {
+        'Otto Group-1',
+        'Otto Group-2',
+        'Otto Group-101',
+        'Hotel Atlantic-0',
+      };
+      await pumpResults(tester, () => _outcome(), savedRepo: repo);
+
+      final chip = find.byKey(const Key('card.new'));
+      expect(chip, findsOneWidget);
+      expect(
+        find.descendant(of: chip, matching: find.text('2 новых')),
+        findsOneWidget,
+      );
+      final otto = find.ancestor(
+        of: find.text('Otto Group'),
+        matching: find.byType(CompanyCard),
+      );
+      expect(find.descendant(of: otto, matching: chip), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('results.save')),
+          matching: find.byIcon(Icons.star_rounded),
+        ),
+        findsOneWidget,
+      );
+      // Everything shown is now seen; the markers stay for this session.
+      expect(
+        repo.seenSets['s1'],
+        containsAll(['Otto Group-0', 'Otto Group-100']),
+      );
+    });
   });
 }

@@ -35,18 +35,21 @@ class BaDetails {
     this.payGiven = false,
     this.isTemp = false,
     this.isPrivateAgency = false,
+    this.requiredSchool,
   });
 
   final String? description;
   final bool payGiven;
   final bool isTemp;
   final bool isPrivateAgency;
+  final SchoolLevel? requiredSchool;
 
   Map<String, dynamic> toJson() => {
     'description': description,
     'payGiven': payGiven,
     'isTemp': isTemp,
     'isPrivateAgency': isPrivateAgency,
+    if (requiredSchool != null) 'requiredSchool': requiredSchool!.name,
   };
 
   factory BaDetails.fromJson(Map<String, dynamic> j) => BaDetails(
@@ -54,6 +57,9 @@ class BaDetails {
     payGiven: j['payGiven'] as bool? ?? false,
     isTemp: j['isTemp'] as bool? ?? false,
     isPrivateAgency: j['isPrivateAgency'] as bool? ?? false,
+    requiredSchool: SchoolLevel.values
+        .where((l) => l.name == j['requiredSchool'])
+        .firstOrNull,
   );
 }
 
@@ -185,6 +191,9 @@ class BaClient {
       payGiven: _payGiven(m),
       isTemp: m['istArbeitnehmerUeberlassung'] == true,
       isPrivateAgency: m['istPrivateArbeitsvermittlung'] == true,
+      requiredSchool: schoolLevelFromBa(
+        m['geforderterBildungsabschluss'] as String?,
+      ),
     );
     await _writeCache(key, result.toJson());
     return result;

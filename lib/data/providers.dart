@@ -11,6 +11,7 @@ import 'package:jobstellen/data/search_service.dart';
 import 'package:jobstellen/data/sources/arbeitnow_client.dart';
 import 'package:jobstellen/data/sources/ausbildungde_client.dart';
 import 'package:jobstellen/data/sources/ba_client.dart';
+import 'package:jobstellen/data/sources/berufenet_client.dart';
 import 'package:jobstellen/data/sources/careers_client.dart';
 import 'package:jobstellen/data/sources/ihk_client.dart';
 import 'package:jobstellen/data/sources/nominatim_client.dart';
@@ -301,3 +302,12 @@ final companyProvider = FutureProvider.autoDispose.family<Company?, String>((
   controller.applyRefined(refined, version: version);
   return refined;
 }, retry: _noRetry);
+
+/// BERUFENET profession profiles ("О профессии").
+final berufenetClientProvider = FutureProvider<BerufenetClient>(
+  (ref) async => BerufenetClient(
+    ref.watch(dioProvider),
+    await ref.watch(cacheStoreProvider.future),
+  ),
+  retry: _noRetry,
+);

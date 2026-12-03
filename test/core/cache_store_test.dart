@@ -59,4 +59,14 @@ void main() {
     await file.db.close();
     expect(rows.map((r) => r['key']), ['fresh']);
   });
+
+  test('clear keeps Anschreiben drafts', () async {
+    final store = await CacheStore.open(path: inMemoryDatabasePath);
+    await store.putJson('company:1', {'a': 1}, const Duration(days: 1));
+    await store.putJson('letter:1', {'text': 'Hallo'}, const Duration(days: 9));
+    await store.clear();
+    expect(await store.getJson('company:1'), isNull);
+    expect(await store.getJson('letter:1'), {'text': 'Hallo'});
+    await store.db.close();
+  });
 }

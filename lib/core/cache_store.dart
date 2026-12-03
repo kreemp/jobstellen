@@ -82,5 +82,7 @@ class CacheStore {
     }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
 
-  Future<void> clear() => db.delete('cache');
+  /// Empties the cache; saved Anschreiben drafts (`letter:`) are kept.
+  Future<void> clear() =>
+      db.delete('cache', where: 'key NOT LIKE ?', whereArgs: ['letter:%']);
 }

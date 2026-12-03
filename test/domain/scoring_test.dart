@@ -32,7 +32,7 @@ Vacancy _vac({
 const _info = CompanyInfo(wikidataId: 'Q1');
 
 void main() {
-  test('OSM company with website+phone, not known -> 47', () {
+  test('OSM company with website+phone, not known -> 51', () {
     const c = Company(
       id: 'c',
       name: 'Bäckerei',
@@ -40,7 +40,7 @@ void main() {
       contacts: [_contact],
     );
     final s = scoreCompany(c, now: _now);
-    expect(s.total, 47);
+    expect(s.total, 51);
     expect(s.applicable, {ScoreComponent.transparency, ScoreComponent.known});
     expect(s.parts.keys.toSet(), s.applicable);
     expect(s.refined, isTrue);
@@ -57,7 +57,7 @@ void main() {
     expect(scoreCompany(c, now: _now).total, 80);
   });
 
-  test('5 fresh paid vacancies with everything -> 100', () {
+  test('5 fresh vacancies with everything -> 100', () {
     final long = '${'x' * 601} Tarifvertrag, Übernahme nach der Ausbildung.';
     final c = Company(
       id: 'c',
@@ -78,7 +78,11 @@ void main() {
     );
     final s = scoreCompany(c, now: _now);
     expect(s.total, 100);
-    expect(s.applicable, ScoreComponent.values.toSet());
+    expect(
+      s.applicable,
+      ScoreComponent.values.toSet()..remove(ScoreComponent.pay),
+    );
+    expect(s.parts.keys.toSet(), s.applicable);
     expect(s.refined, isTrue);
     expect(s.stars, 5);
   });
@@ -90,9 +94,9 @@ void main() {
       vacancies: [_vac(publishedAt: _now.subtract(const Duration(days: 30)))],
     );
     final s = scoreCompany(c, now: _now);
-    expect(s.parts[ScoreComponent.hiring], 5);
-    expect(s.parts[ScoreComponent.pay], 0);
-    expect(s.parts[ScoreComponent.freshness], 5);
+    expect(s.parts[ScoreComponent.hiring], 6);
+    expect(s.parts.containsKey(ScoreComponent.pay), isFalse);
+    expect(s.parts[ScoreComponent.freshness], 8);
     expect(s.refined, isFalse);
   });
 
@@ -106,19 +110,35 @@ void main() {
         scoreCompany(withDesc(d), now: _now).parts[ScoreComponent.perspective]!;
     expect(p(null), 0);
     expect(p('Wir bieten Verantwortung'), 0);
-    expect(p('Gute Übernahmechancen'), 15);
-    expect(p('Danach unbefristet bei uns'), 15);
+    expect(p('Gute Übernahmechancen'), 20);
+    expect(p('Danach unbefristet bei uns'), 20);
   });
 
-  test('pay: payGiven 12, +8 for euro amount or Tarif', () {
-    int pay(Vacancy v) => scoreCompany(
+  test('payGiven and pay wording have no effect on the score', () {
+    int total(Vacancy v) => scoreCompany(
       Company(id: 'c', name: 'X', vacancies: [v]),
       now: _now,
-    ).parts[ScoreComponent.pay]!;
-    expect(pay(_vac(payGiven: true)), 12);
-    expect(pay(_vac(payGiven: true, description: 'ab 1.100 € monatlich')), 20);
-    expect(pay(_vac(payGiven: true, description: 'Vergütung nach TVöD')), 20);
-    expect(pay(_vac(description: 'kein Tarifvertrag')), 0);
+    ).total;
+    final base = total(_vac(description: 'ab 1.100 € monatlich'));
+    expect(
+      total(_vac(payGiven: true, description: 'ab 1.100 € monatlich')),
+      base,
+    );
+    expect(total(_vac(payGiven: true)), total(_vac()));
+  });
+
+  test('company with only non-BA vacancies without details is refined', () {
+    const v = Vacancy(
+      refId: 'o1',
+      source: SourceKind.careers,
+      type: VacancyType.ausbildung,
+      title: 'Azubi',
+      companyName: 'X',
+      url: 'https://example.com/o1',
+    );
+    expect(v.source, isNot(SourceKind.ba));
+    final c = Company(id: 'c', name: 'X', vacancies: const [v]);
+    expect(scoreCompany(c, now: _now).refined, isTrue);
   });
 
   test('freshness uses newest date, ignores undated', () {
@@ -133,7 +153,7 @@ void main() {
         _vac(id: 'b', publishedAt: _now.subtract(const Duration(days: 10))),
         _vac(id: 'c'),
       ]),
-      10,
+      15,
     );
     expect(f([_vac(publishedAt: _now.subtract(const Duration(days: 46)))]), 0);
   });

@@ -8,17 +8,15 @@ import 'package:material_ui/material_ui.dart';
 
 /// Weights of the rating components (spec §7); they add up to 100.
 const ratingWeights = <(String, int)>[
-  ('hiring', 25),
-  ('pay', 20),
-  ('perspective', 15),
-  ('transparency', 20),
-  ('freshness', 10),
+  ('hiring', 30),
+  ('perspective', 20),
+  ('transparency', 25),
+  ('freshness', 15),
   ('known', 10),
 ];
 
 String _componentName(AppLocalizations l, String key) => switch (key) {
   'hiring' => l.score_hiring,
-  'pay' => l.score_pay,
   'perspective' => l.score_perspective,
   'transparency' => l.score_transparency,
   'freshness' => l.score_freshness,
@@ -27,7 +25,6 @@ String _componentName(AppLocalizations l, String key) => switch (key) {
 
 String _componentRule(AppLocalizations l, String key) => switch (key) {
   'hiring' => l.aboutRule_hiring,
-  'pay' => l.aboutRule_pay,
   'perspective' => l.aboutRule_perspective,
   'transparency' => l.aboutRule_transparency,
   'freshness' => l.aboutRule_freshness,

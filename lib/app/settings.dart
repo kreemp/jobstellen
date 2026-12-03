@@ -13,6 +13,66 @@ const supportedAppLocales = [Locale('ru'), Locale('de')];
 
 const _maxRecent = 5;
 
+/// The applicant's own details for Anschreiben; kept only on the device.
+class SenderProfile {
+  const SenderProfile({
+    this.name = '',
+    this.street = '',
+    this.plzCity = '',
+    this.phone = '',
+    this.email = '',
+  });
+
+  final String name;
+  final String street;
+
+  /// "20095 Hamburg".
+  final String plzCity;
+  final String phone;
+  final String email;
+
+  bool get isEmpty =>
+      name.trim().isEmpty &&
+      street.trim().isEmpty &&
+      plzCity.trim().isEmpty &&
+      phone.trim().isEmpty &&
+      email.trim().isEmpty;
+
+  /// The place for the date line: [plzCity] without the PLZ.
+  String get city => plzCity.replaceFirst(RegExp(r'^\s*\d{4,5}\s*'), '').trim();
+
+  Map<String, String> toJson() => {
+    'name': name,
+    'street': street,
+    'plzCity': plzCity,
+    'phone': phone,
+    'email': email,
+  };
+
+  factory SenderProfile.fromJson(Map<String, dynamic> j) {
+    String s(String k) => j[k] is String ? j[k] as String : '';
+    return SenderProfile(
+      name: s('name'),
+      street: s('street'),
+      plzCity: s('plzCity'),
+      phone: s('phone'),
+      email: s('email'),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is SenderProfile &&
+      other.name == name &&
+      other.street == street &&
+      other.plzCity == plzCity &&
+      other.phone == phone &&
+      other.email == email;
+
+  @override
+  int get hashCode => Object.hash(name, street, plzCity, phone, email);
+}
+
 class AppSettings {
   const AppSettings({
     this.locale,
@@ -21,6 +81,7 @@ class AppSettings {
     this.recentQueries = const [],
     this.recentCities = const [],
     this.enabledSources = kAllSources,
+    this.sender = const SenderProfile(),
   });
 
   /// Chosen UI language; `null` follows the system.
@@ -39,12 +100,16 @@ class AppSettings {
   /// Sources asked for in a search (all by default).
   final Set<SourceKind> enabledSources;
 
+  /// "Мои данные для писем".
+  final SenderProfile sender;
+
   AppSettings copyWith({
     ThemeMode? themeMode,
     bool? reduceMotion,
     List<String>? recentQueries,
     List<CityPoint>? recentCities,
     Set<SourceKind>? enabledSources,
+    SenderProfile? sender,
   }) => AppSettings(
     locale: locale,
     themeMode: themeMode ?? this.themeMode,
@@ -52,6 +117,7 @@ class AppSettings {
     recentQueries: recentQueries ?? this.recentQueries,
     recentCities: recentCities ?? this.recentCities,
     enabledSources: enabledSources ?? this.enabledSources,
+    sender: sender ?? this.sender,
   );
 
   AppSettings withLocale(Locale? locale) => AppSettings(
@@ -61,6 +127,7 @@ class AppSettings {
     recentQueries: recentQueries,
     recentCities: recentCities,
     enabledSources: enabledSources,
+    sender: sender,
   );
 }
 
@@ -97,6 +164,7 @@ class SettingsNotifier extends Notifier<AppSettings> {
   static const kRecentQueries = 'settings.recentQueries';
   static const kRecentCities = 'settings.recentCities';
   static const kEnabledSources = 'settings.enabledSources';
+  static const kSender = 'settings.sender';
 
   SharedPreferences get _prefs => ref.read(sharedPreferencesProvider);
 
@@ -121,6 +189,7 @@ class SettingsNotifier extends Notifier<AppSettings> {
           ?_decodeCity(raw),
       ].take(_maxRecent).toList(),
       enabledSources: _decodeSources(p.getStringList(kEnabledSources)),
+      sender: _decodeSender(p.getString(kSender)),
     );
   }
 
@@ -133,6 +202,15 @@ class SettingsNotifier extends Notifier<AppSettings> {
         if (names.contains(k.name)) k,
     };
     return set.any(kVacancySources.contains) ? set : kAllSources;
+  }
+
+  static SenderProfile _decodeSender(String? raw) {
+    if (raw == null) return const SenderProfile();
+    try {
+      return SenderProfile.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+    } catch (_) {
+      return const SenderProfile();
+    }
   }
 
   static CityPoint? _decodeCity(String raw) {
@@ -174,6 +252,19 @@ class SettingsNotifier extends Notifier<AppSettings> {
     }
     state = state.copyWith(enabledSources: next);
     _prefs.setStringList(kEnabledSources, [for (final k in next) k.name]);
+  }
+
+  /// Saves the details for Anschreiben (trimmed).
+  void setSender(SenderProfile sender) {
+    final p = SenderProfile(
+      name: sender.name.trim(),
+      street: sender.street.trim(),
+      plzCity: sender.plzCity.trim(),
+      phone: sender.phone.trim(),
+      email: sender.email.trim(),
+    );
+    state = state.copyWith(sender: p);
+    _prefs.setString(kSender, jsonEncode(p.toJson()));
   }
 
   /// Puts [query] first; a case-insensitive duplicate is replaced.

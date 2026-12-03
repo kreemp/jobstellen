@@ -14,8 +14,13 @@ import 'package:jobstellen/app/theme.dart';
 import 'package:jobstellen/data/providers.dart';
 import 'package:jobstellen/domain/models.dart';
 import 'package:jobstellen/domain/professions.dart';
+import 'package:jobstellen/features/saved/saved_search_repository.dart';
+import 'package:jobstellen/features/saved/saved_searches.dart';
+import 'package:jobstellen/features/saved/saved_searches_list.dart';
 import 'package:jobstellen/features/search/city_field.dart';
 import 'package:jobstellen/features/search/profession_field.dart';
+import 'package:jobstellen/features/search/search_filters.dart';
+import 'package:jobstellen/features/search/search_filters_panel.dart';
 import 'package:jobstellen/l10n/labels.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -45,6 +50,11 @@ class _SearchScreenState extends ConsumerState<SearchScreen>
   int _radiusKm = _defaultRadiusKm;
   TypeFilter _types = TypeFilter.both;
   bool _includeInitiative = true;
+  SearchFilters _filters = const SearchFilters();
+
+  /// Bumped when a saved search fills the form: the city field restarts
+  /// with the new city.
+  int _cityFieldGeneration = 0;
 
   late final AnimationController _entrance = AnimationController(
     vsync: this,
@@ -56,6 +66,12 @@ class _SearchScreenState extends ConsumerState<SearchScreen>
   void initState() {
     super.initState();
     _city = ref.read(settingsProvider).recentCities.firstOrNull;
+    _filters = SearchFilters.load(ref.read(sharedPreferencesProvider));
+  }
+
+  void _setFilters(SearchFilters f) {
+    setState(() => _filters = f);
+    unawaited(f.save(ref.read(sharedPreferencesProvider)));
   }
 
   @override
@@ -83,20 +99,65 @@ class _SearchScreenState extends ConsumerState<SearchScreen>
     FocusScope.of(context).unfocus();
     final text = _professionText.text.trim();
     final keyword = _suggestion?.queryValue ?? (text.isEmpty ? null : text);
-    final query = SearchQuery(
-      keyword: keyword,
-      professionId: _suggestion?.professionId,
-      city: city,
-      radiusKm: _radiusKm,
-      types: _types,
-      includeInitiative: _includeInitiative,
+    _run(
+      SearchQuery(
+        keyword: keyword,
+        professionId: _suggestion?.professionId,
+        city: city,
+        radiusKm: _radiusKm,
+        types: _types,
+        includeInitiative: _includeInitiative,
+        startYear: _filters.startYear,
+        mySchool: _filters.mySchool,
+      ),
     );
+  }
+
+  void _run(SearchQuery query) {
+    // Starts the "new" markers before the results arrive.
+    ref.read(newVacancyKeysProvider);
     // Not awaited: the results screen shows the loading state.
     unawaited(ref.read(searchControllerProvider.notifier).search(query));
     final settings = ref.read(settingsProvider.notifier);
+    final keyword = query.keyword;
     if (keyword != null) settings.addRecentQuery(keyword);
-    settings.addRecentCity(city);
+    settings.addRecentCity(query.city);
     context.push(AppRoutes.results);
+  }
+
+  /// Fills the form with [saved] and runs it.
+  void _runSaved(SavedSearch saved) {
+    FocusScope.of(context).unfocus();
+    final q = saved.query;
+    // Keep the dictionary profession, so the search stays the same search
+    // (OSM categories, "saved" state, "new" markers, profession info).
+    final p = q.professionId == null
+        ? null
+        : ref.read(professionIndexProvider).value?.byId(q.professionId!);
+    final ru = Localizations.localeOf(context).languageCode == 'ru';
+    final suggestion = p == null
+        ? null
+        : Suggestion(
+            label: ru ? p.ru : p.de,
+            secondary: ru ? p.de : p.ru,
+            queryValue: p.de,
+            professionId: p.id,
+          );
+    setState(() {
+      _professionText.text = suggestion?.label ?? q.keyword ?? '';
+      _suggestion = suggestion;
+      _city = q.city;
+      _cityFieldGeneration++;
+      _radiusKm = q.radiusKm.clamp(_minRadiusKm, _maxRadiusKm);
+      _types = q.types;
+      _includeInitiative = q.includeInitiative;
+    });
+    // A start year that has passed would hide everything: drop it.
+    final year = q.startYear != null && q.startYear! < DateTime.now().year
+        ? null
+        : q.startYear;
+    _setFilters(SearchFilters(startYear: year, mySchool: q.mySchool));
+    _run(q.copyWith(startYear: year));
   }
 
   @override
@@ -132,11 +193,13 @@ class _SearchScreenState extends ConsumerState<SearchScreen>
                       children: [
                         ProfessionField(
                           controller: _professionText,
+                          selection: _suggestion,
                           onSelectionChanged: (s) => _suggestion = s,
                           onSubmitted: () => FocusScope.of(context).nextFocus(),
                         ),
                         const SizedBox(height: AppTokens.spaceLg),
                         CityField(
+                          key: ValueKey(_cityFieldGeneration),
                           initial: _city,
                           onChanged: (c) => setState(() => _city = c),
                         ),
@@ -169,6 +232,21 @@ class _SearchScreenState extends ConsumerState<SearchScreen>
                       ],
                     ),
                   ),
+                  const SizedBox(height: AppTokens.spaceLg),
+                  section(
+                    2,
+                    _Panel(
+                      padding: cardPadding,
+                      vertical: AppTokens.spaceSm,
+                      children: [
+                        SearchFiltersPanel(
+                          value: _filters,
+                          onChanged: _setFilters,
+                        ),
+                      ],
+                    ),
+                  ),
+                  section(3, SavedSearchesList(onRun: _runSaved)),
                 ],
               ),
             ),
@@ -187,7 +265,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen>
             children: [
               Expanded(child: form),
               section(
-                3,
+                4,
                 _BottomBar(
                   gutter: gutter,
                   child: _SubmitArea(
@@ -219,7 +297,7 @@ class _Stagger extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final start = index * 0.14;
+    final start = index * 0.1;
     final t = animation.drive(
       CurveTween(
         curve: Interval(start, start + 0.58, curve: AppTokens.curveEnter),
@@ -277,10 +355,13 @@ class _Header extends StatelessWidget {
 
 /// A form card: white on light, one step up with a hairline on dark.
 class _Panel extends StatelessWidget {
-  const _Panel({required this.children, required this.padding});
+  const _Panel({required this.children, required this.padding, this.vertical});
 
   final List<Widget> children;
   final double padding;
+
+  /// Vertical padding when it differs from [padding].
+  final double? vertical;
 
   @override
   Widget build(BuildContext context) {
@@ -294,7 +375,10 @@ class _Panel extends StatelessWidget {
         boxShadow: p.cardShadow,
       ),
       child: Padding(
-        padding: EdgeInsets.all(padding),
+        padding: EdgeInsets.symmetric(
+          horizontal: padding,
+          vertical: vertical ?? padding,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: children,

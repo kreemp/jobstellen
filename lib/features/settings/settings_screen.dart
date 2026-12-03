@@ -14,6 +14,7 @@ import 'package:jobstellen/data/providers.dart';
 import 'package:jobstellen/data/update_checker.dart';
 import 'package:jobstellen/domain/models.dart';
 import 'package:jobstellen/features/company/links.dart';
+import 'package:jobstellen/features/letter/sender_profile_dialog.dart';
 import 'package:jobstellen/l10n/app_localizations.dart';
 import 'package:jobstellen/l10n/labels.dart';
 import 'package:material_ui/material_ui.dart';
@@ -278,6 +279,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     ])
                       _sourceSwitch(l, s, settings.enabledSources, notifier),
                   ],
+                ),
+              ),
+              _Group(
+                title: l.letterSenderTitle,
+                child: ListTile(
+                  key: const Key('settings.sender'),
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.badge_outlined),
+                  title: Text(senderSummary(context, settings.sender)),
+                  subtitle: Text(l.letterSenderHint),
+                  trailing: const Icon(Icons.edit_outlined),
+                  onTap: () => showSenderProfileDialog(context),
                 ),
               ),
               _Group(

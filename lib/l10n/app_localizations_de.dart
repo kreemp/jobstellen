@@ -611,7 +611,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsClearCacheConfirmBody =>
-      'Gespeicherte Suchergebnisse und Firmendaten werden gelöscht. Deine Favoriten bleiben.';
+      'Zwischengespeicherte Suchergebnisse und Firmendaten werden gelöscht. Favoriten, gespeicherte Suchen und Anschreiben-Entwürfe bleiben.';
 
   @override
   String get settingsCacheCleared => 'Cache geleert';
@@ -1063,4 +1063,175 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get aboutNoAi =>
       'Keine KI und keine persönlichen API-Schlüssel: Die Bewertung folgt festen Regeln.';
+
+  @override
+  String get filterTitle => 'Filter';
+
+  @override
+  String get filterStartLabel => 'Ausbildungsbeginn';
+
+  @override
+  String get filterStartAny => 'Beliebig';
+
+  @override
+  String get filterSchoolLabel => 'Mein Schulabschluss';
+
+  @override
+  String get filterSchoolAny => 'Egal';
+
+  @override
+  String get filterHint => 'Stellen ohne diese Angabe bleiben sichtbar';
+
+  @override
+  String get savedSave => 'Suche speichern';
+
+  @override
+  String get savedSaved => 'Gespeichert';
+
+  @override
+  String get savedRemoveTooltip => 'Aus gespeicherten Suchen entfernen';
+
+  @override
+  String get savedListTitle => 'Gespeicherte Suchen';
+
+  @override
+  String savedLastRun(String date) {
+    return 'Zuletzt gesucht: $date';
+  }
+
+  @override
+  String get savedNeverRun => 'Noch nicht gesucht';
+
+  @override
+  String get savedRemove => 'Entfernen';
+
+  @override
+  String savedNewCount(int count) {
+    return '$count neu';
+  }
+
+  @override
+  String get savedNewBadge => 'neu';
+
+  @override
+  String get profAbout => 'Über den Beruf';
+
+  @override
+  String get profDuration => 'Ausbildungsdauer';
+
+  @override
+  String get profKind => 'Ausbildungsart';
+
+  @override
+  String get profWhat => 'Was macht man in diesem Beruf?';
+
+  @override
+  String get profRequirements => 'Zugangsvoraussetzungen';
+
+  @override
+  String get profSchool => 'Schulische Vorbildung in der Praxis';
+
+  @override
+  String get profPay => 'Ausbildungsvergütung (Deutschland)';
+
+  @override
+  String profPayState(String state) {
+    return 'Ausbildungsvergütung ($state)';
+  }
+
+  @override
+  String get profGermanTexts =>
+      'Texte: BERUFENET der Bundesagentur für Arbeit.';
+
+  @override
+  String get profOpenBerufenet => 'BERUFENET';
+
+  @override
+  String profNoInfo(String name) {
+    return 'BERUFENET hat keine Angaben zum Beruf „$name“.';
+  }
+
+  @override
+  String get profFailed => 'Angaben zum Beruf konnten nicht geladen werden';
+
+  @override
+  String get profLoading => 'Angaben zum Beruf werden geladen';
+
+  @override
+  String get letterTitle => 'Anschreiben';
+
+  @override
+  String get letterKindAusbildung => 'Ausbildung';
+
+  @override
+  String get letterKindPraktikum => 'Praktikum';
+
+  @override
+  String get letterKindInitiativ => 'Initiativbewerbung';
+
+  @override
+  String get letterHint =>
+      'Ersetze die Stellen in [Klammern] durch eigene Angaben. Der Entwurf wird für diese Firma gespeichert.';
+
+  @override
+  String get letterVacancy => 'Stelle';
+
+  @override
+  String get letterNoVacancy => 'Ohne Stellenanzeige';
+
+  @override
+  String get letterReplaceTitle => 'Text ersetzen?';
+
+  @override
+  String get letterReplaceBody => 'Deine Änderungen am Text gehen verloren.';
+
+  @override
+  String get letterReplace => 'Ersetzen';
+
+  @override
+  String get letterReset => 'Vorlage neu laden';
+
+  @override
+  String get letterNoSender =>
+      'Trage deine Daten ein, dann werden Name und Adresse eingesetzt.';
+
+  @override
+  String get letterSenderTitle => 'Meine Daten für Anschreiben';
+
+  @override
+  String get letterSenderHint =>
+      'Werden nur auf diesem Gerät gespeichert und in Anschreiben eingesetzt.';
+
+  @override
+  String get letterSenderName => 'Vor- und Nachname';
+
+  @override
+  String get letterSenderStreet => 'Straße und Hausnummer';
+
+  @override
+  String get letterSenderPlzCity => 'PLZ und Ort';
+
+  @override
+  String get letterSenderPhone => 'Telefon';
+
+  @override
+  String get letterSenderEmail => 'E-Mail';
+
+  @override
+  String get letterSenderEmpty => 'Noch nicht ausgefüllt';
+
+  @override
+  String get shareAction => 'Teilen';
+
+  @override
+  String get shareFooter => 'Gefunden mit Jobstellen';
+
+  @override
+  String get shareCopied => 'Teilen nicht möglich – Text wurde kopiert';
+
+  @override
+  String get savedSavedSnack => 'Suche gespeichert';
+
+  @override
+  String get savedRemovedSnack => 'Suche aus den gespeicherten entfernt';
 }

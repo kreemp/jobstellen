@@ -29,7 +29,7 @@ Set<String> keys(List<Insight> l) => {for (final i in l) i.key};
 void main() {
   final now = DateTime(2026, 12, 1);
 
-  test('detects Übernahme and Tarif', () {
+  test('detects Übernahme; no pay/tarif insights are produced', () {
     final r = vacancyInsights(
       vac(
         description:
@@ -39,8 +39,8 @@ void main() {
       radiusKm: 25,
       now: now,
     );
-    expect(keys(r), containsAll(['uebernahme', 'tarif', 'pay_given']));
-    expect(r.firstWhere((i) => i.key == 'tarif').positive, isTrue);
+    expect(keys(r), {'uebernahme'});
+    expect(r.firstWhere((i) => i.key == 'uebernahme').positive, isTrue);
   });
 
   test('detects shifts as negative', () {
@@ -55,7 +55,7 @@ void main() {
 
   test('no text rules when description null', () {
     final r = vacancyInsights(vac(), radiusKm: 25, now: now);
-    expect(keys(r), {'no_pay'});
+    expect(keys(r), isEmpty);
   });
 
   test('far when 20 km of 25', () {
@@ -64,13 +64,13 @@ void main() {
       radiusKm: 25,
       now: now,
     );
-    expect(keys(r), {'pay_given', 'far'});
+    expect(keys(r), {'far'});
     final near = vacancyInsights(
       vac(distanceKm: 18, payGiven: true),
       radiusKm: 25,
       now: now,
     );
-    expect(keys(near), {'pay_given'});
+    expect(keys(near), isEmpty);
   });
 
   test('stale when older than 60 days', () {
@@ -94,12 +94,16 @@ void main() {
       radiusKm: 25,
       now: now,
     );
-    expect(keys(r), {'pay_given', 'temp_agency', 'private_agency'});
+    expect(keys(r), {'temp_agency', 'private_agency'});
   });
 
   test('positives come before negatives', () {
     final r = vacancyInsights(
-      vac(description: 'Schicht und Tarif', payGiven: true),
+      vac(
+        description:
+            'Schicht und Übernahme nach der Ausbildung, 30 Tage Urlaub',
+        payGiven: true,
+      ),
       radiusKm: 25,
       now: now,
     );
@@ -109,7 +113,6 @@ void main() {
   group('text rules by key', () {
     const samples = <String, String>{
       'uebernahme': 'Übernahme nach der Ausbildung',
-      'tarif': 'Bezahlung nach TVöD',
       'bonus_pay': '13. Monatsgehalt und Weihnachtsgeld',
       'vacation': '30 Tage Urlaub',
       'ticket': 'Deutschlandticket oder Jobticket',
@@ -139,14 +142,13 @@ void main() {
         radiusKm: 25,
         now: now,
       );
-      expect(keys(r), {'pay_given'});
+      expect(keys(r), isEmpty);
     });
 
     const negatives = <String, String>{
       'shifts': 'Unsere Geschichte; Ausbildung in der Beschichtungstechnik',
       'uebernahme': 'Übernahme von Verantwortung, Übernahme der Fahrtkosten, Fahrtkosten werden übernommen',
       'vacation': 'Kündigungsfrist 30 Tage, gegründet vor 30 Tagen',
-      'tarif': 'Mobilfunktarif und Stromtarif, kein Tarifvertrag',
     };
     negatives.forEach((key, text) {
       test('$key does not match: $text', () {
@@ -237,9 +239,7 @@ void main() {
       expect(temp.count, 1);
       expect(temp.total, 3);
       expect(temp.positive, isFalse);
-      final pay = r.firstWhere((i) => i.key == 'pay_given');
-      expect(pay.count, 3);
-      expect(r.indexOf(pay), lessThan(r.indexOf(temp)));
+      expect(keys(r), isNot(contains('pay_given')));
       expect(keys(r), isNot(contains('no_contact')));
     });
 

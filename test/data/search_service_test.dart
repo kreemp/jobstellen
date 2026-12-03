@@ -1425,7 +1425,7 @@ void main() {
         c.contacts.every((x) => x.source == ContactSource.vacancyText),
         isTrue,
       );
-      expect(c.score!.parts[ScoreComponent.transparency], 7);
+      expect(c.score!.parts[ScoreComponent.transparency], 9);
       expect(c.insights.map((i) => i.key), isNot(contains('no_contact')));
     });
 
@@ -1565,7 +1565,7 @@ void main() {
           SourceKind.ihk,
           SourceKind.ausbildungde,
         });
-        expect(c.score!.parts[ScoreComponent.hiring], 5);
+        expect(c.score!.parts[ScoreComponent.hiring], 6);
         expect(out.status[SourceKind.ihk], SourceStatus.ok);
         expect(out.status[SourceKind.ausbildungde], SourceStatus.ok);
       },
@@ -1774,6 +1774,66 @@ void main() {
       again.withVacancies.single.vacancies.map((v) => v.refId),
       isNot(contains('cr:p:1')),
     );
+  });
+
+  group('filters', () {
+    test(
+      'start year and certificate drop only vacancies known not to fit',
+      () async {
+        ba.items = {
+          VacancyType.ausbildung: [
+            baVacancy('a', 'Firma A').copyWith(startDate: DateTime(2027, 8)),
+            baVacancy('b', 'Firma B').copyWith(startDate: DateTime(2026, 8)),
+            baVacancy('c', 'Firma C'),
+          ],
+        };
+        ba.detailsResult = const BaDetails(
+          description: 'Text',
+          requiredSchool: SchoolLevel.abitur,
+        );
+        final out = await service.run(
+          query(includeInitiative: false)
+              .copyWith(startYear: 2027, mySchool: SchoolLevel.realschule),
+        );
+        // B starts in 2026; A and C turn out to need Abitur (from details).
+        expect(out.withVacancies, isEmpty);
+
+        ba.detailsResult = const BaDetails(description: 'Text');
+        final open = await service.run(
+          query(includeInitiative: false)
+              .copyWith(startYear: 2027, mySchool: SchoolLevel.realschule),
+        );
+        expect(open.withVacancies.map((c) => c.name).toSet(), {
+          'Firma A',
+          'Firma C',
+        });
+      },
+    );
+
+    test('no filters leave everything as before', () async {
+      ba.items = {
+        VacancyType.ausbildung: [
+          baVacancy('a', 'Firma A').copyWith(startDate: DateTime(2026, 8)),
+        ],
+      };
+      final out = await service.run(query(includeInitiative: false));
+      expect(out.withVacancies, hasLength(1));
+    });
+  });
+
+  test('replacing drops a company the filters emptied', () {
+    final a = Company(id: 'a', name: 'A', vacancies: [baVacancy('1', 'A')]);
+    final b = Company(id: 'b', name: 'B', vacancies: [baVacancy('2', 'B')]);
+    final out = SearchOutcome(
+      withVacancies: [a, b],
+      initiative: const [],
+      status: const {},
+      canLoadMore: false,
+      totalBa: 0,
+      initiativeUnmatched: false,
+    );
+    final next = out.replacing(a.copyWith(vacancies: const []));
+    expect(next.withVacancies.map((c) => c.id), ['b']);
   });
 }
 

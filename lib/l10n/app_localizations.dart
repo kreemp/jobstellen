@@ -1122,7 +1122,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsClearCacheConfirmBody.
   ///
   /// In ru, this message translates to:
-  /// **'Сохранённые результаты поиска и данные компаний будут удалены. Избранное останется.'**
+  /// **'Кэш результатов поиска и данные компаний будут удалены. Избранное, сохранённые поиски и черновики писем останутся.'**
   String get settingsClearCacheConfirmBody;
 
   /// No description provided for @settingsCacheCleared.
@@ -1976,6 +1976,324 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Нет ИИ и личных ключей API: рейтинг считается по фиксированным правилам.'**
   String get aboutNoAi;
+
+  /// No description provided for @filterTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Фильтры'**
+  String get filterTitle;
+
+  /// No description provided for @filterStartLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Начало обучения'**
+  String get filterStartLabel;
+
+  /// No description provided for @filterStartAny.
+  ///
+  /// In ru, this message translates to:
+  /// **'Любое'**
+  String get filterStartAny;
+
+  /// No description provided for @filterSchoolLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Мой аттестат'**
+  String get filterSchoolLabel;
+
+  /// No description provided for @filterSchoolAny.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не важно'**
+  String get filterSchoolAny;
+
+  /// No description provided for @filterHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вакансии без этих данных не скрываются'**
+  String get filterHint;
+
+  /// No description provided for @savedSave.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сохранить поиск'**
+  String get savedSave;
+
+  /// No description provided for @savedSaved.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сохранено'**
+  String get savedSaved;
+
+  /// No description provided for @savedRemoveTooltip.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить из сохранённых'**
+  String get savedRemoveTooltip;
+
+  /// No description provided for @savedListTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сохранённые поиски'**
+  String get savedListTitle;
+
+  /// No description provided for @savedLastRun.
+  ///
+  /// In ru, this message translates to:
+  /// **'Последний запуск: {date}'**
+  String savedLastRun(String date);
+
+  /// No description provided for @savedNeverRun.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ещё не запускался'**
+  String get savedNeverRun;
+
+  /// No description provided for @savedRemove.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить'**
+  String get savedRemove;
+
+  /// No description provided for @savedNewCount.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, one{{count} новая} other{{count} новых}}'**
+  String savedNewCount(int count);
+
+  /// No description provided for @savedNewBadge.
+  ///
+  /// In ru, this message translates to:
+  /// **'новое'**
+  String get savedNewBadge;
+
+  /// No description provided for @profAbout.
+  ///
+  /// In ru, this message translates to:
+  /// **'О профессии'**
+  String get profAbout;
+
+  /// No description provided for @profDuration.
+  ///
+  /// In ru, this message translates to:
+  /// **'Длительность обучения'**
+  String get profDuration;
+
+  /// No description provided for @profKind.
+  ///
+  /// In ru, this message translates to:
+  /// **'Форма обучения'**
+  String get profKind;
+
+  /// No description provided for @profWhat.
+  ///
+  /// In ru, this message translates to:
+  /// **'Что делают в этой профессии'**
+  String get profWhat;
+
+  /// No description provided for @profRequirements.
+  ///
+  /// In ru, this message translates to:
+  /// **'Требования для поступления'**
+  String get profRequirements;
+
+  /// No description provided for @profSchool.
+  ///
+  /// In ru, this message translates to:
+  /// **'Какое образование у начинающих'**
+  String get profSchool;
+
+  /// No description provided for @profPay.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оплата во время обучения (Германия)'**
+  String get profPay;
+
+  /// No description provided for @profPayState.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оплата во время обучения ({state})'**
+  String profPayState(String state);
+
+  /// No description provided for @profGermanTexts.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тексты на немецком — так их публикует BERUFENET (Bundesagentur für Arbeit).'**
+  String get profGermanTexts;
+
+  /// No description provided for @profOpenBerufenet.
+  ///
+  /// In ru, this message translates to:
+  /// **'BERUFENET'**
+  String get profOpenBerufenet;
+
+  /// No description provided for @profNoInfo.
+  ///
+  /// In ru, this message translates to:
+  /// **'В BERUFENET нет сведений о профессии «{name}».'**
+  String profNoInfo(String name);
+
+  /// No description provided for @profFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось загрузить сведения о профессии'**
+  String get profFailed;
+
+  /// No description provided for @profLoading.
+  ///
+  /// In ru, this message translates to:
+  /// **'Загрузка сведений о профессии'**
+  String get profLoading;
+
+  /// German term, not translated
+  ///
+  /// In ru, this message translates to:
+  /// **'Anschreiben'**
+  String get letterTitle;
+
+  /// No description provided for @letterKindAusbildung.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ausbildung'**
+  String get letterKindAusbildung;
+
+  /// No description provided for @letterKindPraktikum.
+  ///
+  /// In ru, this message translates to:
+  /// **'Praktikum'**
+  String get letterKindPraktikum;
+
+  /// No description provided for @letterKindInitiativ.
+  ///
+  /// In ru, this message translates to:
+  /// **'Initiativbewerbung'**
+  String get letterKindInitiativ;
+
+  /// No description provided for @letterHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Письмо на немецком. Замените текст в [скобках] своими словами — черновик сохраняется для этой компании.'**
+  String get letterHint;
+
+  /// No description provided for @letterVacancy.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вакансия'**
+  String get letterVacancy;
+
+  /// No description provided for @letterNoVacancy.
+  ///
+  /// In ru, this message translates to:
+  /// **'Без вакансии'**
+  String get letterNoVacancy;
+
+  /// No description provided for @letterReplaceTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заменить текст?'**
+  String get letterReplaceTitle;
+
+  /// No description provided for @letterReplaceBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ваши правки в письме будут потеряны.'**
+  String get letterReplaceBody;
+
+  /// No description provided for @letterReplace.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заменить'**
+  String get letterReplace;
+
+  /// No description provided for @letterReset.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заново из шаблона'**
+  String get letterReset;
+
+  /// No description provided for @letterNoSender.
+  ///
+  /// In ru, this message translates to:
+  /// **'Укажите свои данные — имя и адрес подставятся в письмо.'**
+  String get letterNoSender;
+
+  /// No description provided for @letterSenderTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Мои данные для писем'**
+  String get letterSenderTitle;
+
+  /// No description provided for @letterSenderHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Хранятся только на этом устройстве и подставляются в Anschreiben.'**
+  String get letterSenderHint;
+
+  /// No description provided for @letterSenderName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Имя и фамилия'**
+  String get letterSenderName;
+
+  /// No description provided for @letterSenderStreet.
+  ///
+  /// In ru, this message translates to:
+  /// **'Улица и дом'**
+  String get letterSenderStreet;
+
+  /// No description provided for @letterSenderPlzCity.
+  ///
+  /// In ru, this message translates to:
+  /// **'Индекс и город'**
+  String get letterSenderPlzCity;
+
+  /// No description provided for @letterSenderPhone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Телефон'**
+  String get letterSenderPhone;
+
+  /// No description provided for @letterSenderEmail.
+  ///
+  /// In ru, this message translates to:
+  /// **'E-mail'**
+  String get letterSenderEmail;
+
+  /// No description provided for @letterSenderEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не заполнено'**
+  String get letterSenderEmpty;
+
+  /// No description provided for @shareAction.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поделиться'**
+  String get shareAction;
+
+  /// No description provided for @shareFooter.
+  ///
+  /// In ru, this message translates to:
+  /// **'Найдено в Jobstellen'**
+  String get shareFooter;
+
+  /// No description provided for @shareCopied.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поделиться не удалось — текст скопирован'**
+  String get shareCopied;
+
+  /// No description provided for @savedSavedSnack.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поиск сохранён'**
+  String get savedSavedSnack;
+
+  /// No description provided for @savedRemovedSnack.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поиск удалён из сохранённых'**
+  String get savedRemovedSnack;
 }
 
 class _AppLocalizationsDelegate

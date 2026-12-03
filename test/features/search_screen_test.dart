@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:jobstellen/app/router.dart';
 import 'package:jobstellen/app/settings.dart';
 import 'package:jobstellen/app/theme.dart';
@@ -11,11 +12,15 @@ import 'package:jobstellen/data/providers.dart';
 import 'package:jobstellen/data/sources/photon_client.dart';
 import 'package:jobstellen/domain/models.dart';
 import 'package:jobstellen/domain/professions.dart';
+import 'package:jobstellen/features/saved/saved_search_repository.dart';
+import 'package:jobstellen/features/saved/saved_searches.dart';
 import 'package:jobstellen/features/search/city_field.dart';
 import 'package:jobstellen/features/search/search_screen.dart';
 import 'package:jobstellen/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'saved_fakes.dart';
 
 final _index = ProfessionIndex.fromJson(
   jsonDecode(File('assets/data/professions.json').readAsStringSync()) as List,
@@ -90,6 +95,7 @@ Future<SharedPreferences> pumpSearch(
   FakeLocator? locator,
   Size size = const Size(420, 1000),
   ThemeData? theme,
+  FakeSavedRepo? savedRepo,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -111,6 +117,7 @@ Future<SharedPreferences> pumpSearch(
   );
   addTearDown(router.dispose);
   final fakePhoton = photon ?? FakePhoton();
+  final repo = savedRepo ?? FakeSavedRepo();
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -118,6 +125,8 @@ Future<SharedPreferences> pumpSearch(
         professionIndexProvider.overrideWith((ref) async => _index),
         photonClientProvider.overrideWith((ref) async => fakePhoton),
         searchControllerProvider.overrideWith(FakeSearch.new),
+        savedSearchRepositoryProvider.overrideWith((ref) async => repo),
+        savedSearchesProvider.overrideWith(() => SyncSavedSearches(repo)),
         deviceLocatorProvider.overrideWithValue(
           locator ?? FakeLocator(const LocateResult.unavailable()),
         ),
@@ -396,5 +405,241 @@ void main() {
     await tester.enterText(_profession, 'пов');
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
+  });
+
+  group('filters', () {
+    final next = DateTime.now().year + 1;
+    final filters = find.byKey(const Key('search.filters'));
+
+    Future<void> open(WidgetTester tester) async {
+      await tester.ensureVisible(filters);
+      await tester.tap(filters);
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> choose(WidgetTester tester, String key) async {
+      final chip = find.byKey(Key(key));
+      await tester.ensureVisible(chip);
+      await tester.tap(chip);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('collapsed by default; chosen filters go into the query and '
+        'are remembered', (tester) async {
+      final sp = await pumpSearch(
+        tester,
+        prefs: {
+          'settings.recentCities': [_cityPref(_hamburg)],
+        },
+      );
+      expect(find.text('Фильтры'), findsOneWidget);
+      expect(find.text('Начало обучения'), findsNothing);
+
+      await open(tester);
+      expect(find.text('Начало обучения'), findsOneWidget);
+      expect(find.text('Мой аттестат'), findsOneWidget);
+      expect(find.text('Любое'), findsOneWidget);
+      expect(find.text('Не важно'), findsOneWidget);
+      for (var y = next - 1; y <= next + 1; y++) {
+        expect(find.byKey(Key('search.filterYear.$y')), findsOneWidget);
+      }
+      expect(find.text('Hauptschulabschluss'), findsOneWidget);
+      expect(find.text('Realschulabschluss (Mittlere Reife)'), findsOneWidget);
+      expect(find.text('Abitur (Fachhochschulreife)'), findsOneWidget);
+      expect(
+        find.text('Вакансии без этих данных не скрываются'),
+        findsOneWidget,
+      );
+
+      await choose(tester, 'search.filterYear.$next');
+      await choose(tester, 'search.filterSchool.realschule');
+      // The header summarises the choice.
+      expect(find.text('$next · Realschule'), findsOneWidget);
+      expect(sp.getInt('filters.startYear'), next);
+      expect(sp.getString('filters.mySchool'), 'realschule');
+
+      await _tapSubmit(tester);
+      expect(_searched.single.startYear, next);
+      expect(_searched.single.mySchool, SchoolLevel.realschule);
+    });
+
+    testWidgets('"any" clears a filter', (tester) async {
+      final sp = await pumpSearch(
+        tester,
+        prefs: {
+          'settings.recentCities': [_cityPref(_hamburg)],
+          'filters.startYear': next,
+          'filters.mySchool': 'abitur',
+        },
+      );
+      expect(find.text('$next · Abitur'), findsOneWidget);
+      await open(tester);
+      await choose(tester, 'search.filterYear.any');
+      await choose(tester, 'search.filterSchool.any');
+      expect(sp.containsKey('filters.startYear'), isFalse);
+      expect(sp.containsKey('filters.mySchool'), isFalse);
+      await _tapSubmit(tester);
+      expect(_searched.single.startYear, isNull);
+      expect(_searched.single.mySchool, isNull);
+    });
+
+    testWidgets('remembered filters are used; a past year is dropped', (
+      tester,
+    ) async {
+      await pumpSearch(
+        tester,
+        prefs: {
+          'settings.recentCities': [_cityPref(_hamburg)],
+          'filters.startYear': next - 3,
+          'filters.mySchool': 'hauptschule',
+        },
+      );
+      await _tapSubmit(tester);
+      expect(_searched.single.startYear, isNull);
+      expect(_searched.single.mySchool, SchoolLevel.hauptschule);
+    });
+
+    testWidgets('de labels', (tester) async {
+      await pumpSearch(tester, locale: const Locale('de'));
+      await open(tester);
+      expect(find.text('Filter'), findsOneWidget);
+      expect(find.text('Ausbildungsbeginn'), findsOneWidget);
+      expect(find.text('Beliebig'), findsOneWidget);
+      expect(find.text('Mein Schulabschluss'), findsOneWidget);
+      expect(find.text('Egal'), findsOneWidget);
+      expect(
+        find.text('Stellen ohne diese Angabe bleiben sichtbar'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('open filters fit a 360 px phone', (tester) async {
+      await pumpSearch(tester, size: const Size(360, 740));
+      await open(tester);
+      expect(tester.takeException(), isNull);
+    });
+  });
+
+  group('saved searches', () {
+    const bremen = CityPoint(
+      name: 'Bremen',
+      plz: '28195',
+      lat: 53.08,
+      lon: 8.8,
+    );
+    final koch = SavedSearch(
+      id: 's-koch',
+      query: const SearchQuery(
+        keyword: 'Koch/Köchin',
+        professionId: 'koch',
+        city: bremen,
+        radiusKm: 50,
+        types: TypeFilter.ausbildung,
+        includeInitiative: false,
+        startYear: 2027,
+        mySchool: SchoolLevel.realschule,
+      ),
+      createdAt: DateTime(2026, 12, 2),
+      lastRunAt: DateTime(2026, 12, 2, 18),
+    );
+    final any = SavedSearch(
+      id: 's-any',
+      query: const SearchQuery(
+        city: _koeln,
+        radiusKm: 25,
+        types: TypeFilter.both,
+        includeInitiative: true,
+      ),
+      createdAt: DateTime(2026, 12, 1),
+    );
+    final list = find.byKey(const Key('saved.list'));
+
+    testWidgets('no list without saved searches', (tester) async {
+      await pumpSearch(tester);
+      expect(list, findsNothing);
+      expect(find.text('Сохранённые поиски'), findsNothing);
+    });
+
+    testWidgets('lists summary and last run', (tester) async {
+      await pumpSearch(tester, savedRepo: FakeSavedRepo([koch, any]));
+      await tester.ensureVisible(list);
+      expect(find.text('Сохранённые поиски'), findsOneWidget);
+      expect(
+        find.text(
+          'Koch/Köchin · 28195 Bremen · 50 км · Ausbildung · 2027 · Realschule',
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.text(
+          'Последний запуск: '
+          '${DateFormat.yMMMd('ru').format(DateTime(2026, 12, 2))}',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Все профессии · Köln · 25 км · Оба'), findsOneWidget);
+      expect(find.text('Ещё не запускался'), findsOneWidget);
+    });
+
+    testWidgets('tap fills the form and runs the saved query', (tester) async {
+      final sp = await pumpSearch(
+        tester,
+        savedRepo: FakeSavedRepo([koch]),
+        prefs: {
+          'settings.recentCities': [_cityPref(_hamburg)],
+        },
+      );
+      final tile = find.byKey(const Key('saved.tile.s-koch'));
+      await tester.ensureVisible(tile);
+      await tester.tap(tile);
+      await tester.pumpAndSettle();
+
+      final q = _searched.single;
+      expect(q.keyword, 'Koch/Köchin');
+      expect(q.professionId, 'koch');
+      expect(q.city.name, 'Bremen');
+      expect(q.radiusKm, 50);
+      expect(q.types, TypeFilter.ausbildung);
+      expect(q.includeInitiative, isFalse);
+      expect(q.startYear, 2027);
+      expect(q.mySchool, SchoolLevel.realschule);
+      expect(find.text('RESULTS'), findsOneWidget);
+      expect(sp.getInt('filters.startYear'), 2027);
+
+      // Back on the form: it shows the saved search.
+      final router = GoRouter.of(tester.element(find.text('RESULTS')));
+      router.pop();
+      await tester.pumpAndSettle();
+      // The dictionary profession is restored (label in the UI language),
+      // so re-running keeps the same search and offers profession info.
+      expect(
+        find.descendant(of: _profession, matching: find.text('Повар')),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('search.professionInfo')), findsOneWidget);
+      expect(
+        find.descendant(of: _city, matching: find.text('28195 Bremen')),
+        findsOneWidget,
+      );
+      expect(find.text('50 км'), findsWidgets);
+    });
+
+    testWidgets('✕ and swipe remove a saved search', (tester) async {
+      final repo = FakeSavedRepo([koch, any]);
+      await pumpSearch(tester, savedRepo: repo);
+      final remove = find.byKey(const Key('saved.remove.s-koch'));
+      await tester.ensureVisible(remove);
+      await tester.tap(remove);
+      await tester.pumpAndSettle();
+      expect(repo.items.map((s) => s.id), ['s-any']);
+      expect(find.byKey(const Key('saved.tile.s-koch')), findsNothing);
+
+      final tile = find.byKey(const Key('saved.tile.s-any'));
+      await tester.ensureVisible(tile);
+      await tester.drag(tile, const Offset(-500, 0));
+      await tester.pumpAndSettle();
+      expect(repo.items, isEmpty);
+      expect(list, findsNothing);
+    });
   });
 }

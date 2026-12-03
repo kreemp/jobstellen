@@ -56,9 +56,14 @@ class CompanyCard extends StatefulWidget {
     this.animateStars = false,
     this.starDelay = Duration.zero,
     this.hero = true,
+    this.newCount = 0,
   });
 
   final Company company;
+
+  /// Vacancies not seen in the earlier runs of the saved search: an
+  /// "N новых" chip next to the vacancy counts.
+  final int newCount;
 
   /// Wrap avatar and name in [Hero]s. Off for a card shown next to the list
   /// (the map's mini card), where the same tags would collide.
@@ -125,6 +130,7 @@ class _CompanyCardState extends State<CompanyCard> {
                 animateStars: widget.animateStars,
                 starDelay: widget.starDelay,
                 hero: widget.hero,
+                newCount: widget.newCount,
               ),
             ),
           ),
@@ -141,10 +147,12 @@ class _CardBody extends StatelessWidget {
     required this.animateStars,
     required this.starDelay,
     required this.hero,
+    required this.newCount,
   });
 
   final Company company;
   final bool hero;
+  final int newCount;
   final bool compact;
   final bool animateStars;
   final Duration starDelay;
@@ -212,7 +220,20 @@ class _CardBody extends StatelessWidget {
               ],
               const SizedBox(height: AppTokens.spaceXs + 2),
               if (c.hasVacancies)
-                _MetaLine(icon: Icons.school_outlined, text: counts)
+                Row(
+                  children: [
+                    Expanded(
+                      child: _MetaLine(
+                        icon: Icons.school_outlined,
+                        text: counts,
+                      ),
+                    ),
+                    if (newCount > 0) ...[
+                      const SizedBox(width: AppTokens.spaceSm),
+                      NewCountChip(count: newCount),
+                    ],
+                  ],
+                )
               else
                 Wrap(
                   spacing: AppTokens.spaceSm,
@@ -337,6 +358,47 @@ class _DistancePill extends StatelessWidget {
               text,
               style: context.textStyles.labelMedium!.copyWith(
                 fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// "2 новых": vacancies new since the last run of the saved search.
+class NewCountChip extends StatelessWidget {
+  const NewCountChip({super.key, required this.count});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return DecoratedBox(
+      key: const Key('card.new'),
+      decoration: BoxDecoration(
+        color: p.amber,
+        borderRadius: const BorderRadius.all(
+          Radius.circular(AppTokens.radiusPill),
+        ),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppTokens.spaceSm,
+          vertical: AppTokens.space2xs,
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.fiber_new_rounded, size: 14, color: p.onAmber),
+            const SizedBox(width: AppTokens.spaceXs),
+            Text(
+              context.l10n.savedNewCount(count),
+              style: context.textStyles.labelSmall!.copyWith(
+                color: p.onAmber,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ],

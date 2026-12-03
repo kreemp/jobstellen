@@ -31,7 +31,6 @@ final RegExp tarifPattern = _re(
 /// private_agency, far, stale, no_contact) are handled in code.
 final List<InsightRule> insightRules = [
   InsightRule('uebernahme', true, uebernahmePattern),
-  InsightRule('tarif', true, tarifPattern),
   InsightRule(
     'bonus_pay',
     true,
@@ -79,7 +78,6 @@ final List<InsightRule> insightRules = [
 /// Display order: positives first, then negatives.
 const _positiveOrder = [
   'uebernahme',
-  'tarif',
   'bonus_pay',
   'vacation',
   'ticket',
@@ -90,12 +88,10 @@ const _positiveOrder = [
   'pension',
   'fitness',
   'mentor',
-  'pay_given',
 ];
 
 const _negativeOrder = [
   'shifts',
-  'no_pay',
   'temp_agency',
   'private_agency',
   'far',
@@ -115,7 +111,6 @@ Set<String> _vacancyKeys(Vacancy v, int? radiusKm, DateTime now) {
       if (r.pattern.hasMatch(text)) keys.add(r.key);
     }
   }
-  keys.add(v.payGiven ? 'pay_given' : 'no_pay');
   if (v.isTemp) keys.add('temp_agency');
   if (v.isPrivateAgency) keys.add('private_agency');
   final d = v.distanceKm;

@@ -21,9 +21,11 @@ import 'package:jobstellen/domain/models.dart';
 import 'package:jobstellen/features/company/contacts_section.dart';
 import 'package:jobstellen/features/company/links.dart';
 import 'package:jobstellen/features/company/score_breakdown.dart';
+import 'package:jobstellen/features/company/share.dart';
 import 'package:jobstellen/features/company/vacancy_tile.dart';
 import 'package:jobstellen/features/favorites/favorites_repository.dart';
 import 'package:jobstellen/features/favorites/favorites_screen.dart';
+import 'package:jobstellen/features/letter/letter_screen.dart';
 import 'package:jobstellen/features/results/company_card.dart';
 import 'package:jobstellen/features/results/skeleton.dart';
 import 'package:jobstellen/features/results/star_rating.dart';
@@ -140,6 +142,7 @@ class _CompanyScreenState extends ConsumerState<CompanyScreen> {
                   sliver: SliverList(
                     delegate: SliverChildListDelegate([
                       _Header(company: company),
+                      _Actions(company: company),
                       if (details.hasError && !refining)
                         _DetailsFailed(
                           onRetry: () =>
@@ -330,6 +333,43 @@ class _Header extends ConsumerWidget {
                   onTap: () => openExternal(context, ref, website),
                 ),
             ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// "Anschreiben" and "Поделиться" under the header.
+class _Actions extends StatelessWidget {
+  const _Actions({required this.company});
+
+  final Company company;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.only(top: AppTokens.spaceLg),
+      child: Wrap(
+        spacing: AppTokens.spaceSm,
+        runSpacing: AppTokens.spaceSm,
+        children: [
+          FilledButton.tonalIcon(
+            key: const Key('company.letter'),
+            onPressed: () => openLetter(context, company),
+            icon: const Icon(Icons.edit_note_rounded),
+            label: Text(l.letterTitle),
+          ),
+          OutlinedButton.icon(
+            key: const Key('company.share'),
+            onPressed: () => shareText(
+              context,
+              companyShareText(l, company),
+              subject: company.name,
+            ),
+            icon: const Icon(Icons.share_outlined, size: 18),
+            label: Text(l.shareAction),
           ),
         ],
       ),

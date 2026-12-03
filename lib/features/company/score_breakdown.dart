@@ -8,13 +8,12 @@ import 'package:jobstellen/domain/models.dart';
 import 'package:jobstellen/l10n/labels.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Maximum points of each component (spec §7).
+/// Maximum points of each component (v1.2: pay is no longer rated).
 const scoreComponentMax = {
-  ScoreComponent.hiring: 25,
-  ScoreComponent.pay: 20,
-  ScoreComponent.perspective: 15,
-  ScoreComponent.transparency: 20,
-  ScoreComponent.freshness: 10,
+  ScoreComponent.hiring: 30,
+  ScoreComponent.perspective: 20,
+  ScoreComponent.transparency: 25,
+  ScoreComponent.freshness: 15,
   ScoreComponent.known: 10,
 };
 
@@ -47,7 +46,8 @@ class _ScoreBreakdownState extends State<ScoreBreakdown> {
     final score = widget.score;
     final components = [
       for (final k in ScoreComponent.values)
-        if (score.applicable.contains(k)) k,
+        // Scores saved by v1.0/1.1 may still list pay: not shown any more.
+        if (score.applicable.contains(k) && scoreComponentMax.containsKey(k)) k,
     ];
     // The note names transparency and recognition, so it only fits that
     // exact set (companies without vacancies).

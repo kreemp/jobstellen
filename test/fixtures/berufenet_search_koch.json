@@ -1,0 +1,137 @@
+{
+ "_embedded": {
+  "berufSucheList": [
+   {
+    "bkgr": {
+     "id": 3910,
+     "typ": {
+      "id": "t"
+     }
+    },
+    "id": 58694,
+    "kurzBezeichnungNeutral": "Chemiker/in"
+   },
+   {
+    "bkgr": {
+     "id": 2480,
+     "typ": {
+      "id": "a"
+     }
+    },
+    "id": 3742,
+    "kurzBezeichnungNeutral": "Diätkoch/-köchin"
+   },
+   {
+    "bkgr": {
+     "id": 1110,
+     "typ": {
+      "id": "a"
+     }
+    },
+    "id": 136119,
+    "kurzBezeichnungNeutral": "Fachkraft - Küche"
+   },
+   {
+    "bkgr": {
+     "id": 1110,
+     "typ": {
+      "id": "a"
+     }
+    },
+    "id": 3898,
+    "kurzBezeichnungNeutral": "Fachkraft - Lebensmitteltechnik"
+   },
+   {
+    "bkgr": {
+     "id": 1310,
+     "typ": {
+      "id": "a"
+     }
+    },
+    "id": 3747,
+    "kurzBezeichnungNeutral": "Fachpraktiker/in Küche (Beikoch) (§66 BBiG/§42r HwO)"
+   },
+   {
+    "bkgr": {
+     "id": 4910,
+     "typ": {
+      "id": "t"
+     }
+    },
+    "id": 134893,
+    "kurzBezeichnungNeutral": "Foodstylist/in"
+   },
+   {
+    "bkgr": {
+     "id": 7910,
+     "typ": {
+      "id": "t"
+     }
+    },
+    "id": 3751,
+    "kurzBezeichnungNeutral": "Helfer/in - Küche"
+   },
+   {
+    "bkgr": {
+     "id": 1110,
+     "typ": {
+      "id": "a"
+     }
+    },
+    "id": 3726,
+    "kurzBezeichnungNeutral": "Koch/Köchin"
+   },
+   {
+    "bkgr": {
+     "id": 4910,
+     "typ": {
+      "id": "t"
+     }
+    },
+    "id": 3723,
+    "kurzBezeichnungNeutral": "Küchenchef/in"
+   },
+   {
+    "bkgr": {
+     "id": 4910,
+     "typ": {
+      "id": "t"
+     }
+    },
+    "id": 3659,
+    "kurzBezeichnungNeutral": "Patissier/Patissière"
+   },
+   {
+    "bkgr": {
+     "id": 4910,
+     "typ": {
+      "id": "t"
+     }
+    },
+    "id": 29391,
+    "kurzBezeichnungNeutral": "Sous-Chef/in"
+   },
+   {
+    "bkgr": {
+     "id": 1110,
+     "typ": {
+      "id": "a"
+     }
+    },
+    "id": 124029,
+    "kurzBezeichnungNeutral": "Süßwarentechnologe/-technologin"
+   }
+  ]
+ },
+ "_links": {
+  "self": {
+   "href": "/pc/v1/berufe?suchwoerter=Koch&page=0"
+  }
+ },
+ "page": {
+  "number": 0,
+  "size": 20,
+  "totalElements": 12,
+  "totalPages": 1
+ }
+}

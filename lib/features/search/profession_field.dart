@@ -7,6 +7,7 @@ import 'package:jobstellen/app/settings.dart';
 import 'package:jobstellen/data/providers.dart';
 import 'package:jobstellen/domain/professions.dart';
 import 'package:jobstellen/features/search/suggestion_panel.dart';
+import 'package:jobstellen/features/profession/profession_sheet.dart';
 import 'package:jobstellen/l10n/labels.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -16,6 +17,7 @@ class ProfessionField extends ConsumerStatefulWidget {
     required this.controller,
     required this.onSelectionChanged,
     this.onSubmitted,
+    this.selection,
   });
 
   final TextEditingController controller;
@@ -25,6 +27,10 @@ class ProfessionField extends ConsumerStatefulWidget {
 
   /// Enter pressed while no suggestion is highlighted.
   final VoidCallback? onSubmitted;
+
+  /// A selection set from outside (e.g. a saved search being re-run); applied
+  /// whenever it changes. Its label must equal the field text.
+  final Suggestion? selection;
 
   @override
   ConsumerState<ProfessionField> createState() => _ProfessionFieldState();
@@ -38,6 +44,7 @@ class _ProfessionFieldState extends ConsumerState<ProfessionField> {
   void initState() {
     super.initState();
     widget.controller.addListener(_onText);
+    _selected = widget.selection;
   }
 
   @override
@@ -46,6 +53,10 @@ class _ProfessionFieldState extends ConsumerState<ProfessionField> {
     if (old.controller != widget.controller) {
       old.controller.removeListener(_onText);
       widget.controller.addListener(_onText);
+    }
+    if (!identical(old.selection, widget.selection) &&
+        !identical(widget.selection, _selected)) {
+      _selected = widget.selection;
     }
   }
 
@@ -157,10 +168,25 @@ class _ProfessionFieldState extends ConsumerState<ProfessionField> {
                 prefixIcon: const Icon(Icons.work_outline_rounded),
                 suffixIcon: controller.text.isEmpty
                     ? null
-                    : IconButton(
-                        tooltip: l.actionClear,
-                        icon: const Icon(Icons.close_rounded),
-                        onPressed: controller.clear,
+                    : Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (selected?.professionId != null)
+                            IconButton(
+                              key: const Key('search.professionInfo'),
+                              tooltip: l.profAbout,
+                              icon: const Icon(Icons.info_outline_rounded),
+                              onPressed: () => showProfessionInfo(
+                                context,
+                                selected!.queryValue,
+                              ),
+                            ),
+                          IconButton(
+                            tooltip: l.actionClear,
+                            icon: const Icon(Icons.close_rounded),
+                            onPressed: controller.clear,
+                          ),
+                        ],
                       ),
               ),
             ),

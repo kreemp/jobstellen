@@ -66,12 +66,17 @@ class SearchOutcome {
   final SortMode sort;
 
   /// Replaces the company with the same id (if present) by [c].
+  /// A company whose vacancies the search filters removed (known after its
+  /// details loaded) leaves the vacancy block.
   SearchOutcome replacing(Company c) {
     List<Company> swap(List<Company> l) => [
       for (final x in l) x.id == c.id ? c : x,
     ];
     return SearchOutcome(
-      withVacancies: swap(withVacancies),
+      withVacancies: [
+        for (final x in swap(withVacancies))
+          if (x.id != c.id || c.vacancies.isNotEmpty) x,
+      ],
       initiative: swap(initiative),
       status: status,
       canLoadMore: canLoadMore,
@@ -595,6 +600,10 @@ class SearchService {
       }
     }
 
+    // Within a search, the company page follows the search filters too.
+    final filter = inSearch ? session?.query : null;
+    if (filter != null) vacancies.retainWhere(filter.accepts);
+
     final refined = _evaluate(
       c.copyWith(
         vacancies: dedupeVacancies(vacancies),
@@ -696,10 +705,13 @@ class SearchService {
       ),
       q.radiusKm,
     );
-    var withVacancies = [for (final c in merged.withVacancies) enrich(c)];
+    var withVacancies = _filtered([
+      for (final c in merged.withVacancies) enrich(c),
+    ], q);
     final initiative = [for (final c in merged.initiative) enrich(c)];
 
-    withVacancies = await _prefetch(s, withVacancies);
+    // Details may reveal a required certificate: filter again afterwards.
+    withVacancies = _filtered(await _prefetch(s, withVacancies), q);
     await _learn(s);
 
     return SearchOutcome(
@@ -711,6 +723,27 @@ class SearchService {
       initiativeUnmatched: s.initiativeUnmatched,
       initiativePending: s.status[SourceKind.osm] == SourceStatus.pending,
     );
+  }
+
+  /// Applies the start-year and certificate filters of [q]: vacancies known
+  /// not to fit are dropped, companies left without vacancies disappear and
+  /// the others are re-rated.
+  List<Company> _filtered(List<Company> companies, SearchQuery q) {
+    if (q.startYear == null && q.mySchool == null) return companies;
+    final out = <Company>[];
+    for (final c in companies) {
+      final kept = [
+        for (final v in c.vacancies)
+          if (q.accepts(v)) v,
+      ];
+      if (kept.isEmpty) continue;
+      out.add(
+        kept.length == c.vacancies.length
+            ? c
+            : _evaluate(c.copyWith(vacancies: kept), q.radiusKm),
+      );
+    }
+    return out;
   }
 
   /// Companies refined within the last 24 h (`company:<id>`), by id.
@@ -751,6 +784,7 @@ class SearchService {
         payGiven: v.payGiven || d.payGiven,
         isTemp: d.isTemp,
         isPrivateAgency: d.isPrivateAgency,
+        requiredSchool: d.requiredSchool,
         detailsLoaded: true,
       );
     }
@@ -865,6 +899,7 @@ class SearchService {
         payGiven: v.payGiven || d.payGiven,
         isTemp: d.isTemp,
         isPrivateAgency: d.isPrivateAgency,
+        requiredSchool: d.requiredSchool,
         detailsLoaded: true,
       );
     } catch (_) {

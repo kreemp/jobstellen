@@ -16,6 +16,8 @@ import 'package:jobstellen/domain/models.dart';
 import 'package:jobstellen/features/results/company_card.dart';
 import 'package:jobstellen/features/results/results_map.dart';
 import 'package:jobstellen/features/results/skeleton.dart';
+import 'package:jobstellen/features/saved/saved_searches.dart';
+import 'package:jobstellen/features/search/search_filters.dart';
 import 'package:jobstellen/l10n/labels.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -155,6 +157,8 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
   @override
   Widget build(BuildContext context) {
     ref.listen(searchControllerProvider, _onResults);
+    // Keeps the "new" markers of saved searches running.
+    ref.listen(newVacancyKeysProvider, (_, _) {});
     final async = ref.watch(searchControllerProvider);
     final query = ref.watch(lastQueryProvider);
     final l = context.l10n;
@@ -287,6 +291,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
   ];
 
   Widget _buildList(SearchOutcome outcome, double inset) {
+    final newKeys = ref.watch(newVacancyKeysProvider);
     final vacancies = outcome.withVacancies;
     final initiative = outcome.initiative;
     final expanded = _initiativeExpanded ?? !outcome.initiativeUnmatched;
@@ -306,6 +311,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
       child: _CascadeCard(
         company: c,
         index: _cascadeIndex(c.id),
+        newCount: newVacancyCount(c, newKeys),
         onEntered: _entered.add,
         onTap: () => context.push(AppRoutes.company(c.id)),
       ),
@@ -414,6 +420,7 @@ class _SummaryBar extends ConsumerWidget {
     final profession = (q?.keyword?.trim().isNotEmpty ?? false)
         ? q!.keyword!.trim()
         : l.resultsAnyProfession;
+    final filters = q == null ? '' : filtersSummary(q.startYear, q.mySchool);
     final String? status = loading
         ? l.resultsLoading
         : o == null
@@ -445,7 +452,8 @@ class _SummaryBar extends ConsumerWidget {
                   TextSpan(
                     text:
                         ' · ${q.city.name} · ${l.radiusKm(q.radiusKm)}'
-                        ' · ${typeFilterLabel(l, q.types)}',
+                        ' · ${typeFilterLabel(l, q.types)}'
+                        '${filters.isEmpty ? '' : ' · $filters'}',
                     style: TextStyle(
                       color: c.onSurfaceVariant,
                       fontWeight: FontWeight.w600,
@@ -457,31 +465,132 @@ class _SummaryBar extends ConsumerWidget {
               overflow: TextOverflow.ellipsis,
               style: t.titleMedium,
             ),
-          Row(
-            children: [
-              Expanded(
-                child: AnimatedSwitcher(
-                  duration: fade(context, AppTokens.durFast),
-                  layoutBuilder: (current, previous) => Stack(
-                    alignment: Alignment.centerLeft,
-                    children: [...previous, ?current],
-                  ),
-                  child: Text(
-                    status ?? '',
-                    key: ValueKey(status),
-                    style: t.bodySmall,
+          LayoutBuilder(
+            builder: (context, constraints) => Row(
+              children: [
+                Expanded(
+                  child: AnimatedSwitcher(
+                    duration: fade(context, AppTokens.durFast),
+                    layoutBuilder: (current, previous) => Stack(
+                      alignment: Alignment.centerLeft,
+                      children: [...previous, ?current],
+                    ),
+                    child: Text(
+                      status ?? '',
+                      key: ValueKey(status),
+                      style: t.bodySmall,
+                    ),
                   ),
                 ),
-              ),
-              _SortMenu(
-                value: o?.sort ?? SortMode.rating,
-                enabled: o != null,
-                onSelected: (m) =>
-                    ref.read(searchControllerProvider.notifier).setSort(m),
-              ),
-            ],
+                if (q != null) ...[
+                  _SaveSearchButton(
+                    query: q,
+                    withLabel:
+                        constraints.maxWidth >=
+                        _SaveSearchButton.labelFromWidth,
+                  ),
+                  const SizedBox(width: AppTokens.spaceSm),
+                ],
+                _SortMenu(
+                  value: o?.sort ?? SortMode.rating,
+                  enabled: o != null,
+                  onSelected: (m) =>
+                      ref.read(searchControllerProvider.notifier).setSort(m),
+                ),
+              ],
+            ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// "☆ Сохранить поиск", or "★ Сохранено" (tap removes it) when the query
+/// is a saved search. Icon only on narrow windows.
+class _SaveSearchButton extends ConsumerWidget {
+  const _SaveSearchButton({required this.query, required this.withLabel});
+
+  final SearchQuery query;
+  final bool withLabel;
+
+  /// Row width from which the button shows its text next to the star.
+  static const labelFromWidth = 440.0;
+
+  Future<void> _toggle(BuildContext context, WidgetRef ref) async {
+    final l = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final notifier = ref.read(savedSearchesProvider.notifier);
+    final saved = ref.read(activeSavedSearchProvider);
+    if (saved != null) {
+      await notifier.remove(saved.id);
+    } else {
+      await notifier.save(query);
+    }
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            saved != null ? l.savedRemovedSnack : l.savedSavedSnack,
+          ),
+        ),
+      );
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final c = context.colors;
+    final t = context.textStyles;
+    final saved = ref.watch(activeSavedSearchProvider);
+    final available = ref.watch(savedSearchesProvider).hasValue;
+    final isSaved = saved != null;
+    final label = isSaved ? l.savedSaved : l.savedSave;
+    return Tooltip(
+      message: isSaved ? l.savedRemoveTooltip : l.savedSave,
+      child: Semantics(
+        button: true,
+        toggled: isSaved,
+        label: label,
+        excludeSemantics: true,
+        child: InkWell(
+          key: const Key('results.save'),
+          customBorder: const StadiumBorder(),
+          onTap: available ? () => _toggle(context, ref) : null,
+          child: AnimatedContainer(
+            duration: fade(context, AppTokens.durFast),
+            padding: EdgeInsets.symmetric(
+              horizontal: withLabel ? AppTokens.spaceMd : AppTokens.spaceSm,
+              vertical: AppTokens.spaceSm - 1,
+            ),
+            decoration: BoxDecoration(
+              color: isSaved ? c.primaryContainer : c.surfaceContainerHigh,
+              borderRadius: const BorderRadius.all(
+                Radius.circular(AppTokens.radiusPill),
+              ),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  isSaved ? Icons.star_rounded : Icons.star_outline_rounded,
+                  size: 18,
+                  color: isSaved ? context.palette.star : c.primary,
+                ),
+                if (withLabel) ...[
+                  const SizedBox(width: AppTokens.spaceXs + 2),
+                  Text(
+                    label,
+                    style: t.labelMedium!.copyWith(
+                      color: isSaved ? c.onPrimaryContainer : null,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -690,12 +799,14 @@ class _CascadeCard extends StatefulWidget {
   const _CascadeCard({
     required this.company,
     required this.index,
+    required this.newCount,
     required this.onEntered,
     required this.onTap,
   });
 
   final Company company;
   final int? index;
+  final int newCount;
   final ValueChanged<String> onEntered;
   final VoidCallback onTap;
 
@@ -741,6 +852,7 @@ class _CascadeCardState extends State<_CascadeCard>
     final card = CompanyCard(
       widget.company,
       onTap: widget.onTap,
+      newCount: widget.newCount,
       animateStars: _controller != null,
       starDelay: _delay + AppTokens.durFast,
     );

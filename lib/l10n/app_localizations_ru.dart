@@ -602,7 +602,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsClearCacheConfirmBody =>
-      'Сохранённые результаты поиска и данные компаний будут удалены. Избранное останется.';
+      'Кэш результатов поиска и данные компаний будут удалены. Избранное, сохранённые поиски и черновики писем останутся.';
 
   @override
   String get settingsCacheCleared => 'Кэш очищен';
@@ -1052,4 +1052,181 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get aboutNoAi =>
       'Нет ИИ и личных ключей API: рейтинг считается по фиксированным правилам.';
+
+  @override
+  String get filterTitle => 'Фильтры';
+
+  @override
+  String get filterStartLabel => 'Начало обучения';
+
+  @override
+  String get filterStartAny => 'Любое';
+
+  @override
+  String get filterSchoolLabel => 'Мой аттестат';
+
+  @override
+  String get filterSchoolAny => 'Не важно';
+
+  @override
+  String get filterHint => 'Вакансии без этих данных не скрываются';
+
+  @override
+  String get savedSave => 'Сохранить поиск';
+
+  @override
+  String get savedSaved => 'Сохранено';
+
+  @override
+  String get savedRemoveTooltip => 'Удалить из сохранённых';
+
+  @override
+  String get savedListTitle => 'Сохранённые поиски';
+
+  @override
+  String savedLastRun(String date) {
+    return 'Последний запуск: $date';
+  }
+
+  @override
+  String get savedNeverRun => 'Ещё не запускался';
+
+  @override
+  String get savedRemove => 'Удалить';
+
+  @override
+  String savedNewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count новых',
+      one: '$count новая',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get savedNewBadge => 'новое';
+
+  @override
+  String get profAbout => 'О профессии';
+
+  @override
+  String get profDuration => 'Длительность обучения';
+
+  @override
+  String get profKind => 'Форма обучения';
+
+  @override
+  String get profWhat => 'Что делают в этой профессии';
+
+  @override
+  String get profRequirements => 'Требования для поступления';
+
+  @override
+  String get profSchool => 'Какое образование у начинающих';
+
+  @override
+  String get profPay => 'Оплата во время обучения (Германия)';
+
+  @override
+  String profPayState(String state) {
+    return 'Оплата во время обучения ($state)';
+  }
+
+  @override
+  String get profGermanTexts =>
+      'Тексты на немецком — так их публикует BERUFENET (Bundesagentur für Arbeit).';
+
+  @override
+  String get profOpenBerufenet => 'BERUFENET';
+
+  @override
+  String profNoInfo(String name) {
+    return 'В BERUFENET нет сведений о профессии «$name».';
+  }
+
+  @override
+  String get profFailed => 'Не удалось загрузить сведения о профессии';
+
+  @override
+  String get profLoading => 'Загрузка сведений о профессии';
+
+  @override
+  String get letterTitle => 'Anschreiben';
+
+  @override
+  String get letterKindAusbildung => 'Ausbildung';
+
+  @override
+  String get letterKindPraktikum => 'Praktikum';
+
+  @override
+  String get letterKindInitiativ => 'Initiativbewerbung';
+
+  @override
+  String get letterHint =>
+      'Письмо на немецком. Замените текст в [скобках] своими словами — черновик сохраняется для этой компании.';
+
+  @override
+  String get letterVacancy => 'Вакансия';
+
+  @override
+  String get letterNoVacancy => 'Без вакансии';
+
+  @override
+  String get letterReplaceTitle => 'Заменить текст?';
+
+  @override
+  String get letterReplaceBody => 'Ваши правки в письме будут потеряны.';
+
+  @override
+  String get letterReplace => 'Заменить';
+
+  @override
+  String get letterReset => 'Заново из шаблона';
+
+  @override
+  String get letterNoSender =>
+      'Укажите свои данные — имя и адрес подставятся в письмо.';
+
+  @override
+  String get letterSenderTitle => 'Мои данные для писем';
+
+  @override
+  String get letterSenderHint =>
+      'Хранятся только на этом устройстве и подставляются в Anschreiben.';
+
+  @override
+  String get letterSenderName => 'Имя и фамилия';
+
+  @override
+  String get letterSenderStreet => 'Улица и дом';
+
+  @override
+  String get letterSenderPlzCity => 'Индекс и город';
+
+  @override
+  String get letterSenderPhone => 'Телефон';
+
+  @override
+  String get letterSenderEmail => 'E-mail';
+
+  @override
+  String get letterSenderEmpty => 'Не заполнено';
+
+  @override
+  String get shareAction => 'Поделиться';
+
+  @override
+  String get shareFooter => 'Найдено в Jobstellen';
+
+  @override
+  String get shareCopied => 'Поделиться не удалось — текст скопирован';
+
+  @override
+  String get savedSavedSnack => 'Поиск сохранён';
+
+  @override
+  String get savedRemovedSnack => 'Поиск удалён из сохранённых';
 }

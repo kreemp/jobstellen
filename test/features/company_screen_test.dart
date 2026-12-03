@@ -5,16 +5,22 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jobstellen/app/router.dart';
+import 'package:jobstellen/app/settings.dart';
 import 'package:jobstellen/app/theme.dart';
 import 'package:jobstellen/data/providers.dart';
 import 'package:jobstellen/data/search_service.dart';
 import 'package:jobstellen/domain/models.dart';
 import 'package:jobstellen/features/company/company_screen.dart';
 import 'package:jobstellen/features/company/links.dart';
+import 'package:jobstellen/features/company/share.dart';
+import 'package:jobstellen/features/letter/letter_screen.dart';
+import 'package:jobstellen/features/profession/profession_sheet.dart';
+import 'package:jobstellen/data/sources/berufenet_client.dart';
 import 'package:jobstellen/features/favorites/favorites_repository.dart';
 import 'package:jobstellen/features/results/company_card.dart';
 import 'package:jobstellen/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 class FakeRepo implements FavoritesRepository {
@@ -139,11 +145,25 @@ const bakery = Company(
 );
 
 class Harness {
-  Harness(this.repo, this.launched, this.router);
+  Harness(this.repo, this.launched, this.router, {this.shared = const []});
 
   final FakeRepo repo;
   final List<Uri> launched;
   final GoRouter router;
+
+  /// Texts handed to the share action.
+  final List<String> shared;
+}
+
+class _MemoryDrafts implements LetterDraftStore {
+  final drafts = <String, LetterDraft>{};
+
+  @override
+  Future<LetterDraft?> load(String companyId) async => drafts[companyId];
+
+  @override
+  Future<void> save(String companyId, LetterDraft draft) async =>
+      drafts[companyId] = draft;
 }
 
 Future<Harness> pumpCompany(
@@ -162,6 +182,9 @@ Future<Harness> pumpCompany(
   addTearDown(tester.view.reset);
   final repo = FakeRepo(favorites);
   final launched = <Uri>[];
+  final shared = <String>[];
+  SharedPreferences.setMockInitialValues({});
+  final prefs = await SharedPreferences.getInstance();
   final router = GoRouter(
     initialLocation: AppRoutes.search,
     routes: [
@@ -187,6 +210,15 @@ Future<Harness> pumpCompany(
           launched.add(uri);
           return launchSucceeds;
         }),
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        shareActionProvider.overrideWithValue((text, {subject}) async {
+          shared.add(text);
+        }),
+        letterDraftStoreProvider.overrideWithValue(_MemoryDrafts()),
+        professionInfoProvider.overrideWith(
+          (ref, name) async =>
+              ProfessionInfo(id: 1, title: name, duration: '3 Jahre'),
+        ),
       ],
       child: MaterialApp.router(
         theme: AppTheme.light(),
@@ -208,7 +240,7 @@ Future<Harness> pumpCompany(
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 120));
   }
-  return Harness(repo, launched, router);
+  return Harness(repo, launched, router, shared: shared);
 }
 
 void main() {
@@ -241,7 +273,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Прозрачность'), findsOneWidget);
       expect(find.text('Известность'), findsOneWidget);
-      expect(find.text('14 из 20'), findsOneWidget);
+      expect(find.text('14 из 25'), findsOneWidget);
       expect(find.text('0 из 10'), findsOneWidget);
       expect(find.text('Активность найма'), findsNothing);
       expect(find.text('Оплата'), findsNothing);
@@ -751,5 +783,86 @@ void main() {
     await tester.tap(ab);
     await tester.pump();
     expect(h.launched.single.toString(), 'https://www.ausbildung.de/c');
+  });
+
+  testWidgets('share button shares the company text', (tester) async {
+    final c = otto();
+    final h = await pumpCompany(
+      tester,
+      id: c.id,
+      listed: [c],
+      details: () => c,
+    );
+    await tester.tap(find.byKey(const Key('company.share')));
+    await tester.pumpAndSettle();
+    expect(h.shared, hasLength(1));
+    expect(h.shared.single, startsWith('Otto Group\n'));
+    expect(h.shared.single, contains('https://www.otto.de'));
+    expect(h.shared.single, endsWith('Найдено в Jobstellen'));
+  });
+
+  testWidgets('each vacancy can be shared', (tester) async {
+    final c = otto();
+    final h = await pumpCompany(
+      tester,
+      id: c.id,
+      listed: [c],
+      details: () => c,
+    );
+    final share = find.byKey(const Key('company.vacancy.share')).first;
+    await tester.ensureVisible(share);
+    await tester.tap(share);
+    await tester.pumpAndSettle();
+    expect(h.shared.single, startsWith('Kaufmann im E-Commerce 10000-1\n'));
+    expect(
+      h.shared.single,
+      contains('https://www.arbeitsagentur.de/jobsuche/jobdetail/10000-1'),
+    );
+  });
+
+  testWidgets('Anschreiben opens the letter editor', (tester) async {
+    final c = otto(
+      contacts: const [
+        Contact(
+          kind: ContactKind.person,
+          value: 'Herr Max Schmidt',
+          source: ContactSource.website,
+        ),
+      ],
+    );
+    await pumpCompany(tester, id: c.id, listed: [c], details: () => c);
+    await tester.tap(find.byKey(const Key('company.letter')));
+    await tester.pumpAndSettle();
+    expect(find.byType(LetterScreen), findsOneWidget);
+    final text = tester
+        .widget<TextField>(find.byKey(const Key('letter.text')))
+        .controller!
+        .text;
+    expect(text, contains('Sehr geehrter Herr Schmidt,'));
+  });
+
+  testWidgets('vacancy with a profession opens "О профессии"', (tester) async {
+    final base = otto();
+    final c = base.copyWith(
+      vacancies: [
+        Vacancy(
+          refId: 'p1',
+          source: SourceKind.ba,
+          type: VacancyType.ausbildung,
+          title: 'Ausbildung 2027 (m/w/d)',
+          profession: 'Kaufmann/-frau - E-Commerce',
+          companyName: 'Otto Group',
+          url: 'https://www.arbeitsagentur.de/jobsuche/jobdetail/p1',
+        ),
+      ],
+    );
+    await pumpCompany(tester, id: c.id, listed: [c], details: () => c);
+    expect(find.byKey(const Key('company.vacancy.profession')), findsOneWidget);
+    final about = find.byKey(const Key('company.vacancy.profession')).first;
+    await tester.ensureVisible(about);
+    await tester.tap(about);
+    await tester.pumpAndSettle();
+    expect(find.byType(ProfessionInfoView), findsOneWidget);
+    expect(find.text('3 Jahre'), findsOneWidget);
   });
 }

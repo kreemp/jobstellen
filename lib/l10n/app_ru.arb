@@ -357,7 +357,7 @@
   "settingsClearCache": "Очистить кэш",
   "settingsClearCacheHint": "Избранное сохранится",
   "settingsClearCacheConfirmTitle": "Очистить кэш?",
-  "settingsClearCacheConfirmBody": "Сохранённые результаты поиска и данные компаний будут удалены. Избранное останется.",
+  "settingsClearCacheConfirmBody": "Кэш результатов поиска и данные компаний будут удалены. Избранное, сохранённые поиски и черновики писем останутся.",
   "settingsCacheCleared": "Кэш очищен",
   "settingsAbout": "Источники данных и как считается рейтинг",
   "aboutSourcesTitle": "Источники данных",
@@ -513,5 +513,89 @@
   "aboutSrcIhk": "IHK Azubi-Stellenmarkt — вакансии Ausbildung и Praktikum от торгово-промышленных палат (читаются со страниц сайта).",
   "aboutSrcAusbildungde": "ausbildung.de — дополнительные вакансии Ausbildung (читаются со страниц сайта).",
   "aboutSrcCareers": "Карьерные страницы компаний — вакансии с сайта компании при открытии карточки.",
-  "aboutNoAi": "Нет ИИ и личных ключей API: рейтинг считается по фиксированным правилам."
+  "aboutNoAi": "Нет ИИ и личных ключей API: рейтинг считается по фиксированным правилам.",
+  "filterTitle": "Фильтры",
+  "filterStartLabel": "Начало обучения",
+  "filterStartAny": "Любое",
+  "filterSchoolLabel": "Мой аттестат",
+  "filterSchoolAny": "Не важно",
+  "filterHint": "Вакансии без этих данных не скрываются",
+  "savedSave": "Сохранить поиск",
+  "savedSaved": "Сохранено",
+  "savedRemoveTooltip": "Удалить из сохранённых",
+  "savedListTitle": "Сохранённые поиски",
+  "savedLastRun": "Последний запуск: {date}",
+  "@savedLastRun": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "savedNeverRun": "Ещё не запускался",
+  "savedRemove": "Удалить",
+  "savedNewCount": "{count, plural, one{{count} новая} other{{count} новых}}",
+  "@savedNewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "savedNewBadge": "новое",
+  "profAbout": "О профессии",
+  "profDuration": "Длительность обучения",
+  "profKind": "Форма обучения",
+  "profWhat": "Что делают в этой профессии",
+  "profRequirements": "Требования для поступления",
+  "profSchool": "Какое образование у начинающих",
+  "profPay": "Оплата во время обучения (Германия)",
+  "profPayState": "Оплата во время обучения ({state})",
+  "@profPayState": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "profGermanTexts": "Тексты на немецком — так их публикует BERUFENET (Bundesagentur für Arbeit).",
+  "profOpenBerufenet": "BERUFENET",
+  "profNoInfo": "В BERUFENET нет сведений о профессии «{name}».",
+  "@profNoInfo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profFailed": "Не удалось загрузить сведения о профессии",
+  "profLoading": "Загрузка сведений о профессии",
+  "letterTitle": "Anschreiben",
+  "@letterTitle": {
+    "description": "German term, not translated"
+  },
+  "letterKindAusbildung": "Ausbildung",
+  "letterKindPraktikum": "Praktikum",
+  "letterKindInitiativ": "Initiativbewerbung",
+  "letterHint": "Письмо на немецком. Замените текст в [скобках] своими словами — черновик сохраняется для этой компании.",
+  "letterVacancy": "Вакансия",
+  "letterNoVacancy": "Без вакансии",
+  "letterReplaceTitle": "Заменить текст?",
+  "letterReplaceBody": "Ваши правки в письме будут потеряны.",
+  "letterReplace": "Заменить",
+  "letterReset": "Заново из шаблона",
+  "letterNoSender": "Укажите свои данные — имя и адрес подставятся в письмо.",
+  "letterSenderTitle": "Мои данные для писем",
+  "letterSenderHint": "Хранятся только на этом устройстве и подставляются в Anschreiben.",
+  "letterSenderName": "Имя и фамилия",
+  "letterSenderStreet": "Улица и дом",
+  "letterSenderPlzCity": "Индекс и город",
+  "letterSenderPhone": "Телефон",
+  "letterSenderEmail": "E-mail",
+  "letterSenderEmpty": "Не заполнено",
+  "shareAction": "Поделиться",
+  "shareFooter": "Найдено в Jobstellen",
+  "shareCopied": "Поделиться не удалось — текст скопирован",
+  "savedSavedSnack": "Поиск сохранён",
+  "savedRemovedSnack": "Поиск удалён из сохранённых"
 }

@@ -59,6 +59,13 @@ function Invoke-Step([string]$name, [scriptblock]$body) {
     if ($LASTEXITCODE -ne 0) { throw "Step failed: $name (exit $LASTEXITCODE)" }
 }
 
+# Tests run from the real project path: under the temporary drive the l10n
+# generator rewrites lib/l10n while test files compile, which made whole test
+# files fail to load.
+Set-Location $root
+Invoke-Step 'flutter pub get' { flutter pub get }
+Invoke-Step 'flutter test' { flutter test }
+
 # Gradle/Kotlin and the Windows CMake build choke on the non-ASCII project
 # path, so when needed the PARENT folder is mapped to a temporary drive letter
 # (subst) and everything is built from <drive>:\<project folder>. Mapping the
@@ -79,7 +86,6 @@ if ($root -match '[^\x00-\x7F]') {
 try {
     Set-Location $work
     Invoke-Step 'flutter pub get' { flutter pub get }
-    Invoke-Step 'flutter test' { flutter test }
     Invoke-Step 'flutter build apk --release' { flutter build apk --release }
     Invoke-Step 'flutter build windows --release' { flutter build windows --release }
     Invoke-Step 'ISCC' { & $iscc "/DAppVersion=$version" 'installer\jobstellen.iss' }
