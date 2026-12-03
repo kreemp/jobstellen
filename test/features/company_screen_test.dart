@@ -710,4 +710,46 @@ void main() {
     await tester.pump();
     expect(h.launched.single.toString(), base.vacancies[2].url);
   });
+
+  testWidgets('vacancy with 3 links shows also-on links and opens them', (
+    tester,
+  ) async {
+    final base = otto();
+    final v = base.vacancies[0].copyWith(
+      source: SourceKind.ihk,
+      url: 'https://www.ihk-lehrstellen.de/a',
+      links: const [
+        VacancyLink(
+          source: SourceKind.ihk,
+          url: 'https://www.ihk-lehrstellen.de/a',
+        ),
+        VacancyLink(
+          source: SourceKind.ba,
+          url: 'https://www.arbeitsagentur.de/b',
+        ),
+        VacancyLink(
+          source: SourceKind.ausbildungde,
+          url: 'https://www.ausbildung.de/c',
+        ),
+      ],
+    );
+    final c = base.copyWith(vacancies: [v]);
+    final h = await pumpCompany(
+      tester,
+      id: c.id,
+      listed: [c],
+      details: () => c,
+    );
+    expect(find.text('На IHK'), findsOneWidget);
+    expect(find.text('Также на:'), findsOneWidget);
+    expect(find.byKey(const Key('company.vacancy.also.ihk')), findsNothing);
+    final ba = find.byKey(const Key('company.vacancy.also.ba'));
+    final ab = find.byKey(const Key('company.vacancy.also.ausbildungde'));
+    expect(ba, findsOneWidget);
+    expect(ab, findsOneWidget);
+    await tester.ensureVisible(ab);
+    await tester.tap(ab);
+    await tester.pump();
+    expect(h.launched.single.toString(), 'https://www.ausbildung.de/c');
+  });
 }

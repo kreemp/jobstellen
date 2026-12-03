@@ -63,6 +63,9 @@ class AboutScreen extends StatelessWidget {
     final sources = [
       l.aboutSrcBa,
       l.aboutSrcArbeitnow,
+      l.aboutSrcIhk,
+      l.aboutSrcAusbildungde,
+      l.aboutSrcCareers,
       l.aboutSrcOsm,
       l.aboutSrcPhoton,
       l.aboutSrcWikidata,

@@ -12,7 +12,9 @@ import 'package:jobstellen/app/settings.dart';
 import 'package:jobstellen/app/theme.dart';
 import 'package:jobstellen/data/providers.dart';
 import 'package:jobstellen/data/update_checker.dart';
+import 'package:jobstellen/domain/models.dart';
 import 'package:jobstellen/features/company/links.dart';
+import 'package:jobstellen/l10n/app_localizations.dart';
 import 'package:jobstellen/l10n/labels.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -164,6 +166,34 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     );
   }
 
+  Widget _sourceSwitch(
+    AppLocalizations l,
+    SourceKind s,
+    Set<SourceKind> enabled,
+    SettingsNotifier notifier,
+  ) {
+    final on = enabled.contains(s);
+    final last =
+        on &&
+        kVacancySources.contains(s) &&
+        !enabled.any((e) => e != s && kVacancySources.contains(e));
+    final note = switch (s) {
+      SourceKind.ihk || SourceKind.ausbildungde => l.settingsSourceNoteScraped,
+      SourceKind.osm => l.settingsSourceOsmNote,
+      SourceKind.careers => l.settingsSourceCareersNote,
+      _ => null,
+    };
+    final subtitle = last ? l.settingsSourceLastHint : note;
+    return SwitchListTile(
+      key: Key('settings.source.${s.name}'),
+      contentPadding: EdgeInsets.zero,
+      title: Text(sourceLabel(l, s)),
+      subtitle: subtitle == null ? null : Text(subtitle),
+      value: on,
+      onChanged: last ? null : (v) => notifier.setSourceEnabled(s, v),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -231,6 +261,23 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ],
                   selected: {settings.themeMode},
                   onSelectionChanged: (s) => notifier.setThemeMode(s.first),
+                ),
+              ),
+              _Group(
+                title: l.settingsSourcesTitle,
+                child: Column(
+                  children: [
+                    // Vacancy sources first, then company sites, then OSM.
+                    for (final s in const [
+                      SourceKind.ba,
+                      SourceKind.arbeitnow,
+                      SourceKind.ihk,
+                      SourceKind.ausbildungde,
+                      SourceKind.careers,
+                      SourceKind.osm,
+                    ])
+                      _sourceSwitch(l, s, settings.enabledSources, notifier),
+                  ],
                 ),
               ),
               _Group(

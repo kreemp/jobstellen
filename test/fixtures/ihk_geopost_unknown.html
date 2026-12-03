@@ -1,0 +1,31 @@
+<!--- Script zur Einstellung der Gre des Vorschaufensters --->
+			<script type="text/javascript">
+				// SIE FUNKTIONIERT
+				jQuery(document).ready(function(){											
+					var div_parent_elem = jQuery('#id_geopost_div');
+					var anzahl = 0;
+					var temp_value;
+					//var input_pos = $("#id_geopost_input").position();
+					var input_pos = document.getElementById('id_geopost_input').style.position;
+					document.all.geopost_id.size = anzahl;
+					div_parent_elem.attr('size',anzahl);
+					if (anzahl <= 0) {
+						div_parent_elem.css('display','none');
+					}
+					else {											
+					if(document.getElementById("id_geopost_input")) {
+						var position;
+						document.getElementById("id_geopost_auswahl").style.width = "600px";
+					}	
+						//$("##id_geopost_div").position()
+					document.getElementById('id_geopost_div').style.position = input_pos;		
+					document.getElementById("id_geopost_div").style.display = "block";	
+	
+								
+								
+								}//else Klammer				
+				});
+				
+				
+	
+			</script>

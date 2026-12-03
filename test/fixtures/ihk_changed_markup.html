@@ -1,0 +1,399 @@
+<html lang="de">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="googlebot" value="noindex,indexifembedded" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<style>/* trimmed for the test fixture */</style>
+<script src="includes/jquery.min.js"></script>
+<script type="text/javascript">
+function AjaxInit() {
+ jQuery(".weiterempfehlen_button").click(function(e) {
+			jQuery(e.currentTarget).parents("section.job").next(".weiterempfehlen_form").remove();
+			jQuery(e.currentTarget).parents("section.job").after("<div class=\"weiterempfehlen_form\" style=\"display: none;\"></div>")
+                        var url = "ajax.php";
+
+				jQuery.ajax({
+                                   type: "POST",
+                                   url: url,
+                                   data: { title: jQuery(this).attr("data-title"), id: jQuery(this).attr("data-id"), action: "weiterempfehlen"},
+                                   success: function(data)
+                                   {
+                                           jQuery(e.currentTarget).parents("section.job").next(".weiterempfehlen_form").empty();
+                                           jQuery(e.currentTarget).parents("section.job").next(".weiterempfehlen_form").append(data);
+                                           jQuery(e.currentTarget).parents("section.job").next(".weiterempfehlen_form").show();
+                                   }
+                                 });
+                        e.preventDefault();
+                        });
+			 jQuery(document).on( "click", "button#weitempfehlen_send_button" , function(e) {
+                        var url = "ajax.php";
+
+				jQuery.ajax({
+                                   type: "POST",
+                                   url: url,
+                                   data: jQuery(e.currentTarget).parents("div.weiterempfehlen_form > form").serialize(),
+                                   success: function(data)
+                                   {
+					   var form = jQuery(e.currentTarget).parents("div.weiterempfehlen_form");
+					   form.empty();
+					   form.append(data);
+					   form.show();
+                                   }
+                                 });
+                        e.preventDefault();
+                        });
+			jQuery(document).on( "click", "input[value=\"Zurück\"]" , function(e) {
+			 jQuery(e.currentTarget).parents("div.weiterempfehlen_form").remove();
+			e.preventDefault();
+			});
+			}
+
+jQuery(document).ready(function () {
+	AjaxInit();
+});
+
+
+</script>
+<script>
+  function iframeResize() {
+    var height = $("body").children().not("#loading").not("#frame_height")[0].scrollHeight+50; // IMPORTANT: If body's height is set to 100% with CSS this will not work.
+    if ($("span.ergebnisse_jobanzahl").text() == '00' && height > 2000) {
+	height = '540';
+    }
+    parent.postMessage("resize::"+height,"*");
+  }
+
+  $(document).ready(function() {
+    iframeResize();
+    // Resize iframe
+    setInterval(iframeResize, 1000);
+    
+    $('.job_title > a:not(.mailto)').on('click', function() {
+      window.parent.postMessage("clickAnzeige", "*");
+    });
+  });
+</script>
+</head>
+<body>
+<div id="loading" style="display: none; min-height: 200px;">
+<div style="background: white;height: 100%;">
+	<img src="img/ajax-loader.gif" style="top: 50%;left: 50%;position: relative;">
+</div>
+</div>
+<div class="document">
+
+	<div>
+		<form method='POST' class='suche_form_2 ' id='such_form_v2'><input type='hidden' name='action' value='suche'><h3>Starte jetzt deine Ausbildung in Deutschland</h3>
+
+<!-- Suche -->
+<section class="form-col">
+
+	<!-- Jobtitle -->
+	<fieldset class="input inputBorder jobtitle">
+	<legend class="visually-hidden">Beruf / Berufsgruppe</legend>
+		<label for"jobs" class="visually-hidden">Dein Traumberuf</label><input id="jobs" name="jobs" value="Koch" placeholder="Dein Traumberuf" autocomplete="off" ></input>
+
+	<!--	<section class="search_berufsgruppen">
+			<button type="button" class="suche_berufsgruppen_button">Berufsgruppen</button><script>
+					jQuery( document ).ready(function() {
+						jQuery( ".suche_berufsgruppen_button" ).click(function(e) {
+							if (jQuery(".search_berufsgruppen_list").is(":visible")) {
+								if (typeof iframeResize_hide === "function") {
+									jQuery(".search_berufsgruppen_list").toggle(0,iframeResize_hide);
+								} else {
+									jQuery(".search_berufsgruppen_list").toggle(0);
+								}								
+							} else {
+								if (typeof iframeResize_hide === "function") {
+									jQuery(".search_berufsgruppen_list").toggle(0,iframeResize);
+								} else {
+									jQuery(".search_berufsgruppen_list").toggle(0);
+								}
+							}
+							e.preventDefault();
+						});
+						document.body.addEventListener("click", function (event) {
+    							ausgabe_div = document.querySelector(".search_berufsgruppen_list");
+							button = document.querySelector(".suche_berufsgruppen_button");
+    							if (ausgabe_div.contains(event.target) || button.contains(event.target)) {
+							} else {
+									if (jQuery(".search_berufsgruppen_list").is(":visible")) {
+										if (typeof iframeResize_hide === "function") {
+											jQuery(".search_berufsgruppen_list").hide(0,iframeResize_hide);
+										} else {
+											jQuery(".search_berufsgruppen_list").hide();
+										}
+									} else {
+										jQuery(".search_berufsgruppen_list").hide();
+									}
+    							}
+						});
+					});
+			</script><div class="ix-popup search_berufsgruppen_list"><p class="berufsgruppen_headline">In folgenden Berufsgruppen suchen:</p><ul><li><input id = "berufsgruppe_0" type="checkbox" name="berufsgruppe[]" value="0" ><label for="berufsgruppe_0">Alle</label></li><li><input id = "berufsgruppe_23" type="checkbox" name="berufsgruppe[]" value="23" ><label for="berufsgruppe_23">Arztberufe</label></li><li><input id = "berufsgruppe_6" type="checkbox" name="berufsgruppe[]" value="6" ><label for="berufsgruppe_6">Bauwesen, Handwerk, Umwelt</label></li><li><input id = "berufsgruppe_13" type="checkbox" name="berufsgruppe[]" value="13" ><label for="berufsgruppe_13">Consulting, Beratung</label></li><li><input id = "berufsgruppe_11" type="checkbox" name="berufsgruppe[]" value="11" ><label for="berufsgruppe_11">Einkauf, Materialwirtschaft</label></li><li><input id = "berufsgruppe_1" type="checkbox" name="berufsgruppe[]" value="1" ><label for="berufsgruppe_1">Finanz- u. Rechnungswesen, Controlling, Versicherung</label></li><li><input id = "berufsgruppe_16" type="checkbox" name="berufsgruppe[]" value="16" ><label for="berufsgruppe_16">Forschung/Entwicklung, High-tech/nat.-wiss. Berufe</label></li><li><input id = "berufsgruppe_2" type="checkbox" name="berufsgruppe[]" value="2" ><label for="berufsgruppe_2">Gesundheit, Medizin, Soziales</label></li><li><input id = "berufsgruppe_3" type="checkbox" name="berufsgruppe[]" value="3" ><label for="berufsgruppe_3">Hotel-/Gastgewerbe, Tourismus, Empfang</label></li><li><input id = "berufsgruppe_8" type="checkbox" name="berufsgruppe[]" value="8" ><label for="berufsgruppe_8">IT/Telekommunikation</label></li><li><input id = "berufsgruppe_12" type="checkbox" name="berufsgruppe[]" value="12" ><label for="berufsgruppe_12">Marketing, PR, Werbung, Design/Multimedia</label></li><li><input id = "berufsgruppe_10" type="checkbox" name="berufsgruppe[]" value="10" ><label for="berufsgruppe_10">Organisation/Projektmanagement</label></li><li><input id = "berufsgruppe_14" type="checkbox" name="berufsgruppe[]" value="14" ><label for="berufsgruppe_14">Personalwesen</label></li><li><input id = "berufsgruppe_27" type="checkbox" name="berufsgruppe[]" value="27" ><label for="berufsgruppe_27">Pflege-/Arzthelferberufe</label></li><li><input id = "berufsgruppe_15" type="checkbox" name="berufsgruppe[]" value="15" ><label for="berufsgruppe_15">Rechts- und Steuerwesen</label></li><li><input id = "berufsgruppe_7" type="checkbox" name="berufsgruppe[]" value="7" ><label for="berufsgruppe_7">Sekretariat/Office Management/Verwaltung</label></li><li><input id = "berufsgruppe_9" type="checkbox" name="berufsgruppe[]" value="9" ><label for="berufsgruppe_9">Technische Berufe (Ingenieure, Konstrukteure, Architekten)</label></li><li><input id = "berufsgruppe_5" type="checkbox" name="berufsgruppe[]" value="5" ><label for="berufsgruppe_5">Transport, Verkehr, Logistik, Lager</label></li><li><input id = "berufsgruppe_18" type="checkbox" name="berufsgruppe[]" value="18" ><label for="berufsgruppe_18">Unternehmensführung/Management</label></li><li><input id = "berufsgruppe_4" type="checkbox" name="berufsgruppe[]" value="4" ><label for="berufsgruppe_4">Vertrieb, Verkauf</label></li><li><input id = "berufsgruppe_17" type="checkbox" name="berufsgruppe[]" value="17" ><label for="berufsgruppe_17">Wissenschaft, Aus-/Weiterbildung</label></li></ul><button type="button" id="auswahl_bestaetigen" class="ix-popup-close-btn">Auswahl bestätigen</button><script>
+			jQuery( "#auswahl_bestaetigen" ).click(function(e) {
+				if (typeof iframeResize_hide === "function") {
+					jQuery(".search_berufsgruppen_list").toggle(0,iframeResize_hide);
+				} else {
+					jQuery(".search_berufsgruppen_list").toggle();
+				}
+				e.preventDefault();
+			});
+		</script></div><div class="beruf_number" style="display: none;">0</div><script>
+		jQuery( document ).ready(function() {
+    				jQuery(".beruf_number").text("0");
+                    jQuery(".search_berufsgruppen_list > ul > li input").each(function() {
+                        if(jQuery(this).prop("checked")) {
+                            jQuery(".beruf_number").text(parseInt(jQuery(".beruf_number").first().text())+1);
+                        }
+                    });
+                    if (parseInt(jQuery(".beruf_number").text())>0) {
+                    	jQuery(".beruf_number").show();
+                    } else {
+                
+                        jQuery(".beruf_number").hide();
+                
+                    }
+		});
+
+		jQuery(".search_berufsgruppen_list > ul > li input").click(function() {
+                    jQuery(".beruf_number").text("0");
+                    jQuery(".search_berufsgruppen_list > ul > li input").each(function() {
+                        if(jQuery(this).prop("checked")) {
+                            jQuery(".beruf_number").text(parseInt(jQuery(".beruf_number").first().text())+1);
+                        }
+                    });
+                    if (parseInt(jQuery(".beruf_number").text())>0) {
+                    	jQuery(".beruf_number").show();
+                    } else {
+                
+                        jQuery(".beruf_number").hide();
+                
+                    }
+		});
+		</script>
+		</section> -->
+
+         <section class="search_berufsgruppen">
+			<button type="button" class="suche_berufsgruppen_button">Berufsgruppen</button><script>
+					jQuery( document ).ready(function() {
+						jQuery( ".suche_berufsgruppen_button" ).click(function(e) {
+							if (jQuery(".search_berufsgruppen_list").is(":visible")) {
+								if (typeof iframeResize_hide === "function") {
+									jQuery(".search_berufsgruppen_list").toggle(0,iframeResize_hide);
+								} else {
+									jQuery(".search_berufsgruppen_list").toggle(0);
+								}								
+							} else {
+								if (typeof iframeResize_hide === "function") {
+									jQuery(".search_berufsgruppen_list").toggle(0,iframeResize);
+								} else {
+									jQuery(".search_berufsgruppen_list").toggle(0);
+								}
+							}
+							e.preventDefault();
+						});
+						document.body.addEventListener("click", function (event) {
+    							ausgabe_div = document.querySelector(".search_berufsgruppen_list");
+							button = document.querySelector(".suche_berufsgruppen_button");
+    							if (ausgabe_div.contains(event.target) || button.contains(event.target)) {
+							} else {
+									if (jQuery(".search_berufsgruppen_list").is(":visible")) {
+										if (typeof iframeResize_hide === "function") {
+											jQuery(".search_berufsgruppen_list").hide(0,iframeResize_hide);
+										} else {
+											jQuery(".search_berufsgruppen_list").hide();
+										}
+									} else {
+										jQuery(".search_berufsgruppen_list").hide();
+									}
+    							}
+						});
+					});
+			</script><div class="ix-popup search_berufsgruppen_list"><p class="berufsgruppen_headline">In folgenden Berufsgruppen suchen:</p><ul><li><input id = "berufsgruppe_16" type="checkbox" name="berufsgruppe_BA[]" value="16" ><label for="berufsgruppe_16">Bau</label></li><li><input id = "berufsgruppe_17" type="checkbox" name="berufsgruppe_BA[]" value="17" ><label for="berufsgruppe_17">Eletro- und Metallberufe</label></li><li><input id = "berufsgruppe_18" type="checkbox" name="berufsgruppe_BA[]" value="18" ><label for="berufsgruppe_18">Grüne Berufe und Landwirtschaft</label></li><li><input id = "berufsgruppe_19" type="checkbox" name="berufsgruppe_BA[]" value="19" ><label for="berufsgruppe_19">Handel- und Lebensmittelhandwerk</label></li><li><input id = "berufsgruppe_20" type="checkbox" name="berufsgruppe_BA[]" value="20" ><label for="berufsgruppe_20">Handwerk</label></li><li><input id = "berufsgruppe_21" type="checkbox" name="berufsgruppe_BA[]" value="21" ><label for="berufsgruppe_21">Hotel, Tourismus und Gastgewerbe</label></li><li><input id = "berufsgruppe_22" type="checkbox" name="berufsgruppe_BA[]" value="22" ><label for="berufsgruppe_22">Industrie und Dienstleistungen</label></li><li><input id = "berufsgruppe_23" type="checkbox" name="berufsgruppe_BA[]" value="23" ><label for="berufsgruppe_23">IT-Berufe</label></li><li><input id = "berufsgruppe_24" type="checkbox" name="berufsgruppe_BA[]" value="24" ><label for="berufsgruppe_24">kaufmännische Berufe</label></li><li><input id = "berufsgruppe_25" type="checkbox" name="berufsgruppe_BA[]" value="25" ><label for="berufsgruppe_25">Kfz- und Zweiradberufe</label></li><li><input id = "berufsgruppe_26" type="checkbox" name="berufsgruppe_BA[]" value="26" ><label for="berufsgruppe_26">Medien, Kunst, Kultur und Gestaltung</label></li><li><input id = "berufsgruppe_27" type="checkbox" name="berufsgruppe_BA[]" value="27" ><label for="berufsgruppe_27">Medizin und Gesundheitsberufe</label></li><li><input id = "berufsgruppe_28" type="checkbox" name="berufsgruppe_BA[]" value="28" ><label for="berufsgruppe_28">Pflege  und soziale Berufe</label></li><li><input id = "berufsgruppe_29" type="checkbox" name="berufsgruppe_BA[]" value="29" ><label for="berufsgruppe_29">Verkehr und Logistik</label></li><li><input id = "berufsgruppe_30" type="checkbox" name="berufsgruppe_BA[]" value="30" ><label for="berufsgruppe_30">Wirtschaft und Verwaltung</label></li></ul><button type="button" id="auswahl_bestaetigen" class="ix-popup-close-btn">Auswahl bestätigen</button><script>
+			jQuery( "#auswahl_bestaetigen" ).click(function(e) {
+				if (typeof iframeResize_hide === "function") {
+					jQuery(".search_berufsgruppen_list").toggle(0,iframeResize_hide);
+				} else {
+					jQuery(".search_berufsgruppen_list").toggle();
+				}
+				e.preventDefault();
+			});
+		</script></div><div class="beruf_number" style="display: none;">0</div><script>
+		jQuery( document ).ready(function() {
+    				jQuery(".beruf_number").text("0");
+                    jQuery(".search_berufsgruppen_list > ul > li input").each(function() {
+                        if(jQuery(this).prop("checked")) {
+                            jQuery(".beruf_number").text(parseInt(jQuery(".beruf_number").first().text())+1);
+                        }
+                    });
+                    if (parseInt(jQuery(".beruf_number").text())>0) {
+                    	jQuery(".beruf_number").show();
+                    } else {
+                
+                        jQuery(".beruf_number").hide();
+                
+                    }
+		});
+
+		jQuery(".search_berufsgruppen_list > ul > li input").click(function() {
+                    jQuery(".beruf_number").text("0");
+                    jQuery(".search_berufsgruppen_list > ul > li input").each(function() {
+                        if(jQuery(this).prop("checked")) {
+                            jQuery(".beruf_number").text(parseInt(jQuery(".beruf_number").first().text())+1);
+                        }
+                    });
+                    if (parseInt(jQuery(".beruf_number").text())>0) {
+                    	jQuery(".beruf_number").show();
+                    } else {
+                
+                        jQuery(".beruf_number").hide();
+                
+                    }
+		});
+		</script>
+		</section>
+
+	</fieldset>
+
+	<!-- Einsatzort -->
+	<fieldset class="input umkreissuche inputBorder">
+	<legend class="visually-hidden">Ort- und Umkreissuche</legend>
+		<script type="text/javascript" src="js/dropdown_v3.js"></script><label for="id_umkreis" class="visually-hidden">Umkreis auswählen</label><select id="id_umkreis"onchange="umkreis_change();" class="umkreis_suche">
+                                            <option value="">+ 0 km</option><option value="5">+ 5 km</option><option value="10">+ 10 km</option><option value="20">+ 20 km</option><option value="50">+ 50 km</option><option value="100">+ 100 km</option></select><input id = "id_geopost_id" class="id_geopost_id" type="hidden" name="id_geopost_eo" value="id_ort=29162"><input id = "id_umkreis_eo" class="id_geopost_id" type="hidden" name="umkreis_eo" value="25"><label for="geopost_new" class="visually-hidden">PLZ / Ort</label><input id="geopost_new" name="geopost_new" class="suche_plz" title="" placeholder="Ort/PLZ/Stadtteil" value="1 ausgewählt" autocomplete="off"><input id="id_geopost_name" name="id_geopost_name" type="hidden" value="Stadt Hamburg [Hamburg]">
+        <section id="popup_eo_div" class="ix-popup popup_eo_new" style="display: none;"></section><div id= "id_geopost_div" name= "vorschau_geopost" class="id_geopost_div popup_eo" style="width: 429px; top: 40px; display: none;">
+                                <span class="id_ok_geopost ok_button_input" onclick="verstecke_vorschau_maus_geopost();">OK</span>
+
+                                <select id = "id_geopost_auswahl" size="0" name="geopost_id" class="id_geopost_auswahl select_pos_eo" onkeypress="verstecke_vorschau_tastatur_geopost(event);" onFocus="this.hasFocus = true" multiple="">
+                                <script type="text/javascript">
+                                    jQuery(document).ready(function(){
+                                        if ("eo" == "eo") {
+                                            var div_parent_elem = jQuery(".einsatzort_div");
+                                        } else {
+                                            var div_parent_elem = jQuery(".firmensitz_div");
+                                        }
+                                        div_parent_elem.find(".id_geopost_auswahl").attr("size",0);
+                                        div_parent_elem.find(".id_geopost_div").css("display","none");
+                                    });
+                                </script>
+                                </select>
+
+
+                                <div class="dialog_fussliste">
+                                    <span class="button_tertiaer_variabel_ok verlauf1 schatten3 kontur_red runde_ecke1 buttontext_lato_reg_14_neutral " onclick="verstecke_vorschau_maus_geopost();">OK</span>
+                                </div>
+
+                                <span class="id_ok_geopost_2 ok_button_input" onclick="ok_einsatzort();">OK</span>
+
+                            </div>
+	
+	</fieldset>
+
+	<!-- Inputfield Unternehmen -->
+	<fieldset class="input inputBorder unternehmen">
+
+		<label for="unternehmen" class="visually-hidden">Wunschunternehmen</label><input id="unternehmen" name="unternehmen" value="" placeholder="Wunschunternehmen"></input>
+	</fieldset>
+
+	<!-- Submit Button -->
+	<fieldset class="input buttons form-col3-1">
+		<button type="submit">Suche</button>
+		<button type='reset' data-tooltip='Zurücksetzen' onclick='resetSearchForm()'>Zurücksetzen</button><script>
+			function resetSearchForm(){
+				if(jQuery("#such_form").length){
+					document.getElementById("such_form").reset();
+				}
+				if(jQuery("#such_form_v2").length){
+					document.getElementById("such_form_v2").reset();
+				}
+				if(jQuery(".beruf_number")){
+					jQuery(".beruf_number").text("");
+					jQuery(".beruf_number").hide();
+				}
+				if(jQuery(".hierarchie_number")){
+					jQuery(".hierarchie_number").text("");
+					jQuery(".hierarchie_number").hide();
+				}
+				if(jQuery(".branchen_number")){
+					jQuery(".branchen_number").text("");
+					jQuery(".branchen_number").hide();
+				}
+				if(jQuery(".id_geopost_id")){
+					jQuery(".id_geopost_id").val("");
+				}
+				if(jQuery("#id_geopost_name")){
+					jQuery("#id_geopost_name").val("");
+				}
+				if(jQuery("#geopost_new")){
+					jQuery("#geopost_new").val("");
+				}
+				jQuery("form input[type=checkbox]").prop("checked",false);
+				event.preventDefault();
+				event.stopPropagation();
+				jQuery("#such_form").submit();
+			}
+			</script>
+	</fieldset>
+
+	<div class="search_suchstrings" style="display: none">
+		
+	</div>
+	
+</section></form><script>
+jQuery(document).ready(function () {
+	$("input").keypress(function (e) {
+		if (e.which == 13) {
+		  $("form#such_form").submit();
+		  return false; 
+		}
+	  });
+	jQuery(".suche_form_2").submit(function(e) {
+		var url = "ajax.php";
+		jQuery.ajax({
+			type: "POST",
+			url: url,
+			data: jQuery(this).serialize(),
+			beforeSend: function () { jQuery(".jobs").empty(); jQuery(".jobs").append(jQuery("#loading")); jQuery("#loading").show(); },
+			success: function(data)
+			{
+				var parsed = JSON.parse(data);
+				jQuery("#loading").hide();
+				jQuery("body").append(jQuery("#loading"));
+				jQuery(".jobs").replaceWith(parsed[0]["ergebnisse_html"]);
+				jQuery(".paging").replaceWith(parsed[1]["paging_html"]);
+				jQuery(".ergebnisse_jobanzahl:not(.jobanzahl_region)").replaceWith(parsed[2]["jobanzahl"]);
+				AjaxInit();
+			}
+		});
+		e.preventDefault();
+	});
+});
+</script>
+	</div>
+
+	<header class="content-before">
+		<p class="sm-headline1"><span class='ergebnisse_jobanzahl'>29</span></p>
+		<p class="sm-headline2">Ausbildungsplätze warten aktuell auf dich.</p>
+	</header>
+
+	<div class="paging">
+	<p>1 bis 20 von 29 Treffer</p><ul><li class='active'><a href='index.php?page=1&jobs=Koch&id_geopost_eo=id_ort%3D29162&umkreis_eo=25&id_geopost_name=Stadt+Hamburg+%5BHamburg%5D'>1</a></li><li class='page'><a href='index.php?page=2&jobs=Koch&id_geopost_eo=id_ort%3D29162&umkreis_eo=25&id_geopost_name=Stadt+Hamburg+%5BHamburg%5D'>2</a></li><li class="paging-nav forward"><a href="index.php?page=2&jobs=Koch&id_geopost_eo=id_ort%3D29162&umkreis_eo=25&id_geopost_name=Stadt+Hamburg+%5BHamburg%5D">Vorwärts</a></li></ul><script>
+jQuery(document).ready(function () {
+	jQuery("li.page, li.paging-nav").on("click", function(e) {
+		document.getElementById("jobs").scrollIntoView(true);
+		parent.postMessage("scroll::*","*");
+	});
+});
+</script>
+</div>
+	<div class="paging">
+	<p>1 bis 20 von 29 Treffer</p><ul><li class='active'><a href='index.php?page=1&jobs=Koch&id_geopost_eo=id_ort%3D29162&umkreis_eo=25&id_geopost_name=Stadt+Hamburg+%5BHamburg%5D'>1</a></li><li class='page'><a href='index.php?page=2&jobs=Koch&id_geopost_eo=id_ort%3D29162&umkreis_eo=25&id_geopost_name=Stadt+Hamburg+%5BHamburg%5D'>2</a></li><li class="paging-nav forward"><a href="index.php?page=2&jobs=Koch&id_geopost_eo=id_ort%3D29162&umkreis_eo=25&id_geopost_name=Stadt+Hamburg+%5BHamburg%5D">Vorwärts</a></li></ul><script>
+jQuery(document).ready(function () {
+	jQuery("li.page, li.paging-nav").on("click", function(e) {
+		document.getElementById("jobs").scrollIntoView(true);
+		parent.postMessage("scroll::*","*");
+	});
+});
+</script>
+</div>
+</div></body>
+</html>

@@ -5,7 +5,9 @@ import 'package:dio/dio.dart' show CancelToken;
 
 import 'package:jobstellen/core/cache_store.dart';
 import 'package:jobstellen/data/sources/arbeitnow_client.dart';
+import 'package:jobstellen/data/sources/ausbildungde_client.dart';
 import 'package:jobstellen/data/sources/ba_client.dart';
+import 'package:jobstellen/data/sources/ihk_client.dart';
 import 'package:jobstellen/data/sources/nominatim_client.dart';
 import 'package:jobstellen/data/sources/overpass_client.dart';
 import 'package:jobstellen/data/sources/website_scraper.dart';
@@ -16,12 +18,13 @@ import 'package:jobstellen/domain/merge.dart';
 import 'package:jobstellen/domain/models.dart';
 import 'package:jobstellen/domain/professions.dart';
 import 'package:jobstellen/domain/scoring.dart';
+import 'package:jobstellen/domain/vacancy_dedupe.dart';
 
 /// `pending`: still running after the first outcome (only OSM, see
 /// [SearchService.completeInitiative]).
 enum SourceStatus { ok, failed, skipped, pending }
 
-/// Thrown when BA and Arbeitnow both failed and OSM failed or was skipped.
+/// Thrown when no enabled vacancy source answered and OSM gave nothing.
 class SearchFailed implements Exception {
   const SearchFailed([this.message = 'All sources failed']);
 
@@ -187,6 +190,8 @@ class _Session {
   /// BA vacancies by refId; prefetched details replace the entry.
   final ba = <String, Vacancy>{};
   List<Vacancy> arbeitnow = const [];
+  List<Vacancy> ihk = const [];
+  List<Vacancy> ausbildungde = const [];
   List<OsmPlace> places = const [];
   final status = <SourceKind, SourceStatus>{};
   bool initiativeUnmatched = false;
@@ -221,11 +226,23 @@ class _Session {
 /// first page; [error] is the first error seen, if any.
 typedef _BaFetch = ({bool ok, Object? error, StackTrace? stack});
 
+/// A company's own Ausbildung/Praktikum postings from its careers feed
+/// (Personio, softgarden, ...); never throws.
+typedef CareersFeed = Future<List<Vacancy>> Function(Company company);
+
+/// The sources a query really uses: all of them when it names no vacancy
+/// source at all.
+Set<SourceKind> effectiveSources(Set<SourceKind> sources) =>
+    sources.any(kVacancySources.contains) ? sources : kAllSources;
+
 /// Runs all sources, merges and scores the results.
 class SearchService {
   SearchService({
     required this._ba,
     required this._arbeitnow,
+    this._ihk,
+    this._ausbildungDe,
+    this._careers,
     required this._overpass,
     required this._nominatim,
     required this._wikidata,
@@ -235,10 +252,14 @@ class SearchService {
     this._initialOsmWait = const Duration(milliseconds: 1500),
     this._osmBudget = const Duration(seconds: 40),
     this._overpassBudget = const Duration(seconds: 10),
+    this._siteBudget = const Duration(seconds: 12),
   });
 
   final BaClient _ba;
   final ArbeitnowClient _arbeitnow;
+  final IhkClient? _ihk;
+  final AusbildungDeClient? _ausbildungDe;
+  final CareersFeed? _careers;
   final OverpassClient _overpass;
   final NominatimClient _nominatim;
   final WikidataClient _wikidata;
@@ -255,6 +276,10 @@ class SearchService {
   /// Overpass time within [_osmBudget]; the rest is left for Nominatim.
   final Duration _overpassBudget;
 
+  /// Time IHK and ausbildung.de may take before they count as failed, so a
+  /// slow site never holds the other results back.
+  final Duration _siteBudget;
+
   static const _pagesPerBatch = 3;
   static const _prefetchCompanies = 20;
   static const _prefetchPerCompany = 5;
@@ -269,13 +294,18 @@ class SearchService {
 
   _Session? _session;
 
-  Future<SearchOutcome> run(SearchQuery q) async {
+  Future<SearchOutcome> run(SearchQuery query) async {
+    final q = query.copyWith(sources: effectiveSources(query.sources));
+    final on = q.sources.contains;
     final types = switch (q.types) {
       TypeFilter.ausbildung => [VacancyType.ausbildung],
       TypeFilter.praktikum => [VacancyType.praktikum],
       TypeFilter.both => [VacancyType.ausbildung, VacancyType.praktikum],
     };
-    final s = _Session(q, [for (final t in types) _BaCursor(t)]);
+    final s = _Session(q, [
+      if (on(SourceKind.ba))
+        for (final t in types) _BaCursor(t),
+    ]);
     _session?.cancel();
     _session = s;
 
@@ -285,20 +315,43 @@ class SearchService {
     final osmFilters = profession != null && profession.osm.isNotEmpty
         ? profession.osm
         : null;
-    s.initiativeUnmatched = q.includeInitiative && osmFilters == null;
+    final initiative = q.includeInitiative && on(SourceKind.osm);
+    s.initiativeUnmatched = initiative && osmFilters == null;
 
     final keyword = _keyword(q);
-    // All three start now; none of the futures can complete with an error.
-    final baFuture = _fetchBa(s, keyword);
-    final anFuture = _attempt(
-      () => _arbeitnow.fetch(
-        keyword: keyword,
-        center: q.city,
-        radiusKm: q.radiusKm,
-        types: q.types,
-      ),
-    );
-    final osmFuture = q.includeInitiative
+    // All sources start now; none of the futures can complete with an error.
+    final baFuture = on(SourceKind.ba) ? _fetchBa(s, keyword) : null;
+    final anFuture = on(SourceKind.arbeitnow)
+        ? _attempt(
+            () => _arbeitnow.fetch(
+              keyword: keyword,
+              center: q.city,
+              radiusKm: q.radiusKm,
+              types: q.types,
+            ),
+          )
+        : null;
+    final ihk = _ihk, adde = _ausbildungDe;
+    final ihkFuture = ihk != null && on(SourceKind.ihk)
+        ? _attempt(
+            () => ihk
+                .search(keyword: keyword, city: q.city, radiusKm: q.radiusKm)
+                .timeout(_siteBudget),
+          )
+        : null;
+    final addeFuture = adde != null && on(SourceKind.ausbildungde)
+        ? _attempt(
+            () => adde
+                .search(
+                  keyword: keyword,
+                  city: q.city,
+                  radiusKm: q.radiusKm,
+                  types: q.types,
+                )
+                .timeout(_siteBudget),
+          )
+        : null;
+    final osmFuture = initiative
         ? _initiativePlaces(
             s,
             osmFilters,
@@ -307,13 +360,26 @@ class SearchService {
 
     SourceStatus statusOf(bool ok) =>
         ok ? SourceStatus.ok : SourceStatus.failed;
-    s.status[SourceKind.ba] = statusOf((await baFuture).ok);
-    final an = await anFuture;
-    s.arbeitnow = an ?? const [];
-    s.status[SourceKind.arbeitnow] = statusOf(an != null);
-    final mainFailed =
-        s.status[SourceKind.ba] == SourceStatus.failed &&
-        s.status[SourceKind.arbeitnow] == SourceStatus.failed;
+    s.status[SourceKind.ba] = baFuture == null
+        ? SourceStatus.skipped
+        : statusOf((await baFuture).ok);
+    Future<List<Vacancy>> collect(
+      SourceKind kind,
+      Future<List<Vacancy>?>? f,
+    ) async {
+      if (f == null) {
+        s.status[kind] = SourceStatus.skipped;
+        return const [];
+      }
+      final list = await f;
+      s.status[kind] = statusOf(list != null);
+      return _ofTypes(list ?? const [], q.types);
+    }
+
+    s.arbeitnow = await collect(SourceKind.arbeitnow, anFuture);
+    s.ihk = await collect(SourceKind.ihk, ihkFuture);
+    s.ausbildungde = await collect(SourceKind.ausbildungde, addeFuture);
+    final mainFailed = !_anyVacancySourceOk(s);
     if (osmFuture == null) {
       s.status[SourceKind.osm] = SourceStatus.skipped;
     } else if (mainFailed) {
@@ -333,9 +399,7 @@ class SearchService {
       }
     }
 
-    if (s.status[SourceKind.ba] == SourceStatus.failed &&
-        s.status[SourceKind.arbeitnow] == SourceStatus.failed &&
-        s.status[SourceKind.osm] != SourceStatus.ok) {
+    if (mainFailed && s.status[SourceKind.osm] != SourceStatus.ok) {
       throw const SearchFailed();
     }
 
@@ -430,6 +494,23 @@ class SearchService {
     }
   }
 
+  /// True when at least one vacancy source was asked and answered.
+  bool _anyVacancySourceOk(_Session s) =>
+      kVacancySources.any((k) => s.status[k] == SourceStatus.ok);
+
+  List<Vacancy> _ofTypes(List<Vacancy> list, TypeFilter types) =>
+      switch (types) {
+        TypeFilter.both => list,
+        TypeFilter.ausbildung => [
+          for (final v in list)
+            if (v.type == VacancyType.ausbildung) v,
+        ],
+        TypeFilter.praktikum => [
+          for (final v in list)
+            if (v.type == VacancyType.praktikum) v,
+        ],
+      };
+
   void _applyOsm(_Session s, List<OsmPlace>? places) {
     s.places = places ?? const [];
     s.status[SourceKind.osm] = places != null
@@ -470,8 +551,12 @@ class SearchService {
     Company c, {
     required String lang,
     bool inSearch = true,
+    Set<SourceKind>? sources,
   }) async {
     final session = _session;
+    final enabled = effectiveSources(
+      sources ?? session?.query.sources ?? kAllSources,
+    );
     final loaded = await _loadDetails(
       _newestUnloaded(c.vacancies, _refineDetails),
     );
@@ -498,9 +583,21 @@ class SearchService {
       }
     }
 
+    if (!enabled.contains(SourceKind.careers)) {
+      vacancies.removeWhere((v) => v.source == SourceKind.careers);
+    }
+    final careers = _careers;
+    if (careers != null && enabled.contains(SourceKind.careers)) {
+      for (final v in await careers(
+        c.copyWith(website: website, vacancies: vacancies),
+      )) {
+        if (!vacancies.any((x) => x.refId == v.refId)) vacancies.add(v);
+      }
+    }
+
     final refined = _evaluate(
       c.copyWith(
-        vacancies: vacancies,
+        vacancies: dedupeVacancies(vacancies),
         info: info,
         website: website,
         contacts: contacts,
@@ -581,7 +678,7 @@ class SearchService {
   Future<SearchOutcome> _assemble(_Session s) async {
     final q = s.query;
     final merged = mergeCompanies(
-      vacancies: [...s.ba.values, ...s.arbeitnow],
+      vacancies: [...s.ba.values, ...s.ihk, ...s.ausbildungde, ...s.arbeitnow],
       places: s.places,
       center: q.city,
     );
@@ -589,8 +686,16 @@ class SearchService {
       for (final c in [...merged.withVacancies, ...merged.initiative])
         if (!s.refined.containsKey(c.id)) c.id,
     ]);
-    Company enrich(Company c) =>
-        _evaluate(_withRefined(c, s.refined[c.id] ?? cached[c.id]), q.radiusKm);
+    Company enrich(Company c) => _evaluate(
+      _deduped(
+        _withRefined(
+          c,
+          s.refined[c.id] ?? cached[c.id],
+          careers: q.sources.contains(SourceKind.careers),
+        ),
+      ),
+      q.radiusKm,
+    );
     var withVacancies = [for (final c in merged.withVacancies) enrich(c)];
     final initiative = [for (final c in merged.initiative) enrich(c)];
 
@@ -632,7 +737,7 @@ class SearchService {
 
   /// Re-applies the enrichment of an earlier refine of the same company
   /// ([r]): Wikidata info, website, contacts and loaded vacancy details.
-  Company _withRefined(Company c, Company? r) {
+  Company _withRefined(Company c, Company? r, {bool careers = true}) {
     if (r == null) return c;
     final details = {
       for (final v in r.vacancies)
@@ -658,8 +763,21 @@ class SearchService {
         for (final x in r.contacts)
           if (!c.contacts.contains(x)) x,
       ],
-      vacancies: [for (final v in c.vacancies) withDetails(v)],
+      vacancies: [
+        for (final v in c.vacancies) withDetails(v),
+        // Postings from the company's own feed are only found by a refine.
+        for (final v in r.vacancies)
+          if (careers &&
+              v.source == SourceKind.careers &&
+              !c.vacancies.any((x) => x.refId == v.refId))
+            v,
+      ],
     );
+  }
+
+  Company _deduped(Company c) {
+    final v = dedupeVacancies(c.vacancies);
+    return identical(v, c.vacancies) ? c : c.copyWith(vacancies: v);
   }
 
   /// BA details for the top 20 companies by preliminary rating: up to 5

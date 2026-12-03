@@ -543,6 +543,24 @@ abstract class AppLocalizations {
   /// **'OpenStreetMap'**
   String get sourceOsm;
 
+  /// No description provided for @sourceIhk.
+  ///
+  /// In ru, this message translates to:
+  /// **'IHK Azubi-Stellenmarkt'**
+  String get sourceIhk;
+
+  /// No description provided for @sourceAusbildungde.
+  ///
+  /// In ru, this message translates to:
+  /// **'ausbildung.de'**
+  String get sourceAusbildungde;
+
+  /// No description provided for @sourceCareers.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сайт компании'**
+  String get sourceCareers;
+
   /// No description provided for @sourceFailedBa.
   ///
   /// In ru, this message translates to:
@@ -560,6 +578,24 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Компании без вакансий временно недоступны.'**
   String get sourceFailedOsm;
+
+  /// No description provided for @sourceFailedIhk.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вакансии IHK Azubi-Stellenmarkt сейчас недоступны.'**
+  String get sourceFailedIhk;
+
+  /// No description provided for @sourceFailedAusbildungde.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вакансии ausbildung.de сейчас недоступны.'**
+  String get sourceFailedAusbildungde;
+
+  /// No description provided for @sourceFailedCareers.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вакансии с сайта компании сейчас недоступны.'**
+  String get sourceFailedCareers;
 
   /// No description provided for @mapAttribution.
   ///
@@ -758,6 +794,36 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Открыть вакансию'**
   String get openVacancy;
+
+  /// No description provided for @openVacancyIhk.
+  ///
+  /// In ru, this message translates to:
+  /// **'На IHK'**
+  String get openVacancyIhk;
+
+  /// No description provided for @openVacancyAusbildungde.
+  ///
+  /// In ru, this message translates to:
+  /// **'На ausbildung.de'**
+  String get openVacancyAusbildungde;
+
+  /// No description provided for @openVacancyCareers.
+  ///
+  /// In ru, this message translates to:
+  /// **'На сайте компании'**
+  String get openVacancyCareers;
+
+  /// No description provided for @openVacancyArbeitnow.
+  ///
+  /// In ru, this message translates to:
+  /// **'На Arbeitnow'**
+  String get openVacancyArbeitnow;
+
+  /// No description provided for @vacancyAlsoOn.
+  ///
+  /// In ru, this message translates to:
+  /// **'Также на:'**
+  String get vacancyAlsoOn;
 
   /// No description provided for @contactVacancy.
   ///
@@ -1004,6 +1070,36 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Остаются только короткие затухания'**
   String get settingsReduceMotionHint;
+
+  /// No description provided for @settingsSourcesTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Источники поиска'**
+  String get settingsSourcesTitle;
+
+  /// No description provided for @settingsSourceNoteScraped.
+  ///
+  /// In ru, this message translates to:
+  /// **'Читает страницы сайта, может временно не работать'**
+  String get settingsSourceNoteScraped;
+
+  /// No description provided for @settingsSourceLastHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Должен остаться хотя бы один источник вакансий'**
+  String get settingsSourceLastHint;
+
+  /// No description provided for @settingsSourceOsmNote.
+  ///
+  /// In ru, this message translates to:
+  /// **'Компании без вакансий, адреса и контакты'**
+  String get settingsSourceOsmNote;
+
+  /// No description provided for @settingsSourceCareersNote.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вакансии с сайта компании, при открытии карточки'**
+  String get settingsSourceCareersNote;
 
   /// No description provided for @settingsClearCache.
   ///
@@ -1856,6 +1952,24 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Сайты компаний — контакты из разделов Impressum и Kontakt.'**
   String get aboutSrcWebsite;
+
+  /// No description provided for @aboutSrcIhk.
+  ///
+  /// In ru, this message translates to:
+  /// **'IHK Azubi-Stellenmarkt — вакансии Ausbildung и Praktikum от торгово-промышленных палат (читаются со страниц сайта).'**
+  String get aboutSrcIhk;
+
+  /// No description provided for @aboutSrcAusbildungde.
+  ///
+  /// In ru, this message translates to:
+  /// **'ausbildung.de — дополнительные вакансии Ausbildung (читаются со страниц сайта).'**
+  String get aboutSrcAusbildungde;
+
+  /// No description provided for @aboutSrcCareers.
+  ///
+  /// In ru, this message translates to:
+  /// **'Карьерные страницы компаний — вакансии с сайта компании при открытии карточки.'**
+  String get aboutSrcCareers;
 
   /// No description provided for @aboutNoAi.
   ///

@@ -155,4 +155,56 @@ void main() {
       expect(s.recentCities, isEmpty);
     });
   });
+
+  group('enabledSources', () {
+    test('default is all sources', () async {
+      final c = await makeContainer();
+      expect(c.read(settingsProvider).enabledSources, kAllSources);
+    });
+
+    test('enabledSources persists and ignores unknown names', () async {
+      final c = await makeContainer();
+      final n = c.read(settingsProvider.notifier);
+      n.setSourceEnabled(SourceKind.ihk, false);
+      n.setSourceEnabled(SourceKind.osm, false);
+      expect(
+        c.read(settingsProvider).enabledSources,
+        kAllSources.difference({SourceKind.ihk, SourceKind.osm}),
+      );
+      final again = await makeContainer(resetPrefs: false);
+      expect(
+        again.read(settingsProvider).enabledSources,
+        kAllSources.difference({SourceKind.ihk, SourceKind.osm}),
+      );
+      final withUnknown = await makeContainer(
+        initial: {
+          'settings.enabledSources': ['ba', 'futuresource', 'careers'],
+        },
+      );
+      expect(withUnknown.read(settingsProvider).enabledSources, {
+        SourceKind.ba,
+        SourceKind.careers,
+      });
+    });
+
+    test('last vacancy source cannot be disabled', () async {
+      final c = await makeContainer(
+        initial: {
+          'settings.enabledSources': ['ba', 'osm'],
+        },
+      );
+      final n = c.read(settingsProvider.notifier);
+      n.setSourceEnabled(SourceKind.ba, false);
+      expect(c.read(settingsProvider).enabledSources, {
+        SourceKind.ba,
+        SourceKind.osm,
+      });
+      n.setSourceEnabled(SourceKind.ihk, true);
+      n.setSourceEnabled(SourceKind.ba, false);
+      expect(c.read(settingsProvider).enabledSources, {
+        SourceKind.ihk,
+        SourceKind.osm,
+      });
+    });
+  });
 }

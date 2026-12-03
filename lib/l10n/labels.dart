@@ -148,6 +148,9 @@ String sourceLabel(AppLocalizations l, SourceKind s) => switch (s) {
   SourceKind.ba => l.sourceBa,
   SourceKind.arbeitnow => l.sourceArbeitnow,
   SourceKind.osm => l.sourceOsm,
+  SourceKind.ihk => l.sourceIhk,
+  SourceKind.ausbildungde => l.sourceAusbildungde,
+  SourceKind.careers => l.sourceCareers,
 };
 
 /// Banner text when a source failed during a search.
@@ -155,6 +158,9 @@ String sourceFailedLabel(AppLocalizations l, SourceKind s) => switch (s) {
   SourceKind.ba => l.sourceFailedBa,
   SourceKind.arbeitnow => l.sourceFailedArbeitnow,
   SourceKind.osm => l.sourceFailedOsm,
+  SourceKind.ihk => l.sourceFailedIhk,
+  SourceKind.ausbildungde => l.sourceFailedAusbildungde,
+  SourceKind.careers => l.sourceFailedCareers,
 };
 
 String typeFilterLabel(AppLocalizations l, TypeFilter t) => switch (t) {

@@ -6,7 +6,27 @@ enum VacancyType { ausbildung, praktikum }
 
 enum TypeFilter { ausbildung, praktikum, both }
 
-enum SourceKind { ba, arbeitnow, osm }
+enum SourceKind { ba, arbeitnow, osm, ihk, ausbildungde, careers }
+
+/// Every [SourceKind]; the default of [SearchQuery.sources] and
+/// `AppSettings.enabledSources`.
+const Set<SourceKind> kAllSources = {
+  SourceKind.ba,
+  SourceKind.arbeitnow,
+  SourceKind.osm,
+  SourceKind.ihk,
+  SourceKind.ausbildungde,
+  SourceKind.careers,
+};
+
+/// Sources that deliver vacancies (everything except OSM places and company
+/// career sites).
+const Set<SourceKind> kVacancySources = {
+  SourceKind.ba,
+  SourceKind.arbeitnow,
+  SourceKind.ihk,
+  SourceKind.ausbildungde,
+};
 
 enum SortMode { rating, distance, date }
 
@@ -18,6 +38,11 @@ enum ScoreComponent { hiring, pay, perspective, transparency, freshness, known }
 
 T _enumByName<T extends Enum>(List<T> values, Object? name) =>
     values.byName(name as String);
+
+/// Like [_enumByName] for sources, but `null` for names this version does not
+/// know (for example written by a newer app version).
+SourceKind? _sourceOrNull(Object? name) =>
+    SourceKind.values.where((s) => s.name == name).firstOrNull;
 
 DateTime? _date(Object? v) => v == null ? null : DateTime.parse(v as String);
 
@@ -134,6 +159,36 @@ class CityPoint {
   );
 }
 
+/// An additional place where the same vacancy is published.
+class VacancyLink {
+  const VacancyLink({required this.source, required this.url});
+
+  final SourceKind source;
+  final String url;
+
+  Map<String, dynamic> toJson() => {'source': source.name, 'url': url};
+
+  /// `null` when the source name is unknown.
+  static VacancyLink? tryFromJson(Map<String, dynamic> j) {
+    final source = _sourceOrNull(j['source']);
+    final url = j['url'];
+    if (source == null || url is! String) return null;
+    return VacancyLink(source: source, url: url);
+  }
+
+  factory VacancyLink.fromJson(Map<String, dynamic> j) => VacancyLink(
+    source: _enumByName(SourceKind.values, j['source']),
+    url: j['url'] as String,
+  );
+
+  @override
+  bool operator ==(Object other) =>
+      other is VacancyLink && other.source == source && other.url == url;
+
+  @override
+  int get hashCode => Object.hash(source, url);
+}
+
 class Vacancy {
   const Vacancy({
     required this.refId,
@@ -155,6 +210,7 @@ class Vacancy {
     required this.url,
     this.description,
     this.detailsLoaded = false,
+    this.links = const [],
   });
 
   final String refId;
@@ -177,6 +233,9 @@ class Vacancy {
   final String? description;
   final bool detailsLoaded;
 
+  /// Other sources that publish the same vacancy; [url]/[source] stay primary.
+  final List<VacancyLink> links;
+
   Vacancy copyWith({
     String? refId,
     SourceKind? source,
@@ -197,6 +256,7 @@ class Vacancy {
     String? url,
     String? description,
     bool? detailsLoaded,
+    List<VacancyLink>? links,
   }) => Vacancy(
     refId: refId ?? this.refId,
     source: source ?? this.source,
@@ -217,6 +277,7 @@ class Vacancy {
     url: url ?? this.url,
     description: description ?? this.description,
     detailsLoaded: detailsLoaded ?? this.detailsLoaded,
+    links: links ?? this.links,
   );
 
   Map<String, dynamic> toJson() => {
@@ -239,11 +300,13 @@ class Vacancy {
     'url': url,
     'description': description,
     'detailsLoaded': detailsLoaded,
+    'links': [for (final l in links) l.toJson()],
   };
 
   factory Vacancy.fromJson(Map<String, dynamic> j) => Vacancy(
     refId: j['refId'] as String,
-    source: _enumByName(SourceKind.values, j['source']),
+    // An unknown source (newer app version) must not break parsing.
+    source: _sourceOrNull(j['source']) ?? SourceKind.careers,
     type: _enumByName(VacancyType.values, j['type']),
     title: j['title'] as String,
     profession: j['profession'] as String?,
@@ -261,6 +324,10 @@ class Vacancy {
     url: j['url'] as String,
     description: j['description'] as String?,
     detailsLoaded: j['detailsLoaded'] as bool? ?? false,
+    links: [
+      for (final l in (j['links'] as List? ?? const []))
+        ?VacancyLink.tryFromJson(l as Map<String, dynamic>),
+    ],
   );
 }
 
@@ -593,7 +660,7 @@ class Company {
     ],
     sources: {
       for (final s in (j['sources'] as List? ?? const []))
-        _enumByName(SourceKind.values, s),
+        ?_sourceOrNull(s),
     },
     info: j['info'] == null
         ? null
@@ -616,6 +683,7 @@ class SearchQuery {
     required this.radiusKm,
     required this.types,
     required this.includeInitiative,
+    this.sources = kAllSources,
   });
 
   final String? keyword;
@@ -625,6 +693,9 @@ class SearchQuery {
   final TypeFilter types;
   final bool includeInitiative;
 
+  /// Sources to ask for this search.
+  final Set<SourceKind> sources;
+
   SearchQuery copyWith({
     String? keyword,
     String? professionId,
@@ -632,6 +703,7 @@ class SearchQuery {
     int? radiusKm,
     TypeFilter? types,
     bool? includeInitiative,
+    Set<SourceKind>? sources,
   }) => SearchQuery(
     keyword: keyword ?? this.keyword,
     professionId: professionId ?? this.professionId,
@@ -639,6 +711,7 @@ class SearchQuery {
     radiusKm: radiusKm ?? this.radiusKm,
     types: types ?? this.types,
     includeInitiative: includeInitiative ?? this.includeInitiative,
+    sources: sources ?? this.sources,
   );
 
   Map<String, dynamic> toJson() => {
@@ -648,6 +721,7 @@ class SearchQuery {
     'radiusKm': radiusKm,
     'types': types.name,
     'includeInitiative': includeInitiative,
+    'sources': [for (final s in sources) s.name],
   };
 
   factory SearchQuery.fromJson(Map<String, dynamic> j) => SearchQuery(
@@ -657,5 +731,10 @@ class SearchQuery {
     radiusKm: j['radiusKm'] as int,
     types: _enumByName(TypeFilter.values, j['types']),
     includeInitiative: j['includeInitiative'] as bool,
+    sources: j['sources'] == null
+        ? kAllSources
+        : {
+            for (final s in j['sources'] as List) ?_sourceOrNull(s),
+          },
   );
 }

@@ -88,6 +88,9 @@ ScoreResult scoreCompany(Company c, {DateTime? now}) {
     total: parts.values.fold(0, (a, b) => a + b).clamp(0, 100),
     parts: parts,
     applicable: ScoreComponent.values.toSet(),
-    refined: c.vacancies.every((v) => v.detailsLoaded),
+    // Only BA vacancies have details to load; other sites give all at once.
+    refined: c.vacancies.every(
+      (v) => v.source != SourceKind.ba || v.detailsLoaded,
+    ),
   );
 }

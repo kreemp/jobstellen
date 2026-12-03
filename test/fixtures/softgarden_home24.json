@@ -1,0 +1,125 @@
+{
+ "meta": {
+  "llms": "https://home24.career.softgarden.de/llms.txt",
+  "source": "https://home24.career.softgarden.de/",
+  "schema": "https://schema.org/JobPosting"
+ },
+ "@context": "https://schema.org",
+ "@type": "DataFeed",
+ "name": "Active job ads",
+ "dateModified": "2026-12-02T21:02:04.175Z",
+ "numberOfItems": 3,
+ "dataFeedElement": [
+  {
+   "@type": "DataFeedItem",
+   "dateModified": "2026-12-02T10:40:25.000Z",
+   "item": {
+    "@type": "JobPosting",
+    "title": "Lagermitarbeiter:in (m/w/d) im Möbel-Outlet Hannover",
+    "url": "https://home24.softgarden.io/job/36628394/Lagermitarbeiter-in-m-w-d-im-M-bel-Outlet-Hannover/?jobDbPVId=292338342",
+    "datePosted": "2026-12-02T11:40:04.715+01:00",
+    "identifier": {
+     "name": "home24 Outlet GmbH",
+     "@type": "PropertyValue",
+     "value": 36628394
+    },
+    "description": "<p style=\"text-align: justify;\">Wir sind home24 – eine führende Home &amp; Living E-Commerce-Plattform in Europa. </p><p style=\"text-align: justify;\">In unseren Outlet-Stores bieten wir Ausstellungsstücke, Fotomuster und Versandrückläufer zu stark reduzierten Preisen an. </p><p style=\"text-align: justify;\">Wir verbinden die Online- und Offline-Welt, um Menschen dort abzuholen, wo sie sind. Gemeinsam mit BUTLERS als Teil unserer home24-Familie machen wir das Einkaufserlebnis vor Ort komplett – vom großen Sofa bis zum passenden Wohnaccessoire.</p><p style=\"text-align: justify;\">Für unser Outlet-",
+    "employmentType": "FULL_TIME",
+    "hiringOrganization": {
+     "@id": "https://home24.career.softgarden.de",
+     "url": "https://home24.career.softgarden.de",
+     "logo": "https://pcw-cdn.softgarden.de/uploads/home241234/de/widget/header/design/image_32k3cfpvkc1nzukg?timestamp=1593505439875",
+     "name": "home24 Outlet GmbH",
+     "@type": "Organization",
+     "sameAs": "https://home24.career.softgarden.de",
+     "industry": "E-Commerce"
+    },
+    "jobLocation": {
+     "@type": "Place",
+     "address": {
+      "@type": "PostalAddress",
+      "postalCode": "-",
+      "addressRegion": "Niedersachsen",
+      "streetAddress": "-",
+      "addressCountry": "Deutschland",
+      "addressLocality": "Hannover"
+     }
+    }
+   }
+  },
+  {
+   "@type": "DataFeedItem",
+   "dateModified": "2026-12-02T14:16:14.000Z",
+   "item": {
+    "@type": "JobPosting",
+    "title": "Ausbildung zur Fachkraft für Lagerlogistik (m/w/d) im Möbel-Outlet Köln",
+    "url": "https://home24.softgarden.io/job/58069717/Verk-ufer-in-m-w-d-im-home24-M-bel-Outlet-K-ln-Vollzeit/?jobDbPVId=292402327",
+    "datePosted": "2026-12-02T15:11:40.377+01:00",
+    "identifier": {
+     "name": "home24 Outlet GmbH",
+     "@type": "PropertyValue",
+     "value": 58069717
+    },
+    "description": "<p><span style=\"background-color: transparent; color: rgb(0, 0, 0); font-family: Arial, sans-serif; font-size: 11pt;\">Wir sind home24 – eine führende Home &amp; Living E-Commerce-Plattform in Europa. </span></p><p><span style=\"background-color: transparent; color: rgb(0, 0, 0); font-family: Arial, sans-serif; font-size: 11pt;\">In unseren Outlet-Stores bieten wir Ausstellungsstücke, Fotomuster und Versandrückläufer zu stark reduzierten Preisen an. Wir verbinden die Online- und Offline-Welt, um Menschen dort abzuholen, wo sie sind. Gemeinsam mit BUTLERS als Teil unserer home24-Familie machen wir",
+    "employmentType": "FULL_TIME",
+    "hiringOrganization": {
+     "@id": "https://home24.career.softgarden.de",
+     "url": "https://home24.career.softgarden.de",
+     "logo": "https://pcw-cdn.softgarden.de/uploads/home241234/de/widget/header/design/image_32k3cfpvkc1nzukg?timestamp=1593505439875",
+     "name": "home24 Outlet GmbH",
+     "@type": "Organization",
+     "sameAs": "https://home24.career.softgarden.de",
+     "industry": "E-Commerce"
+    },
+    "jobLocation": {
+     "@type": "Place",
+     "address": {
+      "@type": "PostalAddress",
+      "postalCode": "-",
+      "addressRegion": "Nordrhein-Westfalen",
+      "streetAddress": "-",
+      "addressCountry": "Deutschland",
+      "addressLocality": "Köln"
+     }
+    }
+   }
+  },
+  {
+   "@type": "DataFeedItem",
+   "dateModified": "2026-11-26T12:39:31.000Z",
+   "item": {
+    "@type": "JobPosting",
+    "title": "Senior Full Stack Engineer (Applied AI) (m/f/d)",
+    "url": "https://home24.softgarden.io/job/68853930/Senior-Full-Stack-Engineer-Applied-AI-m-f-d-/?jobDbPVId=291765071",
+    "datePosted": "2026-11-26T13:39:10.824+01:00",
+    "identifier": {
+     "name": "home24 SE",
+     "@type": "PropertyValue",
+     "value": 68853930
+    },
+    "description": "<b>Senior Full Stack Engineer (Applied AI) (m/f/d)</b>\n<p style=\"text-align: justify;\">At home24, we aren't just selling furniture; we are engineering the future of how home and living data is handled across Europe. Together with the GIGA purchasing group, we are building GIGA ONE: a new European platform for the entire journey of a product from supplier to retailer. Thousands of suppliers, millions of products and several large retailers work on one platform. The platform goes live in 2027.</p><p style=\"text-align: justify;\">Our goal is to automate this end-to-end process as far as possible w",
+    "employmentType": "FULL_TIME",
+    "hiringOrganization": {
+     "@id": "https://home24.career.softgarden.de",
+     "url": "https://home24.career.softgarden.de",
+     "logo": "https://pcw-cdn.softgarden.de/uploads/home241234/de/widget/header/design/image_32k3cfpvkc1nzukg?timestamp=1593505439875",
+     "name": "home24 SE",
+     "@type": "Organization",
+     "sameAs": "https://home24.career.softgarden.de",
+     "industry": "Information Technology and Services"
+    },
+    "jobLocation": {
+     "@type": "Place",
+     "address": {
+      "@type": "PostalAddress",
+      "postalCode": "-",
+      "addressRegion": "Berlin",
+      "streetAddress": "-",
+      "addressCountry": "Deutschland",
+      "addressLocality": "Berlin"
+     }
+    }
+   }
+  }
+ ]
+}

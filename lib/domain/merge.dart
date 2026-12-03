@@ -157,14 +157,11 @@ MergeResult mergeCompanies({
   required List<OsmPlace> places,
   required CityPoint center,
 }) {
-  final ba = _group(
-    vacancies.where((v) => v.source != SourceKind.arbeitnow),
-    'ba',
-  );
-  final an = _group(
-    vacancies.where((v) => v.source == SourceKind.arbeitnow),
-    'an',
-  );
+  // BA vacancies are grouped by employer key; every other site (Arbeitnow,
+  // IHK, ausbildung.de, company feeds) has none and joins BA companies by
+  // name below.
+  final ba = _group(vacancies.where((v) => v.source == SourceKind.ba), 'ba');
+  final an = _group(vacancies.where((v) => v.source != SourceKind.ba), 'an');
 
   final byName = <String, _Draft>{};
   for (final d in ba.values) {

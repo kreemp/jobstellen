@@ -267,6 +267,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sourceOsm => 'OpenStreetMap';
 
   @override
+  String get sourceIhk => 'IHK Azubi-Stellenmarkt';
+
+  @override
+  String get sourceAusbildungde => 'ausbildung.de';
+
+  @override
+  String get sourceCareers => 'Сайт компании';
+
+  @override
   String get sourceFailedBa =>
       'Вакансии Bundesagentur für Arbeit сейчас недоступны.';
 
@@ -275,6 +284,18 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sourceFailedOsm => 'Компании без вакансий временно недоступны.';
+
+  @override
+  String get sourceFailedIhk =>
+      'Вакансии IHK Azubi-Stellenmarkt сейчас недоступны.';
+
+  @override
+  String get sourceFailedAusbildungde =>
+      'Вакансии ausbildung.de сейчас недоступны.';
+
+  @override
+  String get sourceFailedCareers =>
+      'Вакансии с сайта компании сейчас недоступны.';
 
   @override
   String get mapAttribution => '© OpenStreetMap';
@@ -399,6 +420,21 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get openVacancy => 'Открыть вакансию';
+
+  @override
+  String get openVacancyIhk => 'На IHK';
+
+  @override
+  String get openVacancyAusbildungde => 'На ausbildung.de';
+
+  @override
+  String get openVacancyCareers => 'На сайте компании';
+
+  @override
+  String get openVacancyArbeitnow => 'На Arbeitnow';
+
+  @override
+  String get vacancyAlsoOn => 'Также на:';
 
   @override
   String get contactVacancy => 'Вакансия';
@@ -535,6 +571,25 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsReduceMotionHint => 'Остаются только короткие затухания';
+
+  @override
+  String get settingsSourcesTitle => 'Источники поиска';
+
+  @override
+  String get settingsSourceNoteScraped =>
+      'Читает страницы сайта, может временно не работать';
+
+  @override
+  String get settingsSourceLastHint =>
+      'Должен остаться хотя бы один источник вакансий';
+
+  @override
+  String get settingsSourceOsmNote =>
+      'Компании без вакансий, адреса и контакты';
+
+  @override
+  String get settingsSourceCareersNote =>
+      'Вакансии с сайта компании, при открытии карточки';
 
   @override
   String get settingsClearCache => 'Очистить кэш';
@@ -981,6 +1036,18 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get aboutSrcWebsite =>
       'Сайты компаний — контакты из разделов Impressum и Kontakt.';
+
+  @override
+  String get aboutSrcIhk =>
+      'IHK Azubi-Stellenmarkt — вакансии Ausbildung и Praktikum от торгово-промышленных палат (читаются со страниц сайта).';
+
+  @override
+  String get aboutSrcAusbildungde =>
+      'ausbildung.de — дополнительные вакансии Ausbildung (читаются со страниц сайта).';
+
+  @override
+  String get aboutSrcCareers =>
+      'Карьерные страницы компаний — вакансии с сайта компании при открытии карточки.';
 
   @override
   String get aboutNoAi =>

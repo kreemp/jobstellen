@@ -8,6 +8,7 @@ import 'package:jobstellen/app/motion.dart';
 import 'package:jobstellen/app/theme.dart';
 import 'package:jobstellen/domain/models.dart';
 import 'package:jobstellen/features/company/links.dart';
+import 'package:jobstellen/l10n/app_localizations.dart';
 import 'package:jobstellen/l10n/labels.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -37,6 +38,11 @@ class _VacancyTileState extends ConsumerState<VacancyTile> {
     final dates = DateFormat.yMMMd(l.localeName);
     final link = webUri(v.url);
     final profession = v.profession?.trim();
+    final also = <(SourceKind, Uri)>[
+      for (final k in v.links)
+        if (k.url != v.url)
+          if (webUri(k.url) case final u?) (k.source, u),
+    ];
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -150,14 +156,29 @@ class _VacancyTileState extends ConsumerState<VacancyTile> {
                         onPressed: () => openExternal(context, ref, link),
                         iconAlignment: IconAlignment.end,
                         icon: const Icon(Icons.north_east_rounded, size: 18),
-                        label: Text(
-                          v.source == SourceKind.ba
-                              ? l.openVacancyBa
-                              : l.openVacancy,
-                        ),
+                        label: Text(_openLabel(l, v.source)),
                       ),
                   ],
                 ),
+                if (also.isNotEmpty) ...[
+                  const SizedBox(height: AppTokens.spaceXs),
+                  Wrap(
+                    spacing: AppTokens.spaceSm,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        l.vacancyAlsoOn,
+                        style: t.bodySmall!.copyWith(color: c.onSurfaceVariant),
+                      ),
+                      for (final (src, uri) in also)
+                        TextButton(
+                          key: Key('company.vacancy.also.${src.name}'),
+                          onPressed: () => openExternal(context, ref, uri),
+                          child: Text(sourceLabel(l, src)),
+                        ),
+                    ],
+                  ),
+                ],
               ],
             ),
           ),
@@ -166,6 +187,15 @@ class _VacancyTileState extends ConsumerState<VacancyTile> {
     );
   }
 }
+
+String _openLabel(AppLocalizations l, SourceKind s) => switch (s) {
+  SourceKind.ba => l.openVacancyBa,
+  SourceKind.ihk => l.openVacancyIhk,
+  SourceKind.ausbildungde => l.openVacancyAusbildungde,
+  SourceKind.careers => l.openVacancyCareers,
+  SourceKind.arbeitnow => l.openVacancyArbeitnow,
+  SourceKind.osm => l.openVacancy,
+};
 
 class _Description extends StatelessWidget {
   const _Description({required this.text});

@@ -7,6 +7,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:jobstellen/app/settings.dart';
 import 'package:jobstellen/data/providers.dart';
 import 'package:jobstellen/domain/models.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -152,6 +153,7 @@ final favoriteRefinerProvider = Provider<FavoriteRefiner>(
       company,
       lang: ref.read(contentLangProvider),
       inSearch: false,
+      sources: ref.read(settingsProvider).enabledSources,
     );
   },
 );

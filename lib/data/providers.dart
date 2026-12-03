@@ -9,7 +9,10 @@ import 'package:jobstellen/core/cache_store.dart';
 import 'package:jobstellen/core/http.dart';
 import 'package:jobstellen/data/search_service.dart';
 import 'package:jobstellen/data/sources/arbeitnow_client.dart';
+import 'package:jobstellen/data/sources/ausbildungde_client.dart';
 import 'package:jobstellen/data/sources/ba_client.dart';
+import 'package:jobstellen/data/sources/careers_client.dart';
+import 'package:jobstellen/data/sources/ihk_client.dart';
 import 'package:jobstellen/data/sources/nominatim_client.dart';
 import 'package:jobstellen/data/sources/overpass_client.dart';
 import 'package:jobstellen/data/sources/photon_client.dart';
@@ -68,6 +71,36 @@ final arbeitnowClientProvider = FutureProvider<ArbeitnowClient>(
   retry: _noRetry,
 );
 
+/// IHK Azubi-Stellenmarkt; one instance, so its request gate covers every
+/// search.
+final ihkClientProvider = FutureProvider<IhkClient>(
+  (ref) async => IhkClient(
+    ref.watch(dioProvider),
+    await ref.watch(cacheStoreProvider.future),
+    await ref.watch(photonClientProvider.future),
+  ),
+  retry: _noRetry,
+);
+
+/// ausbildung.de; one instance, so its request gate covers every search.
+final ausbildungDeClientProvider = FutureProvider<AusbildungDeClient>(
+  (ref) async => AusbildungDeClient(
+    ref.watch(dioProvider),
+    await ref.watch(cacheStoreProvider.future),
+    await ref.watch(photonClientProvider.future),
+  ),
+  retry: _noRetry,
+);
+
+/// A company's own postings from its careers feed (Personio, softgarden).
+final careersFeedProvider = FutureProvider<CareersFeed?>((ref) async {
+  final client = CareersClient(
+    ref.watch(dioProvider),
+    await ref.watch(cacheStoreProvider.future),
+  );
+  return (company) => client.vacancies(company: company);
+}, retry: _noRetry);
+
 final overpassClientProvider = FutureProvider<OverpassClient>(
   (ref) async => OverpassClient(
     ref.watch(dioProvider),
@@ -120,6 +153,9 @@ final searchServiceProvider = FutureProvider<SearchService>(
   (ref) async => SearchService(
     ba: await ref.watch(baClientProvider.future),
     arbeitnow: await ref.watch(arbeitnowClientProvider.future),
+    ihk: await ref.watch(ihkClientProvider.future),
+    ausbildungDe: await ref.watch(ausbildungDeClientProvider.future),
+    careers: await ref.watch(careersFeedProvider.future),
     overpass: await ref.watch(overpassClientProvider.future),
     nominatim: await ref.watch(nominatimClientProvider.future),
     wikidata: await ref.watch(wikidataClientProvider.future),
@@ -152,7 +188,11 @@ class SearchNotifier extends AsyncNotifier<SearchOutcome?> {
   @override
   FutureOr<SearchOutcome?> build() => null;
 
-  Future<void> search(SearchQuery q) async {
+  Future<void> search(SearchQuery query) async {
+    // The sources come from the settings; the search screen never sets them.
+    final q = query.copyWith(
+      sources: ref.read(settingsProvider).enabledSources,
+    );
     final generation = ++_generation;
     _version++;
     ref.read(lastQueryProvider.notifier).set(q);

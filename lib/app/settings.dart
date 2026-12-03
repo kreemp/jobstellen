@@ -20,6 +20,7 @@ class AppSettings {
     this.reduceMotion = false,
     this.recentQueries = const [],
     this.recentCities = const [],
+    this.enabledSources = kAllSources,
   });
 
   /// Chosen UI language; `null` follows the system.
@@ -35,17 +36,22 @@ class AppSettings {
   /// Newest first, at most 5.
   final List<CityPoint> recentCities;
 
+  /// Sources asked for in a search (all by default).
+  final Set<SourceKind> enabledSources;
+
   AppSettings copyWith({
     ThemeMode? themeMode,
     bool? reduceMotion,
     List<String>? recentQueries,
     List<CityPoint>? recentCities,
+    Set<SourceKind>? enabledSources,
   }) => AppSettings(
     locale: locale,
     themeMode: themeMode ?? this.themeMode,
     reduceMotion: reduceMotion ?? this.reduceMotion,
     recentQueries: recentQueries ?? this.recentQueries,
     recentCities: recentCities ?? this.recentCities,
+    enabledSources: enabledSources ?? this.enabledSources,
   );
 
   AppSettings withLocale(Locale? locale) => AppSettings(
@@ -54,6 +60,7 @@ class AppSettings {
     reduceMotion: reduceMotion,
     recentQueries: recentQueries,
     recentCities: recentCities,
+    enabledSources: enabledSources,
   );
 }
 
@@ -89,6 +96,7 @@ class SettingsNotifier extends Notifier<AppSettings> {
   static const kReduceMotion = 'settings.reduceMotion';
   static const kRecentQueries = 'settings.recentQueries';
   static const kRecentCities = 'settings.recentCities';
+  static const kEnabledSources = 'settings.enabledSources';
 
   SharedPreferences get _prefs => ref.read(sharedPreferencesProvider);
 
@@ -112,7 +120,19 @@ class SettingsNotifier extends Notifier<AppSettings> {
         for (final raw in p.getStringList(kRecentCities) ?? const <String>[])
           ?_decodeCity(raw),
       ].take(_maxRecent).toList(),
+      enabledSources: _decodeSources(p.getStringList(kEnabledSources)),
     );
+  }
+
+  /// Unknown names are ignored; a missing value, or one without any vacancy
+  /// source, means "all sources".
+  static Set<SourceKind> _decodeSources(List<String>? names) {
+    if (names == null) return kAllSources;
+    final set = {
+      for (final k in SourceKind.values)
+        if (names.contains(k.name)) k,
+    };
+    return set.any(kVacancySources.contains) ? set : kAllSources;
   }
 
   static CityPoint? _decodeCity(String raw) {
@@ -140,6 +160,20 @@ class SettingsNotifier extends Notifier<AppSettings> {
   void setReduceMotion(bool value) {
     state = state.copyWith(reduceMotion: value);
     _prefs.setBool(kReduceMotion, value);
+  }
+
+  /// Enables or disables [source]. Disabling the last remaining vacancy source
+  /// (BA, Arbeitnow, IHK, ausbildung.de) is refused.
+  void setSourceEnabled(SourceKind source, bool enabled) {
+    final next = {...state.enabledSources};
+    if (enabled) {
+      next.add(source);
+    } else {
+      next.remove(source);
+      if (!next.any(kVacancySources.contains)) return;
+    }
+    state = state.copyWith(enabledSources: next);
+    _prefs.setStringList(kEnabledSources, [for (final k in next) k.name]);
   }
 
   /// Puts [query] first; a case-insensitive duplicate is replaced.

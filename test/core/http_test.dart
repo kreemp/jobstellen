@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jobstellen/core/http.dart';
+import 'package:jobstellen/app/config.dart';
 
 void main() {
   test('limiter never runs more than 4 at once', () async {
@@ -76,7 +77,7 @@ void main() {
     expect(dio.options.headers['X-Test'], '1');
     expect(dio.options.connectTimeout, const Duration(seconds: 10));
     expect(dio.options.receiveTimeout, const Duration(seconds: 15));
-    expect(appUserAgent, 'Jobstellen/1.0.0 (personal, non-commercial)');
+    expect(appUserAgent, 'Jobstellen/$appVersion (personal, non-commercial)');
   });
 
   group('isTransientDioError', () {

@@ -377,6 +377,27 @@ void main() {
     );
   });
 
+  testWidgets('banner for failed IHK', (tester) async {
+    await pumpResults(
+      tester,
+      () => _outcome(
+        status: const {
+          SourceKind.ba: SourceStatus.ok,
+          SourceKind.ihk: SourceStatus.failed,
+          SourceKind.ausbildungde: SourceStatus.skipped,
+        },
+      ),
+    );
+    expect(
+      find.text('Вакансии IHK Azubi-Stellenmarkt сейчас недоступны.'),
+      findsOneWidget,
+    );
+    expect(
+      find.text('Вакансии ausbildung.de сейчас недоступны.'),
+      findsNothing,
+    );
+  });
+
   testWidgets('empty state text', (tester) async {
     await pumpResults(
       tester,

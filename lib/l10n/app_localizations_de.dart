@@ -276,6 +276,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sourceOsm => 'OpenStreetMap';
 
   @override
+  String get sourceIhk => 'IHK Azubi-Stellenmarkt';
+
+  @override
+  String get sourceAusbildungde => 'ausbildung.de';
+
+  @override
+  String get sourceCareers => 'Firmenwebsite';
+
+  @override
   String get sourceFailedBa =>
       'Stellen der Bundesagentur für Arbeit sind gerade nicht erreichbar.';
 
@@ -286,6 +295,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get sourceFailedOsm =>
       'Firmen ohne Stellenangebote sind vorübergehend nicht verfügbar.';
+
+  @override
+  String get sourceFailedIhk =>
+      'Stellen des IHK Azubi-Stellenmarkts sind gerade nicht erreichbar.';
+
+  @override
+  String get sourceFailedAusbildungde =>
+      'Stellen von ausbildung.de sind gerade nicht erreichbar.';
+
+  @override
+  String get sourceFailedCareers =>
+      'Stellen von der Firmenwebsite sind gerade nicht erreichbar.';
 
   @override
   String get mapAttribution => '© OpenStreetMap';
@@ -408,6 +429,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get openVacancy => 'Stelle öffnen';
+
+  @override
+  String get openVacancyIhk => 'Zur IHK';
+
+  @override
+  String get openVacancyAusbildungde => 'Auf ausbildung.de';
+
+  @override
+  String get openVacancyCareers => 'Zur Firmenwebsite';
+
+  @override
+  String get openVacancyArbeitnow => 'Auf Arbeitnow';
+
+  @override
+  String get vacancyAlsoOn => 'Auch auf:';
 
   @override
   String get contactVacancy => 'Stellenanzeige';
@@ -544,6 +580,25 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsReduceMotionHint => 'Nur kurze Überblendungen bleiben';
+
+  @override
+  String get settingsSourcesTitle => 'Suchquellen';
+
+  @override
+  String get settingsSourceNoteScraped =>
+      'Liest Webseiten aus, kann zeitweise ausfallen';
+
+  @override
+  String get settingsSourceLastHint =>
+      'Mindestens eine Stellenquelle muss aktiv bleiben';
+
+  @override
+  String get settingsSourceOsmNote =>
+      'Firmen ohne Stellen, Adressen und Kontakte';
+
+  @override
+  String get settingsSourceCareersNote =>
+      'Stellen von der Firmenwebsite, beim Öffnen einer Karte';
 
   @override
   String get settingsClearCache => 'Cache leeren';
@@ -992,6 +1047,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get aboutSrcWebsite =>
       'Firmenwebsites — Kontakte aus Impressum und Kontakt.';
+
+  @override
+  String get aboutSrcIhk =>
+      'IHK Azubi-Stellenmarkt — Ausbildungs- und Praktikumsstellen der Industrie- und Handelskammern (von Webseiten gelesen).';
+
+  @override
+  String get aboutSrcAusbildungde =>
+      'ausbildung.de — zusätzliche Ausbildungsstellen (von Webseiten gelesen).';
+
+  @override
+  String get aboutSrcCareers =>
+      'Karriereseiten der Firmen — Stellen von der Firmenwebsite beim Öffnen einer Karte.';
 
   @override
   String get aboutNoAi =>

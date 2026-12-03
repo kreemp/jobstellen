@@ -3,17 +3,22 @@ import 'dart:async';
 import 'package:dio/dio.dart' show CancelToken;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jobstellen/app/settings.dart';
 import 'package:jobstellen/core/cache_store.dart';
 import 'package:jobstellen/data/providers.dart';
 import 'package:jobstellen/data/search_service.dart';
 import 'package:jobstellen/data/sources/arbeitnow_client.dart';
+import 'package:jobstellen/data/sources/ausbildungde_client.dart';
 import 'package:jobstellen/data/sources/ba_client.dart';
+import 'package:jobstellen/data/sources/html_source.dart';
+import 'package:jobstellen/data/sources/ihk_client.dart';
 import 'package:jobstellen/data/sources/nominatim_client.dart';
 import 'package:jobstellen/data/sources/overpass_client.dart';
 import 'package:jobstellen/data/sources/website_scraper.dart';
 import 'package:jobstellen/data/sources/wikidata_client.dart';
 import 'package:jobstellen/domain/models.dart';
 import 'package:jobstellen/domain/professions.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 const _city = CityPoint(name: 'Hamburg', lat: 53.55, lon: 10.0);
@@ -121,6 +126,64 @@ class FakeArbeitnow implements ArbeitnowClient {
     return result;
   }
 }
+
+class FakeIhk implements IhkClient {
+  List<Vacancy> result = [];
+  Object? error;
+  int calls = 0;
+
+  @override
+  Future<List<Vacancy>> search({
+    String? keyword,
+    required CityPoint city,
+    required int radiusKm,
+  }) async {
+    calls++;
+    if (error != null) throw error!;
+    return result;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class FakeAusbildungDe implements AusbildungDeClient {
+  List<Vacancy> result = [];
+  Object? error;
+  int calls = 0;
+
+  @override
+  Future<List<Vacancy>> search({
+    String? keyword,
+    required CityPoint city,
+    required int radiusKm,
+    required TypeFilter types,
+  }) async {
+    calls++;
+    if (error != null) throw error!;
+    return result;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+Vacancy siteVacancy(
+  String ref,
+  SourceKind source,
+  String company,
+  String title, {
+  VacancyType type = VacancyType.ausbildung,
+}) => Vacancy(
+  refId: ref,
+  source: source,
+  type: type,
+  title: title,
+  companyName: company,
+  lat: 53.565,
+  lon: 10.015,
+  url: 'https://$ref.example/',
+);
 
 class FakeOverpass implements OverpassClient {
   List<OsmPlace> result = [];
@@ -238,8 +301,15 @@ void main() {
   late FakeScraper scraper;
   late ProfessionIndex professions;
   late SearchService service;
+  late FakeIhk ihk;
+  late FakeAusbildungDe adde;
+  late SharedPreferences prefs;
 
   setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    prefs = await SharedPreferences.getInstance();
+    ihk = FakeIhk();
+    adde = FakeAusbildungDe();
     cache = await CacheStore.open(path: inMemoryDatabasePath);
     ba = FakeBa();
     arbeitnow = FakeArbeitnow();
@@ -268,6 +338,10 @@ void main() {
             searchServiceProvider.overrideWith((ref) => withService),
           cacheStoreProvider.overrideWith((ref) => cache),
           baClientProvider.overrideWith((ref) => ba),
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          ihkClientProvider.overrideWith((ref) => ihk),
+          ausbildungDeClientProvider.overrideWith((ref) => adde),
+          careersFeedProvider.overrideWith((ref) => null),
           arbeitnowClientProvider.overrideWith((ref) => arbeitnow),
           overpassClientProvider.overrideWith((ref) => overpass),
           nominatimClientProvider.overrideWith((ref) => nominatim),
@@ -314,6 +388,9 @@ void main() {
     expect(out.status, {
       SourceKind.ba: SourceStatus.ok,
       SourceKind.arbeitnow: SourceStatus.ok,
+      // This service has no IHK / ausbildung.de client.
+      SourceKind.ihk: SourceStatus.skipped,
+      SourceKind.ausbildungde: SourceStatus.skipped,
       SourceKind.osm: SourceStatus.ok,
     });
     expect(out.totalBa, 3);
@@ -419,7 +496,8 @@ void main() {
     expect(out.withVacancies, isEmpty);
     expect(out.initiative, isEmpty);
     expect(out.canLoadMore, isFalse);
-    expect(out.status.values.toSet(), {SourceStatus.ok});
+    expect(out.status.values.toSet(), {SourceStatus.ok, SourceStatus.skipped});
+    expect(out.status[SourceKind.ba], SourceStatus.ok);
   });
 
   test('uses profession OSM filters when professionId has osm', () async {
@@ -614,6 +692,8 @@ void main() {
 
     ba.searchError = const BaUnavailable();
     arbeitnow.error = Exception('down');
+    ihk.error = Exception('down');
+    adde.error = Exception('down');
     await controller.search(query(includeInitiative: false));
     expect(container.read(searchControllerProvider).error, isA<SearchFailed>());
   });
@@ -811,7 +891,8 @@ void main() {
       };
       final gate = ba.detailsGate = Completer<void>();
       final first = service.run(query(includeInitiative: false));
-      await pumpEventQueue();
+      // run() awaits every source before the prefetch starts.
+      await pumpEventQueue(times: 200);
       final inFlight = ba.detailsFor.length;
       expect(inFlight, inInclusiveRange(1, 4));
 
@@ -1431,4 +1512,279 @@ void main() {
     expect(inSearch.insights.map((i) => i.key), contains('far'));
     expect(outside.insights.map((i) => i.key), isNot(contains('far')));
   });
+
+  group('more sources', () {
+    SearchService withSites({CareersFeed? careers}) => SearchService(
+      ba: ba,
+      arbeitnow: arbeitnow,
+      ihk: ihk,
+      ausbildungDe: adde,
+      careers: careers,
+      overpass: overpass,
+      nominatim: nominatim,
+      wikidata: wikidata,
+      scraper: scraper,
+      professions: professions,
+      cache: cache,
+    );
+
+    test(
+      'IHK and ausbildung.de copies of a BA posting become one vacancy',
+      () async {
+        ba.items = {
+          VacancyType.ausbildung: [
+            baVacancy(
+              '1',
+              'Hotel Atlantic GmbH',
+            ).copyWith(title: 'Ausbildung zum Koch (m/w/d)'),
+          ],
+        };
+        ihk.result = [
+          siteVacancy(
+            'ihk:9',
+            SourceKind.ihk,
+            'Hotel Atlantic',
+            'Ausbildung zum Koch 2027 (m/w/d)',
+          ),
+        ];
+        adde.result = [
+          siteVacancy(
+            'adde:7',
+            SourceKind.ausbildungde,
+            'Hotel Atlantic GmbH',
+            'Ausbildung zum Koch (all genders)',
+          ),
+        ];
+        final out = await withSites().run(query(includeInitiative: false));
+        expect(out.withVacancies, hasLength(1));
+        final c = out.withVacancies.single;
+        expect(c.vacancies, hasLength(1));
+        expect(c.vacancies.single.source, SourceKind.ba);
+        expect(c.vacancies.single.links.map((l) => l.source).toSet(), {
+          SourceKind.ba,
+          SourceKind.ihk,
+          SourceKind.ausbildungde,
+        });
+        expect(c.score!.parts[ScoreComponent.hiring], 5);
+        expect(out.status[SourceKind.ihk], SourceStatus.ok);
+        expect(out.status[SourceKind.ausbildungde], SourceStatus.ok);
+      },
+    );
+
+    test('a disabled source makes no request and is skipped', () async {
+      ihk.result = [
+        siteVacancy('ihk:1', SourceKind.ihk, 'Firma', 'Ausbildung Koch'),
+      ];
+      final out = await withSites().run(
+        query(includeInitiative: false)
+            .copyWith(sources: {SourceKind.ba, SourceKind.arbeitnow}),
+      );
+      expect(ihk.calls, 0);
+      expect(adde.calls, 0);
+      expect(out.status[SourceKind.ihk], SourceStatus.skipped);
+      expect(out.status[SourceKind.ausbildungde], SourceStatus.skipped);
+    });
+
+    test('no vacancy source in the query means all sources', () async {
+      await withSites().run(
+        query(includeInitiative: false).copyWith(sources: {SourceKind.osm}),
+      );
+      expect(ihk.calls, 1);
+      expect(adde.calls, 1);
+      expect(ba.searchCalls, isNotEmpty);
+    });
+
+    test('IHK ParseFailed marks only IHK as failed', () async {
+      ihk.error = const ParseFailed('markup changed');
+      adde.result = [
+        siteVacancy('adde:1', SourceKind.ausbildungde, 'Firma', 'Ausbildung'),
+      ];
+      final out = await withSites().run(query(includeInitiative: false));
+      expect(out.status[SourceKind.ihk], SourceStatus.failed);
+      expect(out.status[SourceKind.ausbildungde], SourceStatus.ok);
+      expect(out.withVacancies, isNotEmpty);
+    });
+
+    test('every vacancy source failing without OSM is SearchFailed', () async {
+      ba.searchError = Exception('down');
+      arbeitnow.error = Exception('down');
+      ihk.error = Exception('down');
+      adde.error = Exception('down');
+      await expectLater(
+        withSites().run(query(includeInitiative: false)),
+        throwsA(isA<SearchFailed>()),
+      );
+    });
+
+    test('IHK results follow the type filter', () async {
+      ihk.result = [
+        siteVacancy('ihk:1', SourceKind.ihk, 'A', 'Ausbildung Koch'),
+        siteVacancy(
+          'ihk:2',
+          SourceKind.ihk,
+          'B',
+          'Praktikum Küche',
+          type: VacancyType.praktikum,
+        ),
+      ];
+      final out = await withSites().run(
+        query(includeInitiative: false, types: TypeFilter.praktikum),
+      );
+      final refs = [
+        for (final c in out.withVacancies)
+          for (final v in c.vacancies) v.refId,
+      ];
+      expect(refs, contains('ihk:2'));
+      expect(refs, isNot(contains('ihk:1')));
+    });
+
+    test(
+      'refine adds careers postings when enabled, not when disabled',
+      () async {
+        ba.items = {
+          VacancyType.ausbildung: [baVacancy('1', 'Otto GmbH')],
+        };
+        var feedCalls = 0;
+        final svc = withSites(
+          careers: (c) async {
+            feedCalls++;
+            return [
+              siteVacancy(
+                'cr:personio:5',
+                SourceKind.careers,
+                c.name,
+                'Ausbildung Fachinformatiker (m/w/d)',
+              ),
+            ];
+          },
+        );
+        final out = await svc.run(query(includeInitiative: false));
+        final company = out.withVacancies.single;
+        final refined = await svc.refine(company, lang: 'de');
+        expect(
+          refined.vacancies.map((v) => v.refId),
+          contains('cr:personio:5'),
+        );
+        expect(feedCalls, 1);
+
+        final off = await svc.refine(
+          company,
+          lang: 'de',
+          sources: {SourceKind.ba},
+        );
+        expect(
+          off.vacancies.map((v) => v.refId),
+          isNot(contains('cr:personio:5')),
+        );
+        expect(feedCalls, 1);
+      },
+    );
+
+    test('notifier uses the enabled sources from the settings', () async {
+      final container = makeContainer(withService: withSites());
+      addTearDown(container.dispose);
+      container
+          .read(settingsProvider.notifier)
+          .setSourceEnabled(SourceKind.ihk, false);
+      container
+          .read(settingsProvider.notifier)
+          .setSourceEnabled(SourceKind.ausbildungde, false);
+      await container
+          .read(searchControllerProvider.notifier)
+          .search(query(includeInitiative: false));
+      expect(ihk.calls, 0);
+      expect(adde.calls, 0);
+    });
+  });
+
+  test('a slow IHK counts as failed after the site budget', () async {
+    final slow = Completer<List<Vacancy>>();
+    final svc = SearchService(
+      ba: ba,
+      arbeitnow: arbeitnow,
+      ihk: _SlowIhk(slow.future),
+      overpass: overpass,
+      nominatim: nominatim,
+      wikidata: wikidata,
+      scraper: scraper,
+      professions: professions,
+      cache: cache,
+      siteBudget: const Duration(milliseconds: 100),
+    );
+    ba.items = {
+      VacancyType.ausbildung: [baVacancy('1', 'Otto GmbH')],
+    };
+    final watch = Stopwatch()..start();
+    final out = await svc.run(query(includeInitiative: false));
+    expect(watch.elapsed, lessThan(const Duration(seconds: 2)));
+    expect(out.status[SourceKind.ihk], SourceStatus.failed);
+    expect(out.withVacancies, hasLength(1));
+  });
+
+  test('IHK vacancies do not keep a refined company preliminary', () async {
+    final svc = SearchService(
+      ba: ba,
+      arbeitnow: arbeitnow,
+      ihk: ihk,
+      overpass: overpass,
+      nominatim: nominatim,
+      wikidata: wikidata,
+      scraper: scraper,
+      professions: professions,
+      cache: cache,
+    );
+    ihk.result = [
+      siteVacancy('ihk:1', SourceKind.ihk, 'Hotel Atlantic', 'Ausbildung Koch'),
+    ];
+    final out = await svc.run(query(includeInitiative: false));
+    final refined = await svc.refine(out.withVacancies.single, lang: 'de');
+    expect(refined.score!.refined, isTrue);
+  });
+
+  test('switching company sites off drops their postings on refine', () async {
+    ba.items = {
+      VacancyType.ausbildung: [baVacancy('1', 'Otto GmbH')],
+    };
+    final svc = SearchService(
+      ba: ba,
+      arbeitnow: arbeitnow,
+      careers: (c) async => [
+        siteVacancy('cr:p:1', SourceKind.careers, c.name, 'Ausbildung IT'),
+      ],
+      overpass: overpass,
+      nominatim: nominatim,
+      wikidata: wikidata,
+      scraper: scraper,
+      professions: professions,
+      cache: cache,
+    );
+    final out = await svc.run(query(includeInitiative: false));
+    final withFeed = await svc.refine(out.withVacancies.single, lang: 'de');
+    expect(withFeed.vacancies.map((v) => v.refId), contains('cr:p:1'));
+    final off = await svc.refine(
+      withFeed,
+      lang: 'de',
+      sources: {SourceKind.ba},
+    );
+    expect(off.vacancies.map((v) => v.refId), isNot(contains('cr:p:1')));
+    final again = await svc.run(
+      query(includeInitiative: false).copyWith(sources: {SourceKind.ba}),
+    );
+    expect(
+      again.withVacancies.single.vacancies.map((v) => v.refId),
+      isNot(contains('cr:p:1')),
+    );
+  });
+}
+
+class _SlowIhk extends FakeIhk {
+  _SlowIhk(this.wait);
+  final Future<List<Vacancy>> wait;
+
+  @override
+  Future<List<Vacancy>> search({
+    String? keyword,
+    required CityPoint city,
+    required int radiusKm,
+  }) => wait;
 }

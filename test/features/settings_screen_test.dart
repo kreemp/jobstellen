@@ -314,4 +314,84 @@ void main() {
     expect(find.text('So entsteht die Bewertung'), findsOneWidget);
     expect(find.text('Gewicht'), findsOneWidget);
   });
+
+  group('source toggles', () {
+    Finder tile(SourceKind k) => find.byKey(Key('settings.source.${k.name}'));
+
+    Future<void> tapSource(WidgetTester tester, SourceKind k) async {
+      await tester.ensureVisible(tile(k));
+      await tester.tap(tile(k));
+      await tester.pumpAndSettle();
+    }
+
+    Set<SourceKind> enabled(WidgetTester tester) =>
+        ProviderScope.containerOf(tester.element(find.byType(SettingsScreen)))
+            .read(settingsProvider)
+            .enabledSources;
+
+    testWidgets('toggling a source persists', (tester) async {
+      await _pump(tester);
+      expect(find.text('Источники поиска'), findsOneWidget);
+      await tapSource(tester, SourceKind.ihk);
+      expect(enabled(tester).contains(SourceKind.ihk), isFalse);
+      final prefs = await SharedPreferences.getInstance();
+      expect(
+        prefs.getStringList(SettingsNotifier.kEnabledSources),
+        isNot(contains('ihk')),
+      );
+      await tapSource(tester, SourceKind.ihk);
+      expect(enabled(tester).contains(SourceKind.ihk), isTrue);
+    });
+
+    testWidgets('last vacancy source cannot be disabled', (tester) async {
+      await _pump(tester);
+      for (final k in [SourceKind.ba, SourceKind.arbeitnow, SourceKind.ihk]) {
+        await tapSource(tester, k);
+      }
+      expect(enabled(tester).contains(SourceKind.ausbildungde), isTrue);
+      final sw = tester.widget<SwitchListTile>(tile(SourceKind.ausbildungde));
+      expect(sw.onChanged, isNull);
+      expect(
+        find.text('Должен остаться хотя бы один источник вакансий'),
+        findsOneWidget,
+      );
+      await tapSource(tester, SourceKind.ausbildungde);
+      expect(enabled(tester).contains(SourceKind.ausbildungde), isTrue);
+      // Non-vacancy sources stay switchable.
+      await tapSource(tester, SourceKind.osm);
+      expect(enabled(tester).contains(SourceKind.osm), isFalse);
+    });
+  });
+
+  testWidgets('about page lists new sources (ru, de)', (tester) async {
+    await _pump(tester);
+    await tester.tap(find.text('Источники данных и как считается рейтинг'));
+    await tester.pumpAndSettle();
+    for (final t in ['IHK Azubi-Stellenmarkt', 'ausbildung.de', 'Карьерные']) {
+      await tester.scrollUntilVisible(
+        find.textContaining(t),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.textContaining(t), findsOneWidget);
+    }
+  });
+
+  testWidgets('about page lists new sources in German', (tester) async {
+    await _pump(tester, system: const Locale('de'));
+    await tester.tap(find.text('Datenquellen und Bewertung'));
+    await tester.pumpAndSettle();
+    for (final t in [
+      'IHK Azubi-Stellenmarkt',
+      'ausbildung.de',
+      'Karriereseiten',
+    ]) {
+      await tester.scrollUntilVisible(
+        find.textContaining(t),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.textContaining(t), findsOneWidget);
+    }
+  });
 }

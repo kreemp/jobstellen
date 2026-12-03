@@ -96,5 +96,20 @@ try {
 }
 finally {
     Set-Location $root
-    if ($drive) { subst $drive /d | Out-Null }
+    if ($drive) {
+        subst $drive /d | Out-Null
+        # The build ran from the temporary drive, so .dart_tool (package
+        # config, native-assets hook caches) now points at a drive that no
+        # longer exists and a plain `flutter test` from the real folder would
+        # crash. Rebuild it from the real project path.
+        Write-Host '==> Restoring .dart_tool for the real project path' -ForegroundColor Cyan
+        try {
+            Remove-Item (Join-Path $root '.dart_tool') -Recurse -Force -ErrorAction Stop
+            flutter pub get | Out-Null
+            if ($LASTEXITCODE -ne 0) { Write-Warning 'flutter pub get failed; run it manually.' }
+        }
+        catch {
+            Write-Warning "Could not restore .dart_tool: $($_.Exception.Message). Run 'flutter clean; flutter pub get' manually."
+        }
+    }
 }

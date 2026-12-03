@@ -165,4 +165,70 @@ void main() {
     );
     expect(OsmPlace.fromJson(p.toJson()).categoryKey, 'craft:bakery');
   });
+
+  Map<String, dynamic> oldVacancyJson() => {
+    'refId': 'ba-1',
+    'source': 'ba',
+    'type': 'ausbildung',
+    'title': 'Bäcker/in',
+    'companyName': 'Muster',
+    'url': 'https://x.de/1',
+  };
+
+  test('old Vacancy json without links parses', () {
+    final v = Vacancy.fromJson(oldVacancyJson());
+    expect(v.links, isEmpty);
+    expect(v.source, SourceKind.ba);
+  });
+
+  test('VacancyLink roundtrip and Vacancy.links roundtrip', () {
+    const l = VacancyLink(source: SourceKind.ihk, url: 'https://ihk.de/1');
+    expect(VacancyLink.fromJson(l.toJson()), l);
+    final v = Vacancy.fromJson(oldVacancyJson()).copyWith(links: [l]);
+    final r = Vacancy.fromJson(
+      jsonDecode(jsonEncode(v.toJson())) as Map<String, dynamic>,
+    );
+    expect(r.links, [l]);
+  });
+
+  test('unknown source names do not crash parsing', () {
+    final v = Vacancy.fromJson({
+      ...oldVacancyJson(),
+      'source': 'futuresource',
+      'links': [
+        {'source': 'futuresource', 'url': 'https://f.de'},
+        {'source': 'ihk', 'url': 'https://ihk.de/1'},
+      ],
+    });
+    expect(v.source, SourceKind.careers);
+    expect(v.links, [
+      const VacancyLink(source: SourceKind.ihk, url: 'https://ihk.de/1'),
+    ]);
+    final c = Company.fromJson({
+      'id': 'c',
+      'name': 'C',
+      'sources': ['osm', 'futuresource'],
+      'vacancies': [oldVacancyJson()],
+    });
+    expect(c.sources, {SourceKind.osm});
+  });
+
+  test('SearchQuery json without sources → all; sources roundtrip', () {
+    final j = {
+      'keyword': null,
+      'professionId': null,
+      'city': {'name': 'Hamburg', 'lat': 53.5, 'lon': 10.0},
+      'radiusKm': 25,
+      'types': 'both',
+      'includeInitiative': true,
+    };
+    expect(SearchQuery.fromJson(j).sources, SourceKind.values.toSet());
+    expect(kAllSources, SourceKind.values.toSet());
+    final q = SearchQuery.fromJson({
+      ...j,
+      'sources': ['ba', 'careers', 'futuresource'],
+    });
+    expect(q.sources, {SourceKind.ba, SourceKind.careers});
+    expect(SearchQuery.fromJson(q.toJson()).sources, q.sources);
+  });
 }
