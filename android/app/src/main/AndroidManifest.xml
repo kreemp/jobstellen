@@ -6,6 +6,10 @@
         android:label="Jobstellen"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+        <!-- QR transfer: Play Services fetches the barcode model at install. -->
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="barcode" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

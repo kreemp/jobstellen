@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -13,6 +14,7 @@ import 'package:jobstellen/features/company/links.dart';
 import 'package:jobstellen/features/favorites/favorites_repository.dart';
 import 'package:jobstellen/features/settings/about_screen.dart';
 import 'package:jobstellen/features/settings/settings_screen.dart';
+import 'package:jobstellen/features/sync/sync_screen.dart';
 import 'package:jobstellen/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -69,6 +71,10 @@ Future<void> _pump(
       GoRoute(
         path: AppRoutes.about,
         builder: (context, state) => const AboutScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.sync,
+        builder: (context, state) => const SyncScreen(),
       ),
     ],
   );
@@ -352,7 +358,13 @@ void main() {
 
     testWidgets('last vacancy source cannot be disabled', (tester) async {
       await _pump(tester);
-      for (final k in [SourceKind.ba, SourceKind.arbeitnow, SourceKind.ihk]) {
+      for (final k in [
+        SourceKind.ba,
+        SourceKind.arbeitnow,
+        SourceKind.ihk,
+        SourceKind.azubi,
+        SourceKind.azubiyo,
+      ]) {
         await tapSource(tester, k);
       }
       expect(enabled(tester).contains(SourceKind.ausbildungde), isTrue);
@@ -370,11 +382,46 @@ void main() {
     });
   });
 
+  testWidgets('transfer screen: phone scans, PC pastes the code', (
+    tester,
+  ) async {
+    await _pump(tester);
+    await tester.tap(find.byKey(const Key('settings.sync')));
+    await tester.pumpAndSettle();
+    expect(find.text('Перенос данных'), findsOneWidget);
+    expect(find.byKey(const Key('sync.show')), findsOneWidget);
+    expect(find.byKey(const Key('sync.scan')), findsOneWidget);
+    expect(find.byKey(const Key('sync.paste')), findsNothing);
+
+    GoRouter.of(tester.element(find.byType(SyncScreen))).pop();
+    await tester.pumpAndSettle();
+    debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+    try {
+      await tester.tap(find.byKey(const Key('settings.sync')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('sync.scan')), findsNothing);
+      await tester.tap(find.byKey(const Key('sync.paste')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('sync.pasteField')), 'hello');
+      await tester.tap(find.byKey(const Key('sync.connect')));
+      await tester.pumpAndSettle();
+      expect(find.text('Это не код переноса Jobstellen.'), findsOneWidget);
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
+
   testWidgets('about page lists new sources (ru, de)', (tester) async {
     await _pump(tester);
     await tester.tap(find.text('Источники данных и как считается рейтинг'));
     await tester.pumpAndSettle();
-    for (final t in ['IHK Azubi-Stellenmarkt', 'ausbildung.de', 'Карьерные']) {
+    for (final t in [
+      'IHK Azubi-Stellenmarkt',
+      'ausbildung.de',
+      'azubi.de',
+      'AZUBIYO',
+      'Карьерные',
+    ]) {
       await tester.scrollUntilVisible(
         find.textContaining(t),
         200,

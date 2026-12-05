@@ -1021,7 +1021,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'OpenStreetMap — companies without vacancies: addresses and contacts.';
 
   @override
-  String get aboutSrcPhoton => 'Photon — city suggestions and coordinates.';
+  String get aboutSrcPhoton =>
+      'Photon — city suggestions and coordinates. If Photon does not answer: Open-Meteo (place names) and Nominatim/OpenStreetMap (postcodes and “My location”).';
 
   @override
   String get aboutSrcWikidata =>
@@ -1363,4 +1364,171 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get aboutSrcTransit =>
       'Transitous — public transport travel times; only the start and end coordinates are sent.';
+
+  @override
+  String get sourceAzubi => 'azubi.de';
+
+  @override
+  String get sourceAzubiyo => 'AZUBIYO';
+
+  @override
+  String get sourceFailedAzubi =>
+      'Vacancies from azubi.de are unavailable right now.';
+
+  @override
+  String get sourceFailedAzubiyo =>
+      'Vacancies from AZUBIYO are unavailable right now.';
+
+  @override
+  String get openVacancyAzubi => 'On azubi.de';
+
+  @override
+  String get openVacancyAzubiyo => 'On AZUBIYO';
+
+  @override
+  String get aboutSrcAzubi =>
+      'azubi.de — more Ausbildung, dual study and internship vacancies (read from the website’s pages).';
+
+  @override
+  String get aboutSrcAzubiyo =>
+      'AZUBIYO — more Ausbildung and dual study vacancies (read from the website’s pages).';
+
+  @override
+  String get syncTitle => 'Transfer data';
+
+  @override
+  String get syncSettingsHint => 'Between phone and PC via QR code, no server';
+
+  @override
+  String get syncIntro =>
+      'Favorites with their status and notes, saved searches, hidden companies, letter drafts and your sender details go straight from device to device over Wi‑Fi, encrypted. The data of both devices is merged; nothing is deleted.';
+
+  @override
+  String get syncShowCode => 'Show QR code';
+
+  @override
+  String get syncShowCodeHint => 'Scan it with the other device';
+
+  @override
+  String get syncScan => 'Scan QR code';
+
+  @override
+  String get syncScanHint => 'The code shown on the other device';
+
+  @override
+  String get syncPaste => 'Paste code';
+
+  @override
+  String get syncPasteHint => 'Copied on the other device (no QR scanner here)';
+
+  @override
+  String get syncPasteHelp =>
+      'Open the QR code on the other device, tap “Copy code” and paste the text here.';
+
+  @override
+  String get syncPasteLabel => 'Code (jobstellen-sync:…)';
+
+  @override
+  String get syncPasteInvalid => 'This is not a Jobstellen transfer code.';
+
+  @override
+  String get syncConnect => 'Connect';
+
+  @override
+  String get syncSameWifi =>
+      'Both devices must be on the same Wi‑Fi. Guest networks often keep devices from seeing each other.';
+
+  @override
+  String get syncHostHint =>
+      'Open “Transfer data” on the other device and scan this code. It works only once.';
+
+  @override
+  String get syncWaiting => 'Waiting for the other device…';
+
+  @override
+  String get syncCopyCode => 'Copy code';
+
+  @override
+  String get syncCodeCopied => 'Code copied';
+
+  @override
+  String get syncFirewallHint =>
+      'Windows lets the phone reach the PC only on a private network. If the network is marked “Public”, open Settings → Network & internet → your connection (Ethernet or Wi‑Fi) → Network profile type → “Private network”. If Windows asks about network access, allow it.';
+
+  @override
+  String get syncScanAim => 'Point the camera at the other device’s QR code.';
+
+  @override
+  String get syncCameraDenied =>
+      'No camera access. Allow it in the phone settings.';
+
+  @override
+  String get syncCameraFailed => 'The camera did not start.';
+
+  @override
+  String get syncWorking => 'Exchanging data…';
+
+  @override
+  String get syncDone => 'Done';
+
+  @override
+  String get syncReceived => 'Added or updated on this device:';
+
+  @override
+  String get syncNothingNew =>
+      'Nothing new for this device — the data already matched.';
+
+  @override
+  String get syncBothHint => 'The other device received your data too.';
+
+  @override
+  String syncStatFavorites(int count) {
+    return 'Favorites: $count';
+  }
+
+  @override
+  String syncStatSearches(int count) {
+    return 'Saved searches: $count';
+  }
+
+  @override
+  String syncStatHidden(int count) {
+    return 'Hidden companies: $count';
+  }
+
+  @override
+  String syncStatLetters(int count) {
+    return 'Letter drafts: $count';
+  }
+
+  @override
+  String get syncStatSender => 'Sender details filled in';
+
+  @override
+  String get syncClose => 'Close';
+
+  @override
+  String get syncTryAgain => 'Try again';
+
+  @override
+  String get syncNoNetwork => 'No local network connection. Connect to Wi‑Fi.';
+
+  @override
+  String get syncFailedUnreachable =>
+      'Could not reach the other device. Check that both are on the same network and the QR code is still open there. If a Windows PC shows the code, its network must be “Private” (Settings → Network & internet). Or the other way round: show the code on the phone, tap “Copy code” and paste it on the PC.';
+
+  @override
+  String get syncFailedRejected =>
+      'The code is no longer valid. Open the QR code again.';
+
+  @override
+  String get syncFailedIncompatible =>
+      'The devices run different Jobstellen versions. Update the app on both.';
+
+  @override
+  String get syncFailedBroken => 'The connection broke off. Please try again.';
+
+  @override
+  String get syncFailedTimeout =>
+      'Timed out — the other device did not connect.';
 }

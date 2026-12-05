@@ -151,6 +151,8 @@ String sourceLabel(AppLocalizations l, SourceKind s) => switch (s) {
   SourceKind.ihk => l.sourceIhk,
   SourceKind.ausbildungde => l.sourceAusbildungde,
   SourceKind.careers => l.sourceCareers,
+  SourceKind.azubi => l.sourceAzubi,
+  SourceKind.azubiyo => l.sourceAzubiyo,
 };
 
 /// Banner text when a source failed during a search.
@@ -161,6 +163,8 @@ String sourceFailedLabel(AppLocalizations l, SourceKind s) => switch (s) {
   SourceKind.ihk => l.sourceFailedIhk,
   SourceKind.ausbildungde => l.sourceFailedAusbildungde,
   SourceKind.careers => l.sourceFailedCareers,
+  SourceKind.azubi => l.sourceFailedAzubi,
+  SourceKind.azubiyo => l.sourceFailedAzubiyo,
 };
 
 /// "Ausbildung + Duales Studium"; "All types" when every type is chosen.

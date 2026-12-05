@@ -1936,7 +1936,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutSrcPhoton.
   ///
   /// In ru, this message translates to:
-  /// **'Photon — подсказки городов и координаты.'**
+  /// **'Photon — подсказки городов и координаты. Если Photon не отвечает: Open-Meteo (названия городов) и Nominatim/OpenStreetMap (почтовые индексы и «моё местоположение»).'**
   String get aboutSrcPhoton;
 
   /// No description provided for @aboutSrcWikidata.
@@ -2478,6 +2478,294 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Transitous — время в пути на общественном транспорте; передаются только координаты начала и конца поездки.'**
   String get aboutSrcTransit;
+
+  /// No description provided for @sourceAzubi.
+  ///
+  /// In ru, this message translates to:
+  /// **'azubi.de'**
+  String get sourceAzubi;
+
+  /// No description provided for @sourceAzubiyo.
+  ///
+  /// In ru, this message translates to:
+  /// **'AZUBIYO'**
+  String get sourceAzubiyo;
+
+  /// No description provided for @sourceFailedAzubi.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вакансии azubi.de сейчас недоступны.'**
+  String get sourceFailedAzubi;
+
+  /// No description provided for @sourceFailedAzubiyo.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вакансии AZUBIYO сейчас недоступны.'**
+  String get sourceFailedAzubiyo;
+
+  /// No description provided for @openVacancyAzubi.
+  ///
+  /// In ru, this message translates to:
+  /// **'На azubi.de'**
+  String get openVacancyAzubi;
+
+  /// No description provided for @openVacancyAzubiyo.
+  ///
+  /// In ru, this message translates to:
+  /// **'На AZUBIYO'**
+  String get openVacancyAzubiyo;
+
+  /// No description provided for @aboutSrcAzubi.
+  ///
+  /// In ru, this message translates to:
+  /// **'azubi.de — дополнительные вакансии Ausbildung, Duales Studium и Praktikum (читаются со страниц сайта).'**
+  String get aboutSrcAzubi;
+
+  /// No description provided for @aboutSrcAzubiyo.
+  ///
+  /// In ru, this message translates to:
+  /// **'AZUBIYO — дополнительные вакансии Ausbildung и Duales Studium (читаются со страниц сайта).'**
+  String get aboutSrcAzubiyo;
+
+  /// No description provided for @syncTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Перенос данных'**
+  String get syncTitle;
+
+  /// No description provided for @syncSettingsHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Между телефоном и ПК по QR-коду, без сервера'**
+  String get syncSettingsHint;
+
+  /// No description provided for @syncIntro.
+  ///
+  /// In ru, this message translates to:
+  /// **'Избранное со статусами и заметками, сохранённые поиски, скрытые компании, черновики писем и ваши данные для писем передаются напрямую между устройствами по Wi‑Fi, зашифрованными. Данные обоих устройств объединяются, ничего не удаляется.'**
+  String get syncIntro;
+
+  /// No description provided for @syncShowCode.
+  ///
+  /// In ru, this message translates to:
+  /// **'Показать QR-код'**
+  String get syncShowCode;
+
+  /// No description provided for @syncShowCodeHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отсканируйте его другим устройством'**
+  String get syncShowCodeHint;
+
+  /// No description provided for @syncScan.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сканировать QR-код'**
+  String get syncScan;
+
+  /// No description provided for @syncScanHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Код, открытый на другом устройстве'**
+  String get syncScanHint;
+
+  /// No description provided for @syncPaste.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вставить код'**
+  String get syncPaste;
+
+  /// No description provided for @syncPasteHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Скопированный на другом устройстве (здесь нет камеры для QR)'**
+  String get syncPasteHint;
+
+  /// No description provided for @syncPasteHelp.
+  ///
+  /// In ru, this message translates to:
+  /// **'Откройте QR-код на другом устройстве, нажмите «Копировать код» и передайте текст сюда.'**
+  String get syncPasteHelp;
+
+  /// No description provided for @syncPasteLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Код (jobstellen-sync:…)'**
+  String get syncPasteLabel;
+
+  /// No description provided for @syncPasteInvalid.
+  ///
+  /// In ru, this message translates to:
+  /// **'Это не код переноса Jobstellen.'**
+  String get syncPasteInvalid;
+
+  /// No description provided for @syncConnect.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подключиться'**
+  String get syncConnect;
+
+  /// No description provided for @syncSameWifi.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оба устройства должны быть в одной сети Wi‑Fi. Гостевые сети часто не дают устройствам видеть друг друга.'**
+  String get syncSameWifi;
+
+  /// No description provided for @syncHostHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Откройте «Перенос данных» на другом устройстве и отсканируйте этот код. Код одноразовый.'**
+  String get syncHostHint;
+
+  /// No description provided for @syncWaiting.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ждём другое устройство…'**
+  String get syncWaiting;
+
+  /// No description provided for @syncCopyCode.
+  ///
+  /// In ru, this message translates to:
+  /// **'Копировать код'**
+  String get syncCopyCode;
+
+  /// No description provided for @syncCodeCopied.
+  ///
+  /// In ru, this message translates to:
+  /// **'Код скопирован'**
+  String get syncCodeCopied;
+
+  /// No description provided for @syncFirewallHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Windows пускает телефон к ПК только в частной сети. Если сеть отмечена как «Общедоступная», откройте Параметры → Сеть и Интернет → ваше подключение (Ethernet или Wi‑Fi) → Тип сетевого профиля → «Частная сеть». Если Windows спросит про доступ к сети, разрешите его.'**
+  String get syncFirewallHint;
+
+  /// No description provided for @syncScanAim.
+  ///
+  /// In ru, this message translates to:
+  /// **'Наведите камеру на QR-код другого устройства.'**
+  String get syncScanAim;
+
+  /// No description provided for @syncCameraDenied.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет доступа к камере. Разрешите его в настройках телефона.'**
+  String get syncCameraDenied;
+
+  /// No description provided for @syncCameraFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Камера не запустилась.'**
+  String get syncCameraFailed;
+
+  /// No description provided for @syncWorking.
+  ///
+  /// In ru, this message translates to:
+  /// **'Обмен данными…'**
+  String get syncWorking;
+
+  /// No description provided for @syncDone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Готово'**
+  String get syncDone;
+
+  /// No description provided for @syncReceived.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавлено или обновлено на этом устройстве:'**
+  String get syncReceived;
+
+  /// No description provided for @syncNothingNew.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нового для этого устройства не было — данные уже совпадали.'**
+  String get syncNothingNew;
+
+  /// No description provided for @syncBothHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Другое устройство тоже получило ваши данные.'**
+  String get syncBothHint;
+
+  /// No description provided for @syncStatFavorites.
+  ///
+  /// In ru, this message translates to:
+  /// **'Избранное: {count}'**
+  String syncStatFavorites(int count);
+
+  /// No description provided for @syncStatSearches.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сохранённые поиски: {count}'**
+  String syncStatSearches(int count);
+
+  /// No description provided for @syncStatHidden.
+  ///
+  /// In ru, this message translates to:
+  /// **'Скрытые компании: {count}'**
+  String syncStatHidden(int count);
+
+  /// No description provided for @syncStatLetters.
+  ///
+  /// In ru, this message translates to:
+  /// **'Черновики писем: {count}'**
+  String syncStatLetters(int count);
+
+  /// No description provided for @syncStatSender.
+  ///
+  /// In ru, this message translates to:
+  /// **'Данные для писем дополнены'**
+  String get syncStatSender;
+
+  /// No description provided for @syncClose.
+  ///
+  /// In ru, this message translates to:
+  /// **'Закрыть'**
+  String get syncClose;
+
+  /// No description provided for @syncTryAgain.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ещё раз'**
+  String get syncTryAgain;
+
+  /// No description provided for @syncNoNetwork.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет подключения к локальной сети. Подключитесь к Wi‑Fi.'**
+  String get syncNoNetwork;
+
+  /// No description provided for @syncFailedUnreachable.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось связаться с другим устройством. Проверьте, что оба в одной сети и QR-код на нём ещё открыт. Если код показывает ПК с Windows, сеть на нём должна быть «Частной» (Параметры → Сеть и Интернет). Или наоборот: покажите код на телефоне, нажмите «Копировать код» и вставьте его на ПК.'**
+  String get syncFailedUnreachable;
+
+  /// No description provided for @syncFailedRejected.
+  ///
+  /// In ru, this message translates to:
+  /// **'Код устарел. Откройте QR-код заново.'**
+  String get syncFailedRejected;
+
+  /// No description provided for @syncFailedIncompatible.
+  ///
+  /// In ru, this message translates to:
+  /// **'На устройствах разные версии Jobstellen. Обновите приложение на обоих.'**
+  String get syncFailedIncompatible;
+
+  /// No description provided for @syncFailedBroken.
+  ///
+  /// In ru, this message translates to:
+  /// **'Соединение прервалось. Попробуйте ещё раз.'**
+  String get syncFailedBroken;
+
+  /// No description provided for @syncFailedTimeout.
+  ///
+  /// In ru, this message translates to:
+  /// **'Время ожидания истекло — второе устройство не подключилось.'**
+  String get syncFailedTimeout;
 }
 
 class _AppLocalizationsDelegate

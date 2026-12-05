@@ -1024,7 +1024,8 @@ class AppLocalizationsRu extends AppLocalizations {
       'OpenStreetMap — компании без вакансий: адреса и контакты.';
 
   @override
-  String get aboutSrcPhoton => 'Photon — подсказки городов и координаты.';
+  String get aboutSrcPhoton =>
+      'Photon — подсказки городов и координаты. Если Photon не отвечает: Open-Meteo (названия городов) и Nominatim/OpenStreetMap (почтовые индексы и «моё местоположение»).';
 
   @override
   String get aboutSrcWikidata =>
@@ -1362,4 +1363,170 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get aboutSrcTransit =>
       'Transitous — время в пути на общественном транспорте; передаются только координаты начала и конца поездки.';
+
+  @override
+  String get sourceAzubi => 'azubi.de';
+
+  @override
+  String get sourceAzubiyo => 'AZUBIYO';
+
+  @override
+  String get sourceFailedAzubi => 'Вакансии azubi.de сейчас недоступны.';
+
+  @override
+  String get sourceFailedAzubiyo => 'Вакансии AZUBIYO сейчас недоступны.';
+
+  @override
+  String get openVacancyAzubi => 'На azubi.de';
+
+  @override
+  String get openVacancyAzubiyo => 'На AZUBIYO';
+
+  @override
+  String get aboutSrcAzubi =>
+      'azubi.de — дополнительные вакансии Ausbildung, Duales Studium и Praktikum (читаются со страниц сайта).';
+
+  @override
+  String get aboutSrcAzubiyo =>
+      'AZUBIYO — дополнительные вакансии Ausbildung и Duales Studium (читаются со страниц сайта).';
+
+  @override
+  String get syncTitle => 'Перенос данных';
+
+  @override
+  String get syncSettingsHint => 'Между телефоном и ПК по QR-коду, без сервера';
+
+  @override
+  String get syncIntro =>
+      'Избранное со статусами и заметками, сохранённые поиски, скрытые компании, черновики писем и ваши данные для писем передаются напрямую между устройствами по Wi‑Fi, зашифрованными. Данные обоих устройств объединяются, ничего не удаляется.';
+
+  @override
+  String get syncShowCode => 'Показать QR-код';
+
+  @override
+  String get syncShowCodeHint => 'Отсканируйте его другим устройством';
+
+  @override
+  String get syncScan => 'Сканировать QR-код';
+
+  @override
+  String get syncScanHint => 'Код, открытый на другом устройстве';
+
+  @override
+  String get syncPaste => 'Вставить код';
+
+  @override
+  String get syncPasteHint =>
+      'Скопированный на другом устройстве (здесь нет камеры для QR)';
+
+  @override
+  String get syncPasteHelp =>
+      'Откройте QR-код на другом устройстве, нажмите «Копировать код» и передайте текст сюда.';
+
+  @override
+  String get syncPasteLabel => 'Код (jobstellen-sync:…)';
+
+  @override
+  String get syncPasteInvalid => 'Это не код переноса Jobstellen.';
+
+  @override
+  String get syncConnect => 'Подключиться';
+
+  @override
+  String get syncSameWifi =>
+      'Оба устройства должны быть в одной сети Wi‑Fi. Гостевые сети часто не дают устройствам видеть друг друга.';
+
+  @override
+  String get syncHostHint =>
+      'Откройте «Перенос данных» на другом устройстве и отсканируйте этот код. Код одноразовый.';
+
+  @override
+  String get syncWaiting => 'Ждём другое устройство…';
+
+  @override
+  String get syncCopyCode => 'Копировать код';
+
+  @override
+  String get syncCodeCopied => 'Код скопирован';
+
+  @override
+  String get syncFirewallHint =>
+      'Windows пускает телефон к ПК только в частной сети. Если сеть отмечена как «Общедоступная», откройте Параметры → Сеть и Интернет → ваше подключение (Ethernet или Wi‑Fi) → Тип сетевого профиля → «Частная сеть». Если Windows спросит про доступ к сети, разрешите его.';
+
+  @override
+  String get syncScanAim => 'Наведите камеру на QR-код другого устройства.';
+
+  @override
+  String get syncCameraDenied =>
+      'Нет доступа к камере. Разрешите его в настройках телефона.';
+
+  @override
+  String get syncCameraFailed => 'Камера не запустилась.';
+
+  @override
+  String get syncWorking => 'Обмен данными…';
+
+  @override
+  String get syncDone => 'Готово';
+
+  @override
+  String get syncReceived => 'Добавлено или обновлено на этом устройстве:';
+
+  @override
+  String get syncNothingNew =>
+      'Нового для этого устройства не было — данные уже совпадали.';
+
+  @override
+  String get syncBothHint => 'Другое устройство тоже получило ваши данные.';
+
+  @override
+  String syncStatFavorites(int count) {
+    return 'Избранное: $count';
+  }
+
+  @override
+  String syncStatSearches(int count) {
+    return 'Сохранённые поиски: $count';
+  }
+
+  @override
+  String syncStatHidden(int count) {
+    return 'Скрытые компании: $count';
+  }
+
+  @override
+  String syncStatLetters(int count) {
+    return 'Черновики писем: $count';
+  }
+
+  @override
+  String get syncStatSender => 'Данные для писем дополнены';
+
+  @override
+  String get syncClose => 'Закрыть';
+
+  @override
+  String get syncTryAgain => 'Ещё раз';
+
+  @override
+  String get syncNoNetwork =>
+      'Нет подключения к локальной сети. Подключитесь к Wi‑Fi.';
+
+  @override
+  String get syncFailedUnreachable =>
+      'Не удалось связаться с другим устройством. Проверьте, что оба в одной сети и QR-код на нём ещё открыт. Если код показывает ПК с Windows, сеть на нём должна быть «Частной» (Параметры → Сеть и Интернет). Или наоборот: покажите код на телефоне, нажмите «Копировать код» и вставьте его на ПК.';
+
+  @override
+  String get syncFailedRejected => 'Код устарел. Откройте QR-код заново.';
+
+  @override
+  String get syncFailedIncompatible =>
+      'На устройствах разные версии Jobstellen. Обновите приложение на обоих.';
+
+  @override
+  String get syncFailedBroken => 'Соединение прервалось. Попробуйте ещё раз.';
+
+  @override
+  String get syncFailedTimeout =>
+      'Время ожидания истекло — второе устройство не подключилось.';
 }

@@ -182,9 +182,29 @@ void main() {
           'settings.enabledSources': ['ba', 'futuresource', 'careers'],
         },
       );
+      // Written by v1.3: the sources added since then are on.
       expect(withUnknown.read(settingsProvider).enabledSources, {
         SourceKind.ba,
         SourceKind.careers,
+        SourceKind.azubi,
+        SourceKind.azubiyo,
+      });
+    });
+
+    test('a source switched off stays off; a newer source starts on', () async {
+      final c = await makeContainer(
+        initial: {
+          'settings.enabledSources': ['ba', 'osm'],
+          'settings.knownSources': [
+            for (final k in SourceKind.values)
+              if (k != SourceKind.azubiyo) k.name,
+          ],
+        },
+      );
+      expect(c.read(settingsProvider).enabledSources, {
+        SourceKind.ba,
+        SourceKind.osm,
+        SourceKind.azubiyo,
       });
     });
 
@@ -192,6 +212,7 @@ void main() {
       final c = await makeContainer(
         initial: {
           'settings.enabledSources': ['ba', 'osm'],
+          'settings.knownSources': [for (final k in SourceKind.values) k.name],
         },
       );
       final n = c.read(settingsProvider.notifier);

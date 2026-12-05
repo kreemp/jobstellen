@@ -506,7 +506,7 @@
   "aboutSrcBa": "Bundesagentur für Arbeit — основные вакансии Ausbildung и Praktikum.",
   "aboutSrcArbeitnow": "Arbeitnow — дополнительные вакансии.",
   "aboutSrcOsm": "OpenStreetMap — компании без вакансий: адреса и контакты.",
-  "aboutSrcPhoton": "Photon — подсказки городов и координаты.",
+  "aboutSrcPhoton": "Photon — подсказки городов и координаты. Если Photon не отвечает: Open-Meteo (названия городов) и Nominatim/OpenStreetMap (почтовые индексы и «моё местоположение»).",
   "aboutSrcWikidata": "Wikidata и Wikipedia — чем занимается компания.",
   "aboutSrcWebsite": "Сайты компаний — контакты из разделов Impressum и Kontakt.",
   "aboutSrcIhk": "IHK Azubi-Stellenmarkt — вакансии Ausbildung и Praktikum от торгово-промышленных палат (читаются со страниц сайта).",
@@ -714,5 +714,81 @@
   },
   "commuteArrival": "Прибытие к 8:00 в ближайший будний день · Transitous",
   "commuteOpenRoute": "Маршрут на карте",
-  "aboutSrcTransit": "Transitous — время в пути на общественном транспорте; передаются только координаты начала и конца поездки."
+  "aboutSrcTransit": "Transitous — время в пути на общественном транспорте; передаются только координаты начала и конца поездки.",
+  "sourceAzubi": "azubi.de",
+  "sourceAzubiyo": "AZUBIYO",
+  "sourceFailedAzubi": "Вакансии azubi.de сейчас недоступны.",
+  "sourceFailedAzubiyo": "Вакансии AZUBIYO сейчас недоступны.",
+  "openVacancyAzubi": "На azubi.de",
+  "openVacancyAzubiyo": "На AZUBIYO",
+  "aboutSrcAzubi": "azubi.de — дополнительные вакансии Ausbildung, Duales Studium и Praktikum (читаются со страниц сайта).",
+  "aboutSrcAzubiyo": "AZUBIYO — дополнительные вакансии Ausbildung и Duales Studium (читаются со страниц сайта).",
+  "syncTitle": "Перенос данных",
+  "syncSettingsHint": "Между телефоном и ПК по QR-коду, без сервера",
+  "syncIntro": "Избранное со статусами и заметками, сохранённые поиски, скрытые компании, черновики писем и ваши данные для писем передаются напрямую между устройствами по Wi‑Fi, зашифрованными. Данные обоих устройств объединяются, ничего не удаляется.",
+  "syncShowCode": "Показать QR-код",
+  "syncShowCodeHint": "Отсканируйте его другим устройством",
+  "syncScan": "Сканировать QR-код",
+  "syncScanHint": "Код, открытый на другом устройстве",
+  "syncPaste": "Вставить код",
+  "syncPasteHint": "Скопированный на другом устройстве (здесь нет камеры для QR)",
+  "syncPasteHelp": "Откройте QR-код на другом устройстве, нажмите «Копировать код» и передайте текст сюда.",
+  "syncPasteLabel": "Код (jobstellen-sync:…)",
+  "syncPasteInvalid": "Это не код переноса Jobstellen.",
+  "syncConnect": "Подключиться",
+  "syncSameWifi": "Оба устройства должны быть в одной сети Wi‑Fi. Гостевые сети часто не дают устройствам видеть друг друга.",
+  "syncHostHint": "Откройте «Перенос данных» на другом устройстве и отсканируйте этот код. Код одноразовый.",
+  "syncWaiting": "Ждём другое устройство…",
+  "syncCopyCode": "Копировать код",
+  "syncCodeCopied": "Код скопирован",
+  "syncFirewallHint": "Windows пускает телефон к ПК только в частной сети. Если сеть отмечена как «Общедоступная», откройте Параметры → Сеть и Интернет → ваше подключение (Ethernet или Wi‑Fi) → Тип сетевого профиля → «Частная сеть». Если Windows спросит про доступ к сети, разрешите его.",
+  "syncScanAim": "Наведите камеру на QR-код другого устройства.",
+  "syncCameraDenied": "Нет доступа к камере. Разрешите его в настройках телефона.",
+  "syncCameraFailed": "Камера не запустилась.",
+  "syncWorking": "Обмен данными…",
+  "syncDone": "Готово",
+  "syncReceived": "Добавлено или обновлено на этом устройстве:",
+  "syncNothingNew": "Нового для этого устройства не было — данные уже совпадали.",
+  "syncBothHint": "Другое устройство тоже получило ваши данные.",
+  "syncStatFavorites": "Избранное: {count}",
+  "@syncStatFavorites": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncStatSearches": "Сохранённые поиски: {count}",
+  "@syncStatSearches": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncStatHidden": "Скрытые компании: {count}",
+  "@syncStatHidden": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncStatLetters": "Черновики писем: {count}",
+  "@syncStatLetters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncStatSender": "Данные для писем дополнены",
+  "syncClose": "Закрыть",
+  "syncTryAgain": "Ещё раз",
+  "syncNoNetwork": "Нет подключения к локальной сети. Подключитесь к Wi‑Fi.",
+  "syncFailedUnreachable": "Не удалось связаться с другим устройством. Проверьте, что оба в одной сети и QR-код на нём ещё открыт. Если код показывает ПК с Windows, сеть на нём должна быть «Частной» (Параметры → Сеть и Интернет). Или наоборот: покажите код на телефоне, нажмите «Копировать код» и вставьте его на ПК.",
+  "syncFailedRejected": "Код устарел. Откройте QR-код заново.",
+  "syncFailedIncompatible": "На устройствах разные версии Jobstellen. Обновите приложение на обоих.",
+  "syncFailedBroken": "Соединение прервалось. Попробуйте ещё раз.",
+  "syncFailedTimeout": "Время ожидания истекло — второе устройство не подключилось."
 }

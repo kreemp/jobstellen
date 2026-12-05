@@ -1035,7 +1035,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'OpenStreetMap — Firmen ohne Stellen: Adressen und Kontakte.';
 
   @override
-  String get aboutSrcPhoton => 'Photon — Ortsvorschläge und Koordinaten.';
+  String get aboutSrcPhoton =>
+      'Photon — Ortsvorschläge und Koordinaten. Antwortet Photon nicht: Open-Meteo (Ortsnamen) und Nominatim/OpenStreetMap (Postleitzahlen und „Mein Standort“).';
 
   @override
   String get aboutSrcWikidata =>
@@ -1373,4 +1374,178 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get aboutSrcTransit =>
       'Transitous — Fahrzeit mit öffentlichen Verkehrsmitteln; übermittelt werden nur Start- und Zielkoordinaten.';
+
+  @override
+  String get sourceAzubi => 'azubi.de';
+
+  @override
+  String get sourceAzubiyo => 'AZUBIYO';
+
+  @override
+  String get sourceFailedAzubi =>
+      'Stellen von azubi.de sind gerade nicht erreichbar.';
+
+  @override
+  String get sourceFailedAzubiyo =>
+      'Stellen von AZUBIYO sind gerade nicht erreichbar.';
+
+  @override
+  String get openVacancyAzubi => 'Auf azubi.de';
+
+  @override
+  String get openVacancyAzubiyo => 'Auf AZUBIYO';
+
+  @override
+  String get aboutSrcAzubi =>
+      'azubi.de — zusätzliche Stellen für Ausbildung, duales Studium und Praktikum (von den Seiten der Website gelesen).';
+
+  @override
+  String get aboutSrcAzubiyo =>
+      'AZUBIYO — zusätzliche Stellen für Ausbildung und duales Studium (von den Seiten der Website gelesen).';
+
+  @override
+  String get syncTitle => 'Daten übertragen';
+
+  @override
+  String get syncSettingsHint =>
+      'Zwischen Handy und PC per QR-Code, ohne Server';
+
+  @override
+  String get syncIntro =>
+      'Favoriten mit Status und Notizen, gespeicherte Suchen, ausgeblendete Firmen, Anschreiben-Entwürfe und deine Absenderdaten gehen verschlüsselt direkt per WLAN von Gerät zu Gerät. Die Daten beider Geräte werden zusammengeführt, nichts wird gelöscht.';
+
+  @override
+  String get syncShowCode => 'QR-Code anzeigen';
+
+  @override
+  String get syncShowCodeHint => 'Mit dem anderen Gerät scannen';
+
+  @override
+  String get syncScan => 'QR-Code scannen';
+
+  @override
+  String get syncScanHint =>
+      'Den Code, der auf dem anderen Gerät angezeigt wird';
+
+  @override
+  String get syncPaste => 'Code einfügen';
+
+  @override
+  String get syncPasteHint =>
+      'Auf dem anderen Gerät kopiert (hier gibt es keinen QR-Scanner)';
+
+  @override
+  String get syncPasteHelp =>
+      'Öffne den QR-Code auf dem anderen Gerät, tippe auf „Code kopieren“ und füge den Text hier ein.';
+
+  @override
+  String get syncPasteLabel => 'Code (jobstellen-sync:…)';
+
+  @override
+  String get syncPasteInvalid => 'Das ist kein Jobstellen-Übertragungscode.';
+
+  @override
+  String get syncConnect => 'Verbinden';
+
+  @override
+  String get syncSameWifi =>
+      'Beide Geräte müssen im selben WLAN sein. Gastnetze lassen Geräte oft nicht miteinander sprechen.';
+
+  @override
+  String get syncHostHint =>
+      'Öffne „Daten übertragen“ auf dem anderen Gerät und scanne diesen Code. Er gilt nur einmal.';
+
+  @override
+  String get syncWaiting => 'Warte auf das andere Gerät…';
+
+  @override
+  String get syncCopyCode => 'Code kopieren';
+
+  @override
+  String get syncCodeCopied => 'Code kopiert';
+
+  @override
+  String get syncFirewallHint =>
+      'Windows lässt das Handy nur in einem privaten Netzwerk zum PC durch. Ist das Netzwerk als „Öffentlich“ eingestuft: Einstellungen → Netzwerk und Internet → deine Verbindung (Ethernet oder WLAN) → Netzwerkprofiltyp → „Privates Netzwerk“. Fragt Windows nach dem Netzwerkzugriff, erlaube ihn.';
+
+  @override
+  String get syncScanAim =>
+      'Richte die Kamera auf den QR-Code des anderen Geräts.';
+
+  @override
+  String get syncCameraDenied =>
+      'Kein Zugriff auf die Kamera. Erlaube ihn in den Handy-Einstellungen.';
+
+  @override
+  String get syncCameraFailed => 'Die Kamera ließ sich nicht starten.';
+
+  @override
+  String get syncWorking => 'Daten werden ausgetauscht…';
+
+  @override
+  String get syncDone => 'Fertig';
+
+  @override
+  String get syncReceived => 'Auf diesem Gerät hinzugefügt oder aktualisiert:';
+
+  @override
+  String get syncNothingNew =>
+      'Für dieses Gerät gab es nichts Neues — die Daten waren schon gleich.';
+
+  @override
+  String get syncBothHint =>
+      'Das andere Gerät hat deine Daten ebenfalls erhalten.';
+
+  @override
+  String syncStatFavorites(int count) {
+    return 'Favoriten: $count';
+  }
+
+  @override
+  String syncStatSearches(int count) {
+    return 'Gespeicherte Suchen: $count';
+  }
+
+  @override
+  String syncStatHidden(int count) {
+    return 'Ausgeblendete Firmen: $count';
+  }
+
+  @override
+  String syncStatLetters(int count) {
+    return 'Anschreiben-Entwürfe: $count';
+  }
+
+  @override
+  String get syncStatSender => 'Absenderdaten ergänzt';
+
+  @override
+  String get syncClose => 'Schließen';
+
+  @override
+  String get syncTryAgain => 'Noch einmal';
+
+  @override
+  String get syncNoNetwork =>
+      'Keine Verbindung zum lokalen Netzwerk. Verbinde dich mit einem WLAN.';
+
+  @override
+  String get syncFailedUnreachable =>
+      'Das andere Gerät war nicht erreichbar. Prüfe, ob beide im selben Netzwerk sind und der QR-Code dort noch offen ist. Zeigt ein Windows-PC den Code, muss sein Netzwerk „Privat“ sein (Einstellungen → Netzwerk und Internet). Oder umgekehrt: Code auf dem Handy anzeigen, „Code kopieren“ und auf dem PC einfügen.';
+
+  @override
+  String get syncFailedRejected =>
+      'Der Code ist nicht mehr gültig. Öffne den QR-Code neu.';
+
+  @override
+  String get syncFailedIncompatible =>
+      'Auf den Geräten laufen verschiedene Jobstellen-Versionen. Aktualisiere die App auf beiden.';
+
+  @override
+  String get syncFailedBroken =>
+      'Die Verbindung ist abgebrochen. Versuche es noch einmal.';
+
+  @override
+  String get syncFailedTimeout =>
+      'Zeit abgelaufen — das andere Gerät hat sich nicht verbunden.';
 }

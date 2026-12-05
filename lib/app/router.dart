@@ -13,6 +13,7 @@ import 'package:jobstellen/features/search/search_screen.dart';
 import 'package:jobstellen/features/settings/about_screen.dart';
 import 'package:jobstellen/features/settings/settings_screen.dart';
 import 'package:jobstellen/features/hidden/hidden_screen.dart';
+import 'package:jobstellen/features/sync/sync_screen.dart';
 import 'package:jobstellen/l10n/app_localizations.dart';
 import 'package:jobstellen/l10n/labels.dart';
 import 'package:material_ui/material_ui.dart';
@@ -24,6 +25,7 @@ abstract final class AppRoutes {
   static const settings = '/settings';
   static const about = '/settings/about';
   static const hidden = '/settings/hidden';
+  static const sync = '/settings/sync';
   static String company(String id) => '/company/${Uri.encodeComponent(id)}';
 
   /// The company page opened from the Favorites tab (stays in that tab).
@@ -86,6 +88,11 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: AppRoutes.hidden,
                 pageBuilder: (context, state) =>
                     _page(context, state, const HiddenCompaniesScreen()),
+              ),
+              GoRoute(
+                path: AppRoutes.sync,
+                pageBuilder: (context, state) =>
+                    _page(context, state, const SyncScreen()),
               ),
             ],
           ),

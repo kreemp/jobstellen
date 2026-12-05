@@ -341,6 +341,8 @@ void main() {
           sharedPreferencesProvider.overrideWithValue(prefs),
           ihkClientProvider.overrideWith((ref) => ihk),
           ausbildungDeClientProvider.overrideWith((ref) => adde),
+          azubiClientProvider.overrideWith((ref) => null),
+          azubiyoClientProvider.overrideWith((ref) => null),
           careersFeedProvider.overrideWith((ref) => null),
           arbeitnowClientProvider.overrideWith((ref) => arbeitnow),
           overpassClientProvider.overrideWith((ref) => overpass),
@@ -391,6 +393,8 @@ void main() {
       // This service has no IHK / ausbildung.de client.
       SourceKind.ihk: SourceStatus.skipped,
       SourceKind.ausbildungde: SourceStatus.skipped,
+      SourceKind.azubi: SourceStatus.skipped,
+      SourceKind.azubiyo: SourceStatus.skipped,
       SourceKind.osm: SourceStatus.ok,
     });
     expect(out.totalBa, 3);

@@ -180,7 +180,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         kVacancySources.contains(s) &&
         !enabled.any((e) => e != s && kVacancySources.contains(e));
     final note = switch (s) {
-      SourceKind.ihk || SourceKind.ausbildungde => l.settingsSourceNoteScraped,
+      SourceKind.ihk ||
+      SourceKind.ausbildungde ||
+      SourceKind.azubi ||
+      SourceKind.azubiyo => l.settingsSourceNoteScraped,
       SourceKind.osm => l.settingsSourceOsmNote,
       SourceKind.careers => l.settingsSourceCareersNote,
       _ => null,
@@ -280,6 +283,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       SourceKind.arbeitnow,
                       SourceKind.ihk,
                       SourceKind.ausbildungde,
+                      SourceKind.azubi,
+                      SourceKind.azubiyo,
                       SourceKind.careers,
                       SourceKind.osm,
                     ])
@@ -319,6 +324,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       ),
                       trailing: const Icon(Icons.chevron_right_rounded),
                       onTap: () => context.push(AppRoutes.hidden),
+                    ),
+                    ListTile(
+                      key: const Key('settings.sync'),
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.sync_alt_rounded),
+                      title: Text(l.syncTitle),
+                      subtitle: Text(l.syncSettingsHint),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => context.push(AppRoutes.sync),
                     ),
                     ListTile(
                       contentPadding: EdgeInsets.zero,

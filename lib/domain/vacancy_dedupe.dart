@@ -6,6 +6,8 @@ const _priority = [
   SourceKind.ba,
   SourceKind.ihk,
   SourceKind.ausbildungde,
+  SourceKind.azubi,
+  SourceKind.azubiyo,
   SourceKind.careers,
   SourceKind.arbeitnow,
   SourceKind.osm,

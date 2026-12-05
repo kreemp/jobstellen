@@ -83,12 +83,37 @@ class OverpassClient {
     this._cache, {
     this._mirrors = defaultMirrors,
     this._delay = Future.delayed,
+    this._now = DateTime.now,
   });
 
   final Dio _dio;
   final CacheStore _cache;
   final List<String> _mirrors;
   final Future<void> Function(Duration) _delay;
+  final DateTime Function() _now;
+
+  /// How long a mirror that failed is tried only after the others.
+  static const mirrorPause = Duration(minutes: 10);
+
+  /// A server that does not accept the connection by then is down; the
+  /// search budget is better spent on the next mirror.
+  static const _connectTimeout = Duration(seconds: 4);
+
+  /// A request cancelled after this long counts as a hanging mirror.
+  static const _slowCancel = Duration(seconds: 8);
+
+  /// Mirror → until when it goes last.
+  final _pausedUntil = <String, DateTime>{};
+
+  /// The mirrors in order, those that failed recently last.
+  List<String> get _order {
+    final now = _now();
+    bool paused(String m) => _pausedUntil[m]?.isAfter(now) ?? false;
+    return [
+      ..._mirrors.where((m) => !paused(m)),
+      ..._mirrors.where(paused),
+    ];
+  }
 
   static const _ttl = Duration(hours: 24);
   // Overpass aborts server-side at 25 s, so wait a little longer than the
@@ -148,32 +173,44 @@ class OverpassClient {
     CancelToken? cancelToken,
   ) async {
     var failures = 0;
-    for (var i = 0; i < _mirrors.length; i++) {
+    final mirrors = _order;
+    for (var i = 0; i < mirrors.length; i++) {
       _throwIfCancelled(cancelToken);
+      final started = _now();
       try {
         final res = await globalLimiter.run(() {
           _throwIfCancelled(cancelToken);
           return _dio.post<String>(
-            _mirrors[i],
+            mirrors[i],
             data: 'data=${Uri.encodeQueryComponent(query)}',
             cancelToken: cancelToken,
             options: Options(
               contentType: Headers.formUrlEncodedContentType,
               responseType: ResponseType.plain,
               receiveTimeout: _receiveTimeout,
+              connectTimeout: _connectTimeout,
             ),
           );
         });
         final body = await _decode(res.data ?? '');
-        if (body is Map && _isUsable(body)) return body;
+        if (body is Map && _isUsable(body)) {
+          _pausedUntil.remove(mirrors[i]);
+          return body;
+        }
         // error page, remark or not Overpass JSON: try the next mirror
       } on FormatException {
         // undecodable body: same as above
       } on DioException catch (e) {
+        if (e.type == DioExceptionType.cancel &&
+            _now().difference(started) >= _slowCancel) {
+          // The search gave up waiting: this mirror hangs, ask it last.
+          _pausedUntil[mirrors[i]] = _now().add(mirrorPause);
+        }
         if (!_isTransient(e)) rethrow;
       }
       failures++;
-      if (i < _mirrors.length - 1) {
+      _pausedUntil[mirrors[i]] = _now().add(mirrorPause);
+      if (i < mirrors.length - 1) {
         final wait = _delay(Duration(seconds: 1 << (failures - 1)));
         await (cancelToken == null
             ? wait

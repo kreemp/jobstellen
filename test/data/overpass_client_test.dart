@@ -100,6 +100,31 @@ void main() {
     return Uri.decodeQueryComponent(body.substring(5));
   }
 
+  test('a mirror that failed goes last for a while', () async {
+    var now = DateTime(2026, 12, 5, 12);
+    final a = _FakeAdapter([
+      DioExceptionType.connectionTimeout, // m1 down
+      200, // m2
+      200, // second search: m2 first
+      200, // after the pause: m1 again
+    ]);
+    final client = OverpassClient(
+      Dio()..httpClientAdapter = a,
+      cache,
+      mirrors: _mirrors,
+      delay: (d) async => delays.add(d),
+      now: () => now,
+    );
+    await client.places(center: _hamburg, radiusKm: 5);
+    await cache.clear();
+    await client.places(center: _hamburg, radiusKm: 5);
+    expect(a.urls[2], _mirrors[1]);
+    await cache.clear();
+    now = now.add(OverpassClient.mirrorPause + const Duration(minutes: 1));
+    await client.places(center: _hamburg, radiusKm: 5);
+    expect(a.urls[3], _mirrors[0]);
+  });
+
   group('buildOverpassQuery', () {
     test('caps radius at 15 km', () async {
       final a = _FakeAdapter([200]);

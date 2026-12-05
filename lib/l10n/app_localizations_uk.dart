@@ -1023,7 +1023,8 @@ class AppLocalizationsUk extends AppLocalizations {
       'OpenStreetMap — компанії без вакансій: адреси та контакти.';
 
   @override
-  String get aboutSrcPhoton => 'Photon — підказки міст і координати.';
+  String get aboutSrcPhoton =>
+      'Photon — підказки міст і координати. Якщо Photon не відповідає: Open-Meteo (назви міст) і Nominatim/OpenStreetMap (поштові індекси та «моє місцезнаходження»).';
 
   @override
   String get aboutSrcWikidata =>
@@ -1363,4 +1364,170 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get aboutSrcTransit =>
       'Transitous — час у дорозі громадським транспортом; передаються лише координати початку й кінця поїздки.';
+
+  @override
+  String get sourceAzubi => 'azubi.de';
+
+  @override
+  String get sourceAzubiyo => 'AZUBIYO';
+
+  @override
+  String get sourceFailedAzubi => 'Вакансії azubi.de зараз недоступні.';
+
+  @override
+  String get sourceFailedAzubiyo => 'Вакансії AZUBIYO зараз недоступні.';
+
+  @override
+  String get openVacancyAzubi => 'На azubi.de';
+
+  @override
+  String get openVacancyAzubiyo => 'На AZUBIYO';
+
+  @override
+  String get aboutSrcAzubi =>
+      'azubi.de — додаткові вакансії Ausbildung, Duales Studium і Praktikum (читаються зі сторінок сайту).';
+
+  @override
+  String get aboutSrcAzubiyo =>
+      'AZUBIYO — додаткові вакансії Ausbildung і Duales Studium (читаються зі сторінок сайту).';
+
+  @override
+  String get syncTitle => 'Перенесення даних';
+
+  @override
+  String get syncSettingsHint => 'Між телефоном і ПК за QR-кодом, без сервера';
+
+  @override
+  String get syncIntro =>
+      'Обране зі статусами й нотатками, збережені пошуки, приховані компанії, чернетки листів і ваші дані для листів передаються напряму між пристроями через Wi‑Fi, зашифрованими. Дані обох пристроїв об’єднуються, нічого не видаляється.';
+
+  @override
+  String get syncShowCode => 'Показати QR-код';
+
+  @override
+  String get syncShowCodeHint => 'Відскануйте його іншим пристроєм';
+
+  @override
+  String get syncScan => 'Сканувати QR-код';
+
+  @override
+  String get syncScanHint => 'Код, відкритий на іншому пристрої';
+
+  @override
+  String get syncPaste => 'Вставити код';
+
+  @override
+  String get syncPasteHint =>
+      'Скопійований на іншому пристрої (тут немає камери для QR)';
+
+  @override
+  String get syncPasteHelp =>
+      'Відкрийте QR-код на іншому пристрої, натисніть «Копіювати код» і вставте текст сюди.';
+
+  @override
+  String get syncPasteLabel => 'Код (jobstellen-sync:…)';
+
+  @override
+  String get syncPasteInvalid => 'Це не код перенесення Jobstellen.';
+
+  @override
+  String get syncConnect => 'Підключитися';
+
+  @override
+  String get syncSameWifi =>
+      'Обидва пристрої мають бути в одній мережі Wi‑Fi. Гостьові мережі часто не дають пристроям бачити один одного.';
+
+  @override
+  String get syncHostHint =>
+      'Відкрийте «Перенесення даних» на іншому пристрої та відскануйте цей код. Код одноразовий.';
+
+  @override
+  String get syncWaiting => 'Чекаємо на інший пристрій…';
+
+  @override
+  String get syncCopyCode => 'Копіювати код';
+
+  @override
+  String get syncCodeCopied => 'Код скопійовано';
+
+  @override
+  String get syncFirewallHint =>
+      'Windows пускає телефон до ПК лише в приватній мережі. Якщо мережу позначено як «Загальнодоступна», відкрийте Параметри → Мережа й Інтернет → ваше підключення (Ethernet або Wi‑Fi) → Тип мережевого профілю → «Приватна мережа». Якщо Windows запитає про доступ до мережі, дозвольте його.';
+
+  @override
+  String get syncScanAim => 'Наведіть камеру на QR-код іншого пристрою.';
+
+  @override
+  String get syncCameraDenied =>
+      'Немає доступу до камери. Дозвольте його в налаштуваннях телефона.';
+
+  @override
+  String get syncCameraFailed => 'Камера не запустилася.';
+
+  @override
+  String get syncWorking => 'Обмін даними…';
+
+  @override
+  String get syncDone => 'Готово';
+
+  @override
+  String get syncReceived => 'Додано або оновлено на цьому пристрої:';
+
+  @override
+  String get syncNothingNew =>
+      'Нового для цього пристрою не було — дані вже збігалися.';
+
+  @override
+  String get syncBothHint => 'Інший пристрій теж отримав ваші дані.';
+
+  @override
+  String syncStatFavorites(int count) {
+    return 'Обране: $count';
+  }
+
+  @override
+  String syncStatSearches(int count) {
+    return 'Збережені пошуки: $count';
+  }
+
+  @override
+  String syncStatHidden(int count) {
+    return 'Приховані компанії: $count';
+  }
+
+  @override
+  String syncStatLetters(int count) {
+    return 'Чернетки листів: $count';
+  }
+
+  @override
+  String get syncStatSender => 'Дані для листів доповнено';
+
+  @override
+  String get syncClose => 'Закрити';
+
+  @override
+  String get syncTryAgain => 'Ще раз';
+
+  @override
+  String get syncNoNetwork =>
+      'Немає підключення до локальної мережі. Підключіться до Wi‑Fi.';
+
+  @override
+  String get syncFailedUnreachable =>
+      'Не вдалося зв’язатися з іншим пристроєм. Перевірте, що обидва в одній мережі і QR-код на ньому ще відкритий. Якщо код показує ПК з Windows, мережа на ньому має бути «Приватною» (Параметри → Мережа й Інтернет). Або навпаки: покажіть код на телефоні, натисніть «Копіювати код» і вставте його на ПК.';
+
+  @override
+  String get syncFailedRejected => 'Код застарів. Відкрийте QR-код заново.';
+
+  @override
+  String get syncFailedIncompatible =>
+      'На пристроях різні версії Jobstellen. Оновіть застосунок на обох.';
+
+  @override
+  String get syncFailedBroken => 'З’єднання перервалося. Спробуйте ще раз.';
+
+  @override
+  String get syncFailedTimeout =>
+      'Час очікування минув — другий пристрій не підключився.';
 }

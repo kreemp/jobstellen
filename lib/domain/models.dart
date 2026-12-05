@@ -31,7 +31,16 @@ Set<VacancyType> _typesFromJson(Object? v) {
   return kAllVacancyTypes;
 }
 
-enum SourceKind { ba, arbeitnow, osm, ihk, ausbildungde, careers }
+enum SourceKind {
+  ba,
+  arbeitnow,
+  osm,
+  ihk,
+  ausbildungde,
+  careers,
+  azubi,
+  azubiyo,
+}
 
 /// Every [SourceKind]; the default of [SearchQuery.sources] and
 /// `AppSettings.enabledSources`.
@@ -42,6 +51,8 @@ const Set<SourceKind> kAllSources = {
   SourceKind.ihk,
   SourceKind.ausbildungde,
   SourceKind.careers,
+  SourceKind.azubi,
+  SourceKind.azubiyo,
 };
 
 /// Sources that deliver vacancies (everything except OSM places and company
@@ -51,6 +62,8 @@ const Set<SourceKind> kVacancySources = {
   SourceKind.arbeitnow,
   SourceKind.ihk,
   SourceKind.ausbildungde,
+  SourceKind.azubi,
+  SourceKind.azubiyo,
 };
 
 enum SortMode { rating, distance, date }

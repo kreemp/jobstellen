@@ -62,6 +62,8 @@ class AboutScreen extends StatelessWidget {
       l.aboutSrcArbeitnow,
       l.aboutSrcIhk,
       l.aboutSrcAusbildungde,
+      l.aboutSrcAzubi,
+      l.aboutSrcAzubiyo,
       l.aboutSrcCareers,
       l.aboutSrcOsm,
       l.aboutSrcPhoton,

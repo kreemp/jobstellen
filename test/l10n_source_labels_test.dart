@@ -16,6 +16,8 @@ void main() {
       SourceKind.ihk: 'IHK Azubi-Stellenmarkt',
       SourceKind.ausbildungde: 'ausbildung.de',
       SourceKind.careers: 'Сайт компании',
+      SourceKind.azubi: 'azubi.de',
+      SourceKind.azubiyo: 'AZUBIYO',
     };
     for (final s in SourceKind.values) {
       expect(sourceLabel(ru, s), expectedRu[s], reason: 'ru $s');

@@ -172,6 +172,20 @@ class SettingsNotifier extends Notifier<AppSettings> {
   static const kRecentQueries = 'settings.recentQueries';
   static const kRecentCities = 'settings.recentCities';
   static const kEnabledSources = 'settings.enabledSources';
+
+  /// The sources the app knew when [kEnabledSources] was written: one added
+  /// later starts switched on.
+  static const kKnownSources = 'settings.knownSources';
+
+  /// Sources up to v1.3, before [kKnownSources] existed.
+  static const _sourcesBefore14 = {
+    'ba',
+    'arbeitnow',
+    'osm',
+    'ihk',
+    'ausbildungde',
+    'careers',
+  };
   static const kSender = 'settings.sender';
 
   SharedPreferences get _prefs => ref.read(sharedPreferencesProvider);
@@ -196,18 +210,26 @@ class SettingsNotifier extends Notifier<AppSettings> {
         for (final raw in p.getStringList(kRecentCities) ?? const <String>[])
           ?_decodeCity(raw),
       ].take(_maxRecent).toList(),
-      enabledSources: _decodeSources(p.getStringList(kEnabledSources)),
+      enabledSources: _decodeSources(
+        p.getStringList(kEnabledSources),
+        p.getStringList(kKnownSources),
+      ),
       sender: _decodeSender(p.getString(kSender)),
     );
   }
 
   /// Unknown names are ignored; a missing value, or one without any vacancy
-  /// source, means "all sources".
-  static Set<SourceKind> _decodeSources(List<String>? names) {
+  /// source, means "all sources". Sources not in [known] (added in a later
+  /// version) are on.
+  static Set<SourceKind> _decodeSources(
+    List<String>? names,
+    List<String>? known,
+  ) {
     if (names == null) return kAllSources;
+    final knew = known?.toSet() ?? _sourcesBefore14;
     final set = {
       for (final k in SourceKind.values)
-        if (names.contains(k.name)) k,
+        if (names.contains(k.name) || !knew.contains(k.name)) k,
     };
     return set.any(kVacancySources.contains) ? set : kAllSources;
   }
@@ -260,6 +282,9 @@ class SettingsNotifier extends Notifier<AppSettings> {
     }
     state = state.copyWith(enabledSources: next);
     _prefs.setStringList(kEnabledSources, [for (final k in next) k.name]);
+    _prefs.setStringList(kKnownSources, [
+      for (final k in SourceKind.values) k.name,
+    ]);
   }
 
   /// Saves the details for Anschreiben (trimmed).

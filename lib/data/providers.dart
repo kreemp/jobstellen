@@ -10,6 +10,8 @@ import 'package:jobstellen/core/http.dart';
 import 'package:jobstellen/data/search_service.dart';
 import 'package:jobstellen/data/sources/arbeitnow_client.dart';
 import 'package:jobstellen/data/sources/ausbildungde_client.dart';
+import 'package:jobstellen/data/sources/azubi_client.dart';
+import 'package:jobstellen/data/sources/azubiyo_client.dart';
 import 'package:jobstellen/data/sources/ba_client.dart';
 import 'package:jobstellen/data/sources/berufenet_client.dart';
 import 'package:jobstellen/data/sources/careers_client.dart';
@@ -93,6 +95,26 @@ final ausbildungDeClientProvider = FutureProvider<AusbildungDeClient>(
   retry: _noRetry,
 );
 
+/// azubi.de; one instance, so its request gate covers every search.
+final azubiClientProvider = FutureProvider<AzubiClient?>(
+  (ref) async => AzubiClient(
+    ref.watch(dioProvider),
+    await ref.watch(cacheStoreProvider.future),
+    await ref.watch(photonClientProvider.future),
+  ),
+  retry: _noRetry,
+);
+
+/// azubiyo.de; one instance, so its request gate covers every search.
+final azubiyoClientProvider = FutureProvider<AzubiyoClient?>(
+  (ref) async => AzubiyoClient(
+    ref.watch(dioProvider),
+    await ref.watch(cacheStoreProvider.future),
+    await ref.watch(photonClientProvider.future),
+  ),
+  retry: _noRetry,
+);
+
 /// A company's own postings from its careers feed (Personio, softgarden).
 final careersFeedProvider = FutureProvider<CareersFeed?>((ref) async {
   final client = CareersClient(
@@ -156,6 +178,8 @@ final searchServiceProvider = FutureProvider<SearchService>(
     arbeitnow: await ref.watch(arbeitnowClientProvider.future),
     ihk: await ref.watch(ihkClientProvider.future),
     ausbildungDe: await ref.watch(ausbildungDeClientProvider.future),
+    azubi: await ref.watch(azubiClientProvider.future),
+    azubiyo: await ref.watch(azubiyoClientProvider.future),
     careers: await ref.watch(careersFeedProvider.future),
     overpass: await ref.watch(overpassClientProvider.future),
     nominatim: await ref.watch(nominatimClientProvider.future),

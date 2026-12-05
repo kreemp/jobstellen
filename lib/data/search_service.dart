@@ -6,6 +6,8 @@ import 'package:dio/dio.dart' show CancelToken;
 import 'package:jobstellen/core/cache_store.dart';
 import 'package:jobstellen/data/sources/arbeitnow_client.dart';
 import 'package:jobstellen/data/sources/ausbildungde_client.dart';
+import 'package:jobstellen/data/sources/azubi_client.dart';
+import 'package:jobstellen/data/sources/azubiyo_client.dart';
 import 'package:jobstellen/data/sources/ba_client.dart';
 import 'package:jobstellen/data/sources/ihk_client.dart';
 import 'package:jobstellen/data/sources/nominatim_client.dart';
@@ -209,6 +211,8 @@ class _Session {
   List<Vacancy> arbeitnow = const [];
   List<Vacancy> ihk = const [];
   List<Vacancy> ausbildungde = const [];
+  List<Vacancy> azubi = const [];
+  List<Vacancy> azubiyo = const [];
   List<OsmPlace> places = const [];
   final status = <SourceKind, SourceStatus>{};
   bool initiativeUnmatched = false;
@@ -259,6 +263,8 @@ class SearchService {
     required this._arbeitnow,
     this._ihk,
     this._ausbildungDe,
+    this._azubi,
+    this._azubiyo,
     this._careers,
     required this._overpass,
     required this._nominatim,
@@ -276,6 +282,8 @@ class SearchService {
   final ArbeitnowClient _arbeitnow;
   final IhkClient? _ihk;
   final AusbildungDeClient? _ausbildungDe;
+  final AzubiClient? _azubi;
+  final AzubiyoClient? _azubiyo;
   final CareersFeed? _careers;
   final OverpassClient _overpass;
   final NominatimClient _nominatim;
@@ -293,8 +301,8 @@ class SearchService {
   /// Overpass time within [_osmBudget]; the rest is left for Nominatim.
   final Duration _overpassBudget;
 
-  /// Time IHK and ausbildung.de may take before they count as failed, so a
-  /// slow site never holds the other results back.
+  /// Time IHK, ausbildung.de, azubi.de and AZUBIYO may take before they
+  /// count as failed, so a slow site never holds the other results back.
   final Duration _siteBudget;
 
   static const _pagesPerBatch = 3;
@@ -370,6 +378,31 @@ class SearchService {
                 .timeout(_siteBudget),
           )
         : null;
+    final azubi = _azubi, azubiyo = _azubiyo;
+    final azubiFuture = azubi != null && on(SourceKind.azubi)
+        ? _attempt(
+            () => azubi
+                .search(
+                  keyword: keyword,
+                  city: q.city,
+                  radiusKm: q.radiusKm,
+                  types: q.types,
+                )
+                .timeout(_siteBudget),
+          )
+        : null;
+    final azubiyoFuture = azubiyo != null && on(SourceKind.azubiyo)
+        ? _attempt(
+            () => azubiyo
+                .search(
+                  keyword: keyword,
+                  city: q.city,
+                  radiusKm: q.radiusKm,
+                  types: q.types,
+                )
+                .timeout(_siteBudget),
+          )
+        : null;
     final osmFuture = initiative
         ? _initiativePlaces(
             s,
@@ -398,6 +431,8 @@ class SearchService {
     s.arbeitnow = await collect(SourceKind.arbeitnow, anFuture);
     s.ihk = await collect(SourceKind.ihk, ihkFuture);
     s.ausbildungde = await collect(SourceKind.ausbildungde, addeFuture);
+    s.azubi = await collect(SourceKind.azubi, azubiFuture);
+    s.azubiyo = await collect(SourceKind.azubiyo, azubiyoFuture);
     final mainFailed = !_anyVacancySourceOk(s);
     if (osmFuture == null) {
       s.status[SourceKind.osm] = SourceStatus.skipped;
@@ -706,7 +741,14 @@ class SearchService {
   Future<SearchOutcome> _assemble(_Session s) async {
     final q = s.query;
     final merged = mergeCompanies(
-      vacancies: [...s.ba.values, ...s.ihk, ...s.ausbildungde, ...s.arbeitnow],
+      vacancies: [
+        ...s.ba.values,
+        ...s.ihk,
+        ...s.ausbildungde,
+        ...s.azubi,
+        ...s.azubiyo,
+        ...s.arbeitnow,
+      ],
       places: s.places,
       center: q.city,
     );
