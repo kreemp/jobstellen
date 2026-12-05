@@ -18,7 +18,7 @@ const _query = SearchQuery(
   keyword: 'Koch',
   city: _hamburg,
   radiusKm: 25,
-  types: TypeFilter.both,
+  types: kAllVacancyTypes,
   includeInitiative: true,
 );
 

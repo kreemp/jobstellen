@@ -120,7 +120,7 @@ class FakeArbeitnow implements ArbeitnowClient {
     String? keyword,
     required CityPoint center,
     required int radiusKm,
-    required TypeFilter types,
+    required Set<VacancyType> types,
   }) async {
     if (error != null) throw error!;
     return result;
@@ -157,7 +157,7 @@ class FakeAusbildungDe implements AusbildungDeClient {
     String? keyword,
     required CityPoint city,
     required int radiusKm,
-    required TypeFilter types,
+    required Set<VacancyType> types,
   }) async {
     calls++;
     if (error != null) throw error!;
@@ -281,7 +281,7 @@ ProfessionIndex professionIndex() => ProfessionIndex.fromJson([
 SearchQuery query({
   String? professionId,
   bool includeInitiative = true,
-  TypeFilter types = TypeFilter.both,
+  Set<VacancyType> types = kAllVacancyTypes,
 }) => SearchQuery(
   keyword: 'Koch',
   professionId: professionId,
@@ -705,7 +705,7 @@ void main() {
       ],
     };
     final out = await service.run(
-      query(includeInitiative: false, types: TypeFilter.ausbildung),
+      query(includeInitiative: false, types: {VacancyType.ausbildung}),
     );
     expect(out.withVacancies, hasLength(30));
 
@@ -729,7 +729,7 @@ void main() {
       ],
     };
     await controller.search(
-      query(includeInitiative: false, types: TypeFilter.ausbildung),
+      query(includeInitiative: false, types: {VacancyType.ausbildung}),
     );
     final before = container.read(searchControllerProvider).requireValue!;
     expect(before.canLoadMore, isTrue);
@@ -756,7 +756,7 @@ void main() {
         ],
       };
       await controller.search(
-        query(includeInitiative: false, types: TypeFilter.ausbildung),
+        query(includeInitiative: false, types: {VacancyType.ausbildung}),
       );
       var out = container.read(searchControllerProvider).requireValue!;
       expect(out.withVacancies.map((c) => c.name), ['Alpha', 'Beta', 'Gamma']);
@@ -799,7 +799,7 @@ void main() {
       VacancyType.ausbildung: [baVacancy('a1', 'Alpha')],
     };
     await controller.search(
-      query(includeInitiative: false, types: TypeFilter.ausbildung),
+      query(includeInitiative: false, types: {VacancyType.ausbildung}),
     );
     final first = await container.read(companyProvider('ba:alpha').future);
     expect(first!.vacancies, hasLength(1));
@@ -813,7 +813,7 @@ void main() {
     await controller.search(
       query(
         includeInitiative: false,
-        types: TypeFilter.ausbildung,
+        types: {VacancyType.ausbildung},
       ).copyWith(radiusKm: 50),
     );
     final second = await container.read(companyProvider('ba:alpha').future);
@@ -921,7 +921,7 @@ void main() {
       ba.beforeSearch = (was, page) =>
           was == 'Koch' && page == 2 ? page2.future : null;
       final first = service.run(
-        query(includeInitiative: false, types: TypeFilter.ausbildung),
+        query(includeInitiative: false, types: {VacancyType.ausbildung}),
       );
       await pumpEventQueue();
       expect(ba.searchLog, [('Koch', 1), ('Koch', 2)]);
@@ -929,7 +929,7 @@ void main() {
       final second = service.run(
         query(
           includeInitiative: false,
-          types: TypeFilter.ausbildung,
+          types: {VacancyType.ausbildung},
         ).copyWith(keyword: 'Bäcker'),
       );
       page2.complete();
@@ -1077,7 +1077,7 @@ void main() {
       };
       final osm = overpass.pending = Completer<List<OsmPlace>>();
 
-      final out = await quick.run(query(types: TypeFilter.ausbildung));
+      final out = await quick.run(query(types: {VacancyType.ausbildung}));
       expect(out.withVacancies, hasLength(30));
       expect(out.initiativePending, isTrue);
       final later = quick.completeInitiative();
@@ -1102,7 +1102,7 @@ void main() {
         ],
       };
       final osm = overpass.pending = Completer<List<OsmPlace>>();
-      final out = await quick.run(query(types: TypeFilter.ausbildung));
+      final out = await quick.run(query(types: {VacancyType.ausbildung}));
       expect(out.initiativePending, isTrue);
       final later = quick.completeInitiative();
 
@@ -1628,7 +1628,7 @@ void main() {
         ),
       ];
       final out = await withSites().run(
-        query(includeInitiative: false, types: TypeFilter.praktikum),
+        query(includeInitiative: false, types: {VacancyType.praktikum}),
       );
       final refs = [
         for (final c in out.withVacancies)
@@ -1775,6 +1775,44 @@ void main() {
       isNot(contains('cr:p:1')),
     );
   });
+
+  test(
+    'a type-filtered company page keeps every vacancy in the cache',
+    () async {
+      ba.items = {
+        VacancyType.ausbildung: [baVacancy('1', 'Otto GmbH')],
+      };
+      final svc = SearchService(
+        ba: ba,
+        arbeitnow: arbeitnow,
+        careers: (c) async => [
+          siteVacancy(
+            'cr:p:1',
+            SourceKind.careers,
+            c.name,
+            'Praktikum IT',
+            type: VacancyType.praktikum,
+          ),
+        ],
+        overpass: overpass,
+        nominatim: nominatim,
+        wikidata: wikidata,
+        scraper: scraper,
+        professions: professions,
+        cache: cache,
+      );
+      final out = await svc.run(
+        query(includeInitiative: false, types: {VacancyType.ausbildung}),
+      );
+      final c = out.withVacancies.single;
+      final page = await svc.refine(c, lang: 'de');
+      expect(page.vacancies.map((v) => v.type).toSet(), {
+        VacancyType.ausbildung,
+      });
+      final cached = await svc.cachedCompany(c.id);
+      expect(cached!.vacancies.map((v) => v.refId), contains('cr:p:1'));
+    },
+  );
 
   group('filters', () {
     test(

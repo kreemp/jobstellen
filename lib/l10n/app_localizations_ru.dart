@@ -126,9 +126,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get typePraktikum => 'Praktikum';
 
   @override
-  String get typeBoth => 'Оба';
-
-  @override
   String get searchIncludeInitiative => 'Компании без вакансий';
 
   @override
@@ -1229,4 +1226,140 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get savedRemovedSnack => 'Поиск удалён из сохранённых';
+
+  @override
+  String get typeDualesStudium => 'Duales Studium';
+
+  @override
+  String get typeAll => 'Все типы';
+
+  @override
+  String get searchTypeHint => 'Можно выбрать несколько.';
+
+  @override
+  String vacancyCountDual(int count) {
+    return '$count Duales Studium';
+  }
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageUkrainian => 'Українська';
+
+  @override
+  String get hideAction => 'Скрыть';
+
+  @override
+  String get hiddenTitle => 'Скрытые компании';
+
+  @override
+  String hiddenCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count компаний',
+      few: '$count компании',
+      one: '$count компания',
+      zero: 'Нет скрытых',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hiddenEmpty =>
+      'Скрытых компаний нет. Скрыть компанию можно кнопкой «Скрыть» на её странице или долгим нажатием на карточку в результатах.';
+
+  @override
+  String get hiddenHint => 'Эти компании не показываются в результатах поиска.';
+
+  @override
+  String hiddenSince(String date) {
+    return 'Скрыта $date';
+  }
+
+  @override
+  String get hiddenShowAgain => 'Показать';
+
+  @override
+  String hiddenDone(String name) {
+    return '«$name» скрыта';
+  }
+
+  @override
+  String hiddenRestored(String name) {
+    return '«$name» снова показывается';
+  }
+
+  @override
+  String hiddenInResults(int count) {
+    return 'Скрыто компаний: $count';
+  }
+
+  @override
+  String get commuteTitle => 'Дорога';
+
+  @override
+  String get commuteLoading => 'Считаю маршрут…';
+
+  @override
+  String get commuteNoOrigin =>
+      'Укажите свой адрес в «Мои данные для писем» в настройках — тогда посчитаю дорогу.';
+
+  @override
+  String get commuteFailed => 'Не удалось рассчитать маршрут.';
+
+  @override
+  String get commuteNone => 'Поездок на общественном транспорте не найдено.';
+
+  @override
+  String commuteMinutes(int minutes) {
+    return '$minutes мин';
+  }
+
+  @override
+  String commuteHours(int hours, String minutes) {
+    return '$hours ч $minutes мин';
+  }
+
+  @override
+  String commuteWalk(String duration) {
+    return '$duration пешком';
+  }
+
+  @override
+  String get commuteDirect => 'без пересадок';
+
+  @override
+  String commuteTransfers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count пересадок',
+      few: '$count пересадки',
+      one: '$count пересадка',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String commuteFromHome(String address) {
+    return 'От вашего адреса: $address';
+  }
+
+  @override
+  String commuteFromCenter(String city) {
+    return 'От центра поиска ($city). Для точного расчёта укажите свой адрес в настройках.';
+  }
+
+  @override
+  String get commuteArrival =>
+      'Прибытие к 8:00 в ближайший будний день · Transitous';
+
+  @override
+  String get commuteOpenRoute => 'Маршрут на карте';
+
+  @override
+  String get aboutSrcTransit =>
+      'Transitous — время в пути на общественном транспорте; передаются только координаты начала и конца поездки.';
 }

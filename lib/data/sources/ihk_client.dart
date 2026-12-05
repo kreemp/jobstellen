@@ -78,7 +78,7 @@ class IhkClient {
   }) async {
     final kw = keyword?.trim() ?? '';
     final key =
-        'ihk:list:$kw|${city.name}|${city.plz ?? ''}|'
+        'ihk:list2:$kw|${city.name}|${city.plz ?? ''}|'
         '${city.lat.toStringAsFixed(2)},${city.lon.toStringAsFixed(2)}|'
         '$radiusKm';
     final cached = await _readCache(key);

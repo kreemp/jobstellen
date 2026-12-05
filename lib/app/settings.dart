@@ -9,7 +9,12 @@ import 'package:jobstellen/domain/models.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-const supportedAppLocales = [Locale('ru'), Locale('de')];
+const supportedAppLocales = [
+  Locale('ru'),
+  Locale('de'),
+  Locale('en'),
+  Locale('uk'),
+];
 
 const _maxRecent = 5;
 
@@ -144,10 +149,13 @@ final systemLocaleProvider = Provider<Locale>(
   (ref) => PlatformDispatcher.instance.locale,
 );
 
-/// The chosen locale, else the system one if it is Russian, else German.
+/// The chosen locale, else the system one if the app has it, else German.
 Locale resolveAppLocale(Locale? chosen, Locale system) =>
     chosen ??
-    (system.languageCode == 'ru' ? const Locale('ru') : const Locale('de'));
+    supportedAppLocales
+        .where((l) => l.languageCode == system.languageCode)
+        .firstOrNull ??
+    const Locale('de');
 
 /// Effective UI locale.
 final appLocaleProvider = Provider<Locale>(

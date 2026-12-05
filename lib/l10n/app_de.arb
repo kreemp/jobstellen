@@ -36,7 +36,6 @@
   "searchTypeLabel": "Art der Stelle",
   "typeAusbildung": "Ausbildung",
   "typePraktikum": "Praktikum",
-  "typeBoth": "Beides",
   "searchIncludeInitiative": "Firmen ohne Stellenangebote",
   "searchIncludeInitiativeHint": "Für eine Initiativbewerbung",
   "searchSubmit": "Suchen",
@@ -365,5 +364,123 @@
   "shareFooter": "Gefunden mit Jobstellen",
   "shareCopied": "Teilen nicht möglich – Text wurde kopiert",
   "savedSavedSnack": "Suche gespeichert",
-  "savedRemovedSnack": "Suche aus den gespeicherten entfernt"
+  "savedRemovedSnack": "Suche aus den gespeicherten entfernt",
+  "typeDualesStudium": "Duales Studium",
+  "typeAll": "Alle Arten",
+  "searchTypeHint": "Mehrfachauswahl möglich.",
+  "vacancyCountDual": "{count, plural, one{{count} duales Studium} other{{count} duale Studienplätze}}",
+  "@vacancyCountDual": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "languageEnglish": "English",
+  "languageUkrainian": "Українська",
+  "hideAction": "Ausblenden",
+  "hiddenTitle": "Ausgeblendete Firmen",
+  "hiddenCount": "{count, plural, =0{Noch keine} one{{count} Firma} other{{count} Firmen}}",
+  "@hiddenCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hiddenEmpty": "Keine ausgeblendeten Firmen. Ausblenden geht mit „Ausblenden“ auf der Firmenseite oder durch langes Drücken auf eine Karte in den Ergebnissen.",
+  "hiddenHint": "Diese Firmen erscheinen nicht in den Suchergebnissen.",
+  "hiddenSince": "Ausgeblendet am {date}",
+  "@hiddenSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "hiddenShowAgain": "Wieder anzeigen",
+  "hiddenDone": "„{name}“ ausgeblendet",
+  "@hiddenDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hiddenRestored": "„{name}“ wird wieder angezeigt",
+  "@hiddenRestored": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hiddenInResults": "Ausgeblendete Firmen: {count}",
+  "@hiddenInResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commuteTitle": "Anfahrt",
+  "commuteLoading": "Verbindung wird gesucht…",
+  "commuteNoOrigin": "Tragen Sie Ihre Adresse unter „Meine Daten für Anschreiben“ in den Einstellungen ein, dann wird die Anfahrt berechnet.",
+  "commuteFailed": "Die Verbindung konnte nicht berechnet werden.",
+  "commuteNone": "Keine Verbindung mit öffentlichen Verkehrsmitteln gefunden.",
+  "commuteMinutes": "{minutes} Min.",
+  "@commuteMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "commuteHours": "{hours} Std. {minutes} Min.",
+  "@commuteHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "commuteWalk": "{duration} zu Fuß",
+  "@commuteWalk": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "commuteDirect": "ohne Umstieg",
+  "commuteTransfers": "{count, plural, one{{count} Umstieg} other{{count} Umstiege}}",
+  "@commuteTransfers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commuteFromHome": "Ab Ihrer Adresse: {address}",
+  "@commuteFromHome": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "commuteFromCenter": "Ab dem Suchmittelpunkt ({city}). Für eine genaue Anfahrt Ihre Adresse in den Einstellungen eintragen.",
+  "@commuteFromCenter": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "commuteArrival": "Ankunft bis 8:00 Uhr am nächsten Werktag · Transitous",
+  "commuteOpenRoute": "Route in Karten",
+  "aboutSrcTransit": "Transitous — Fahrzeit mit öffentlichen Verkehrsmitteln; übermittelt werden nur Start- und Zielkoordinaten."
 }

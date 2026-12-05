@@ -5,6 +5,7 @@ import 'package:jobstellen/core/cache_store.dart';
 import 'package:jobstellen/core/geo.dart';
 import 'package:jobstellen/core/http.dart';
 import 'package:jobstellen/domain/models.dart';
+import 'package:jobstellen/domain/vacancy_type.dart';
 
 /// Thrown when every known API version answers 403/404.
 class BaUnavailable implements Exception {
@@ -85,8 +86,8 @@ class BaClient {
   static String jobUrl(String refnr) =>
       'https://www.arbeitsagentur.de/jobsuche/jobdetail/$refnr';
 
-  static int _angebotsart(VacancyType t) =>
-      t == VacancyType.ausbildung ? 4 : 34;
+  /// BA offer type: 4 = "Ausbildung/Duales Studium", 34 = Praktikum.
+  static int _angebotsart(VacancyType t) => t == VacancyType.praktikum ? 34 : 4;
 
   Future<BaPage> search({
     String? was,
@@ -99,7 +100,7 @@ class BaClient {
     final query = was?.trim();
     final hasWas = query != null && query.isNotEmpty;
     final key =
-        'ba:list:${hasWas ? query : ''}|${city.name}|'
+        'ba:list2:${hasWas ? query : ''}|${city.name}|'
         '${city.lat.toStringAsFixed(2)},${city.lon.toStringAsFixed(2)}|'
         '$radiusKm|${_angebotsart(type)}|$page|$size';
     final cached = await _readCache(key);
@@ -273,14 +274,15 @@ class BaClient {
     final lat = (loc?['breite'] as num?)?.toDouble();
     final lon = (loc?['laenge'] as num?)?.toDouble();
     final addr = loc?['adresse'];
+    final title =
+        (e['stellenangebotsTitel'] as String?) ??
+        (e['hauptberuf'] as String?) ??
+        '';
     return Vacancy(
       refId: refnr,
       source: SourceKind.ba,
-      type: type,
-      title:
-          (e['stellenangebotsTitel'] as String?) ??
-          (e['hauptberuf'] as String?) ??
-          '',
+      type: _typeOf(e, title, type),
+      title: title,
       profession: e['hauptberuf'] as String?,
       companyName: (e['firma'] as String?) ?? '',
       companyKey: e['arbeitgeberKundennummerHash'] as String?,
@@ -295,6 +297,16 @@ class BaClient {
       payGiven: _payGiven(e),
       url: jobUrl(refnr),
     );
+  }
+
+  /// The list's [type] (asked offer type), refined to Duales Studium when
+  /// BA marks it (`ausbildungsart`, list v6) or the title announces one.
+  static VacancyType _typeOf(Map e, String title, VacancyType type) {
+    if (type == VacancyType.praktikum) return type;
+    final art = e['ausbildungsart'];
+    if (art == 'DUALES_STUDIUM') return VacancyType.dualesStudium;
+    if (art == 'AUSBILDUNG') return VacancyType.ausbildung;
+    return isDualStudyTitle(title) ? VacancyType.dualesStudium : type;
   }
 
   String? _address(Map a) {

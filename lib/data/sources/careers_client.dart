@@ -462,7 +462,10 @@ Vacancy? _vacancy(Map<String, Object?> p, Company company) {
     return Vacancy(
       refId: 'cr:${p['ats'] as String}:${p['id'] as String}',
       source: SourceKind.careers,
-      type: VacancyType.values.byName(p['type'] as String),
+      // Rows cached by an older version may predate a type (Duales Studium).
+      type:
+          classifyTrainingTitle(p['title'] as String) ??
+          VacancyType.values.byName(p['type'] as String),
       title: p['title'] as String,
       companyName: company.name,
       lat: company.lat,

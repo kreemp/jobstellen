@@ -48,7 +48,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen>
   Suggestion? _suggestion;
   CityPoint? _city;
   int _radiusKm = _defaultRadiusKm;
-  TypeFilter _types = TypeFilter.both;
+  Set<VacancyType> _types = kAllVacancyTypes;
   bool _includeInitiative = true;
   SearchFilters _filters = const SearchFilters();
 
@@ -134,15 +134,8 @@ class _SearchScreenState extends ConsumerState<SearchScreen>
     final p = q.professionId == null
         ? null
         : ref.read(professionIndexProvider).value?.byId(q.professionId!);
-    final ru = Localizations.localeOf(context).languageCode == 'ru';
-    final suggestion = p == null
-        ? null
-        : Suggestion(
-            label: ru ? p.ru : p.de,
-            secondary: ru ? p.de : p.ru,
-            queryValue: p.de,
-            professionId: p.id,
-          );
+    final lang = Localizations.localeOf(context).languageCode;
+    final suggestion = p?.suggestionIn(lang);
     setState(() {
       _professionText.text = suggestion?.label ?? q.keyword ?? '';
       _suggestion = suggestion;
@@ -479,13 +472,13 @@ class _RadiusControl extends StatelessWidget {
 class _TypeControl extends StatelessWidget {
   const _TypeControl({required this.value, required this.onChanged});
 
-  final TypeFilter value;
-  final ValueChanged<TypeFilter> onChanged;
+  final Set<VacancyType> value;
+  final ValueChanged<Set<VacancyType>> onChanged;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    ButtonSegment<TypeFilter> segment(TypeFilter t, String text) =>
+    ButtonSegment<VacancyType> segment(VacancyType t, String text) =>
         ButtonSegment(
           value: t,
           label: FittedBox(
@@ -498,13 +491,15 @@ class _TypeControl extends StatelessWidget {
       children: [
         _ControlLabel(icon: Icons.school_outlined, text: l.searchTypeLabel),
         const SizedBox(height: AppTokens.spaceMd),
-        SegmentedButton<TypeFilter>(
+        SegmentedButton<VacancyType>(
+          key: const Key('search.types'),
           segments: [
-            segment(TypeFilter.ausbildung, l.typeAusbildung),
-            segment(TypeFilter.praktikum, l.typePraktikum),
-            segment(TypeFilter.both, l.typeBoth),
+            segment(VacancyType.ausbildung, l.typeAusbildung),
+            segment(VacancyType.praktikum, l.typePraktikum),
+            segment(VacancyType.dualesStudium, l.typeDualesStudium),
           ],
-          selected: {value},
+          selected: value,
+          multiSelectionEnabled: true,
           showSelectedIcon: false,
           expandedInsets: EdgeInsets.zero,
           style: const ButtonStyle(
@@ -512,7 +507,15 @@ class _TypeControl extends StatelessWidget {
               EdgeInsets.symmetric(horizontal: AppTokens.spaceSm),
             ),
           ),
-          onSelectionChanged: (s) => onChanged(s.single),
+          // At least one type stays selected (emptySelectionAllowed is off).
+          onSelectionChanged: onChanged,
+        ),
+        const SizedBox(height: AppTokens.spaceXs),
+        Text(
+          l.searchTypeHint,
+          style: context.textStyles.bodySmall!.copyWith(
+            color: context.colors.onSurfaceVariant,
+          ),
         ),
       ],
     );

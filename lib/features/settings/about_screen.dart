@@ -67,6 +67,7 @@ class AboutScreen extends StatelessWidget {
       l.aboutSrcPhoton,
       l.aboutSrcWikidata,
       l.aboutSrcWebsite,
+      l.aboutSrcTransit,
     ];
 
     return Scaffold(

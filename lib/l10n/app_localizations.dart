@@ -7,7 +7,9 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_de.dart';
+import 'app_localizations_en.dart';
 import 'app_localizations_ru.dart';
+import 'app_localizations_uk.dart';
 
 // ignore_for_file: type=lint
 
@@ -96,7 +98,9 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('de'),
+    Locale('en'),
     Locale('ru'),
+    Locale('uk'),
   ];
 
   /// App name; not translated
@@ -314,12 +318,6 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Praktikum'**
   String get typePraktikum;
-
-  /// No description provided for @typeBoth.
-  ///
-  /// In ru, this message translates to:
-  /// **'Оба'**
-  String get typeBoth;
 
   /// No description provided for @searchIncludeInitiative.
   ///
@@ -2294,6 +2292,192 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Поиск удалён из сохранённых'**
   String get savedRemovedSnack;
+
+  /// No description provided for @typeDualesStudium.
+  ///
+  /// In ru, this message translates to:
+  /// **'Duales Studium'**
+  String get typeDualesStudium;
+
+  /// No description provided for @typeAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все типы'**
+  String get typeAll;
+
+  /// No description provided for @searchTypeHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Можно выбрать несколько.'**
+  String get searchTypeHint;
+
+  /// No description provided for @vacancyCountDual.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count} Duales Studium'**
+  String vacancyCountDual(int count);
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In ru, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @languageUkrainian.
+  ///
+  /// In ru, this message translates to:
+  /// **'Українська'**
+  String get languageUkrainian;
+
+  /// No description provided for @hideAction.
+  ///
+  /// In ru, this message translates to:
+  /// **'Скрыть'**
+  String get hideAction;
+
+  /// No description provided for @hiddenTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Скрытые компании'**
+  String get hiddenTitle;
+
+  /// No description provided for @hiddenCount.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, =0{Нет скрытых} one{{count} компания} few{{count} компании} other{{count} компаний}}'**
+  String hiddenCount(int count);
+
+  /// No description provided for @hiddenEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Скрытых компаний нет. Скрыть компанию можно кнопкой «Скрыть» на её странице или долгим нажатием на карточку в результатах.'**
+  String get hiddenEmpty;
+
+  /// No description provided for @hiddenHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Эти компании не показываются в результатах поиска.'**
+  String get hiddenHint;
+
+  /// No description provided for @hiddenSince.
+  ///
+  /// In ru, this message translates to:
+  /// **'Скрыта {date}'**
+  String hiddenSince(String date);
+
+  /// No description provided for @hiddenShowAgain.
+  ///
+  /// In ru, this message translates to:
+  /// **'Показать'**
+  String get hiddenShowAgain;
+
+  /// No description provided for @hiddenDone.
+  ///
+  /// In ru, this message translates to:
+  /// **'«{name}» скрыта'**
+  String hiddenDone(String name);
+
+  /// No description provided for @hiddenRestored.
+  ///
+  /// In ru, this message translates to:
+  /// **'«{name}» снова показывается'**
+  String hiddenRestored(String name);
+
+  /// No description provided for @hiddenInResults.
+  ///
+  /// In ru, this message translates to:
+  /// **'Скрыто компаний: {count}'**
+  String hiddenInResults(int count);
+
+  /// No description provided for @commuteTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дорога'**
+  String get commuteTitle;
+
+  /// No description provided for @commuteLoading.
+  ///
+  /// In ru, this message translates to:
+  /// **'Считаю маршрут…'**
+  String get commuteLoading;
+
+  /// No description provided for @commuteNoOrigin.
+  ///
+  /// In ru, this message translates to:
+  /// **'Укажите свой адрес в «Мои данные для писем» в настройках — тогда посчитаю дорогу.'**
+  String get commuteNoOrigin;
+
+  /// No description provided for @commuteFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось рассчитать маршрут.'**
+  String get commuteFailed;
+
+  /// No description provided for @commuteNone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поездок на общественном транспорте не найдено.'**
+  String get commuteNone;
+
+  /// No description provided for @commuteMinutes.
+  ///
+  /// In ru, this message translates to:
+  /// **'{minutes} мин'**
+  String commuteMinutes(int minutes);
+
+  /// No description provided for @commuteHours.
+  ///
+  /// In ru, this message translates to:
+  /// **'{hours} ч {minutes} мин'**
+  String commuteHours(int hours, String minutes);
+
+  /// No description provided for @commuteWalk.
+  ///
+  /// In ru, this message translates to:
+  /// **'{duration} пешком'**
+  String commuteWalk(String duration);
+
+  /// No description provided for @commuteDirect.
+  ///
+  /// In ru, this message translates to:
+  /// **'без пересадок'**
+  String get commuteDirect;
+
+  /// No description provided for @commuteTransfers.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, one{{count} пересадка} few{{count} пересадки} other{{count} пересадок}}'**
+  String commuteTransfers(int count);
+
+  /// No description provided for @commuteFromHome.
+  ///
+  /// In ru, this message translates to:
+  /// **'От вашего адреса: {address}'**
+  String commuteFromHome(String address);
+
+  /// No description provided for @commuteFromCenter.
+  ///
+  /// In ru, this message translates to:
+  /// **'От центра поиска ({city}). Для точного расчёта укажите свой адрес в настройках.'**
+  String commuteFromCenter(String city);
+
+  /// No description provided for @commuteArrival.
+  ///
+  /// In ru, this message translates to:
+  /// **'Прибытие к 8:00 в ближайший будний день · Transitous'**
+  String get commuteArrival;
+
+  /// No description provided for @commuteOpenRoute.
+  ///
+  /// In ru, this message translates to:
+  /// **'Маршрут на карте'**
+  String get commuteOpenRoute;
+
+  /// No description provided for @aboutSrcTransit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Transitous — время в пути на общественном транспорте; передаются только координаты начала и конца поездки.'**
+  String get aboutSrcTransit;
 }
 
 class _AppLocalizationsDelegate
@@ -2307,7 +2491,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['de', 'ru'].contains(locale.languageCode);
+      <String>['de', 'en', 'ru', 'uk'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -2318,8 +2502,12 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'de':
       return AppLocalizationsDe();
+    case 'en':
+      return AppLocalizationsEn();
     case 'ru':
       return AppLocalizationsRu();
+    case 'uk':
+      return AppLocalizationsUk();
   }
 
   throw FlutterError(

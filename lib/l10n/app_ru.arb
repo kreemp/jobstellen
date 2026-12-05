@@ -76,7 +76,6 @@
   "searchTypeLabel": "Тип места",
   "typeAusbildung": "Ausbildung",
   "typePraktikum": "Praktikum",
-  "typeBoth": "Оба",
   "searchIncludeInitiative": "Компании без вакансий",
   "searchIncludeInitiativeHint": "Для инициативной заявки (Initiativbewerbung)",
   "searchSubmit": "Найти",
@@ -597,5 +596,123 @@
   "shareFooter": "Найдено в Jobstellen",
   "shareCopied": "Поделиться не удалось — текст скопирован",
   "savedSavedSnack": "Поиск сохранён",
-  "savedRemovedSnack": "Поиск удалён из сохранённых"
+  "savedRemovedSnack": "Поиск удалён из сохранённых",
+  "typeDualesStudium": "Duales Studium",
+  "typeAll": "Все типы",
+  "searchTypeHint": "Можно выбрать несколько.",
+  "vacancyCountDual": "{count} Duales Studium",
+  "@vacancyCountDual": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "languageEnglish": "English",
+  "languageUkrainian": "Українська",
+  "hideAction": "Скрыть",
+  "hiddenTitle": "Скрытые компании",
+  "hiddenCount": "{count, plural, =0{Нет скрытых} one{{count} компания} few{{count} компании} other{{count} компаний}}",
+  "@hiddenCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hiddenEmpty": "Скрытых компаний нет. Скрыть компанию можно кнопкой «Скрыть» на её странице или долгим нажатием на карточку в результатах.",
+  "hiddenHint": "Эти компании не показываются в результатах поиска.",
+  "hiddenSince": "Скрыта {date}",
+  "@hiddenSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "hiddenShowAgain": "Показать",
+  "hiddenDone": "«{name}» скрыта",
+  "@hiddenDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hiddenRestored": "«{name}» снова показывается",
+  "@hiddenRestored": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hiddenInResults": "Скрыто компаний: {count}",
+  "@hiddenInResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commuteTitle": "Дорога",
+  "commuteLoading": "Считаю маршрут…",
+  "commuteNoOrigin": "Укажите свой адрес в «Мои данные для писем» в настройках — тогда посчитаю дорогу.",
+  "commuteFailed": "Не удалось рассчитать маршрут.",
+  "commuteNone": "Поездок на общественном транспорте не найдено.",
+  "commuteMinutes": "{minutes} мин",
+  "@commuteMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "commuteHours": "{hours} ч {minutes} мин",
+  "@commuteHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "commuteWalk": "{duration} пешком",
+  "@commuteWalk": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "commuteDirect": "без пересадок",
+  "commuteTransfers": "{count, plural, one{{count} пересадка} few{{count} пересадки} other{{count} пересадок}}",
+  "@commuteTransfers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commuteFromHome": "От вашего адреса: {address}",
+  "@commuteFromHome": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "commuteFromCenter": "От центра поиска ({city}). Для точного расчёта укажите свой адрес в настройках.",
+  "@commuteFromCenter": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "commuteArrival": "Прибытие к 8:00 в ближайший будний день · Transitous",
+  "commuteOpenRoute": "Маршрут на карте",
+  "aboutSrcTransit": "Transitous — время в пути на общественном транспорте; передаются только координаты начала и конца поездки."
 }

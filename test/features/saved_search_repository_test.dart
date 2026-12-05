@@ -10,7 +10,7 @@ SearchQuery query({
   String? professionId,
   CityPoint city = _hamburg,
   int radiusKm = 25,
-  TypeFilter types = TypeFilter.both,
+  Set<VacancyType> types = kAllVacancyTypes,
   int? startYear,
   SchoolLevel? mySchool,
   Set<SourceKind> sources = kAllSources,
@@ -87,7 +87,7 @@ void main() {
         isFalse,
       );
       expect(sameSearch(base, query(radiusKm: 50)), isFalse);
-      expect(sameSearch(base, query(types: TypeFilter.praktikum)), isFalse);
+      expect(sameSearch(base, query(types: {VacancyType.praktikum})), isFalse);
       expect(sameSearch(base, query(startYear: 2027)), isFalse);
       expect(
         sameSearch(base, query(mySchool: SchoolLevel.realschule)),

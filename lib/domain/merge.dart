@@ -1,7 +1,8 @@
 import 'package:jobstellen/core/geo.dart';
 import 'package:jobstellen/domain/models.dart';
 
-const _unknownEmployer = 'Unbekannter Arbeitgeber';
+/// Name of a company made from a vacancy without an employer name.
+const unknownEmployerName = 'Unbekannter Arbeitgeber';
 const _osmMatchKm = 0.5;
 const _containmentMinLength = 5;
 
@@ -134,7 +135,7 @@ Map<String, _Draft> _group(Iterable<Vacancy> vacancies, String prefix) {
     final _Draft d;
     if (name.isEmpty) {
       final id = '$prefix:ref:${v.refId}';
-      d = out.putIfAbsent(id, () => _Draft(id, _unknownEmployer, ''));
+      d = out.putIfAbsent(id, () => _Draft(id, unknownEmployerName, ''));
     } else {
       final norm = normalizeCompanyName(name);
       final id = '$prefix:${_blankToNull(v.companyKey) ?? norm}';

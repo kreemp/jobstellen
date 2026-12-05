@@ -163,15 +163,19 @@ String sourceFailedLabel(AppLocalizations l, SourceKind s) => switch (s) {
   SourceKind.careers => l.sourceFailedCareers,
 };
 
-String typeFilterLabel(AppLocalizations l, TypeFilter t) => switch (t) {
-  TypeFilter.ausbildung => l.typeAusbildung,
-  TypeFilter.praktikum => l.typePraktikum,
-  TypeFilter.both => l.typeBoth,
-};
+/// "Ausbildung + Duales Studium"; "All types" when every type is chosen.
+String typeFilterLabel(AppLocalizations l, Set<VacancyType> types) =>
+    kAllVacancyTypes.every(types.contains)
+    ? l.typeAll
+    : [
+        for (final t in VacancyType.values)
+          if (types.contains(t)) vacancyTypeLabel(l, t),
+      ].join(' + ');
 
 String vacancyTypeLabel(AppLocalizations l, VacancyType t) => switch (t) {
   VacancyType.ausbildung => l.typeAusbildung,
   VacancyType.praktikum => l.typePraktikum,
+  VacancyType.dualesStudium => l.typeDualesStudium,
 };
 
 String sortModeLabel(AppLocalizations l, SortMode m) => switch (m) {

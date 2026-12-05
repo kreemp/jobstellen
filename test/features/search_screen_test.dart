@@ -243,7 +243,7 @@ void main() {
 
     final q = _searched.single;
     expect(q.radiusKm, 25);
-    expect(q.types, TypeFilter.both);
+    expect(q.types, kAllVacancyTypes);
     expect(q.includeInitiative, isTrue);
     expect(q.keyword, isNull);
     expect(q.professionId, isNull);
@@ -274,7 +274,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('50 км'), findsWidgets);
 
-    await tester.tap(find.text('Praktikum'));
+    // All types start selected: deselect Ausbildung and Duales Studium.
+    await tester.tap(find.text('Ausbildung'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Duales Studium'));
     await tester.pumpAndSettle();
     final toggle = find.byType(Switch);
     await tester.ensureVisible(toggle);
@@ -285,7 +288,7 @@ void main() {
     final q = _searched.single;
     expect(q.city.name, 'Köln');
     expect(q.radiusKm, 50);
-    expect(q.types, TypeFilter.praktikum);
+    expect(q.types, {VacancyType.praktikum});
     expect(q.includeInitiative, isFalse);
   });
 
@@ -381,7 +384,7 @@ void main() {
     expect(find.text('Wunschberuf oder Stelle'), findsOneWidget);
     expect(find.text('Ort oder PLZ'), findsOneWidget);
     expect(find.text('Umkreis'), findsOneWidget);
-    expect(find.text('Beides'), findsOneWidget);
+    expect(find.text('Mehrfachauswahl möglich.'), findsOneWidget);
     expect(find.text('Firmen ohne Stellenangebote'), findsOneWidget);
     expect(find.text('Suchen'), findsOneWidget);
     expect(find.text('Mein Standort'), findsOneWidget);
@@ -534,7 +537,7 @@ void main() {
         professionId: 'koch',
         city: bremen,
         radiusKm: 50,
-        types: TypeFilter.ausbildung,
+        types: {VacancyType.ausbildung},
         includeInitiative: false,
         startYear: 2027,
         mySchool: SchoolLevel.realschule,
@@ -547,7 +550,7 @@ void main() {
       query: const SearchQuery(
         city: _koeln,
         radiusKm: 25,
-        types: TypeFilter.both,
+        types: kAllVacancyTypes,
         includeInitiative: true,
       ),
       createdAt: DateTime(2026, 12, 1),
@@ -577,7 +580,10 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.text('Все профессии · Köln · 25 км · Оба'), findsOneWidget);
+      expect(
+        find.text('Все профессии · Köln · 25 км · Все типы'),
+        findsOneWidget,
+      );
       expect(find.text('Ещё не запускался'), findsOneWidget);
     });
 
@@ -599,7 +605,7 @@ void main() {
       expect(q.professionId, 'koch');
       expect(q.city.name, 'Bremen');
       expect(q.radiusKm, 50);
-      expect(q.types, TypeFilter.ausbildung);
+      expect(q.types, {VacancyType.ausbildung});
       expect(q.includeInitiative, isFalse);
       expect(q.startYear, 2027);
       expect(q.mySchool, SchoolLevel.realschule);

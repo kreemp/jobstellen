@@ -26,11 +26,12 @@ CityPoint city(String name, {String? plz}) =>
 
 void main() {
   group('locale', () {
-    test('default locale de when system is en', () async {
+    test('en when system is en; de for an unsupported language', () async {
       final c = await makeContainer(system: const Locale('en', 'US'));
       expect(c.read(settingsProvider).locale, isNull);
-      expect(c.read(appLocaleProvider), const Locale('de'));
-      expect(c.read(contentLangProvider), 'de');
+      expect(c.read(appLocaleProvider), const Locale('en'));
+      expect(c.read(contentLangProvider), 'en');
+      expect(resolveAppLocale(null, const Locale('uk')), const Locale('uk'));
       expect(resolveAppLocale(null, const Locale('fr')), const Locale('de'));
     });
 

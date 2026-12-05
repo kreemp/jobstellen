@@ -54,7 +54,7 @@ Future<void> _pump(
   List<Uri>? opened,
   Locale system = const Locale('ru'),
 }) async {
-  tester.view.physicalSize = const Size(500, 1400);
+  tester.view.physicalSize = const Size(500, 1800);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({});
@@ -114,7 +114,9 @@ void main() {
     expect(find.text('Настройки'), findsOneWidget);
     expect(find.text('Версия 1.0.0'), findsOneWidget);
 
-    await tester.tap(find.text('Deutsch'));
+    await tester.tap(find.byKey(const Key('settings.language')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Deutsch').last);
     await tester.pumpAndSettle();
 
     expect(find.text('Einstellungen'), findsOneWidget);
@@ -183,6 +185,7 @@ void main() {
     ) async {
       final opened = <Uri>[];
       await _pump(tester, checkResult: _update, opened: opened);
+      await tester.ensureVisible(find.text('Проверить обновления'));
       await tester.tap(find.text('Проверить обновления'));
       await tester.pumpAndSettle();
       expect(find.text('Доступна версия 1.2.0'), findsOneWidget);
@@ -200,6 +203,7 @@ void main() {
         opened: opened,
         platform: TargetPlatform.windows,
       );
+      await tester.ensureVisible(find.text('Проверить обновления'));
       await tester.tap(find.text('Проверить обновления'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Скачать'));
@@ -218,6 +222,7 @@ void main() {
         ),
         opened: opened,
       );
+      await tester.ensureVisible(find.text('Проверить обновления'));
       await tester.tap(find.text('Проверить обновления'));
       await tester.pumpAndSettle();
       expect(
@@ -243,6 +248,7 @@ void main() {
         ),
         opened: opened,
       );
+      await tester.ensureVisible(find.text('Проверить обновления'));
       await tester.tap(find.text('Проверить обновления'));
       await tester.pumpAndSettle();
       expect(
@@ -277,6 +283,7 @@ void main() {
     ]) {
       testWidgets('shows message: $name', (tester) async {
         await _pump(tester, checkResult: result);
+        await tester.ensureVisible(find.text('Проверить обновления'));
         await tester.tap(find.text('Проверить обновления'));
         await tester.pumpAndSettle();
         expect(find.text(text), findsOneWidget);

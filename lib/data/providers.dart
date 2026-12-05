@@ -144,10 +144,10 @@ final professionIndexProvider = FutureProvider<ProfessionIndex>((ref) async {
   );
 }, retry: _noRetry);
 
-/// Content language for Wikidata/Wikipedia: `ru` if the effective UI locale
-/// is Russian, otherwise `de`.
+/// Content language for Wikidata/Wikipedia: the UI language (ru, de, en or
+/// uk); Wikidata falls back to German where that language is missing.
 final contentLangProvider = Provider<String>(
-  (ref) => ref.watch(appLocaleProvider).languageCode == 'ru' ? 'ru' : 'de',
+  (ref) => ref.watch(appLocaleProvider).languageCode,
 );
 
 final searchServiceProvider = FutureProvider<SearchService>(

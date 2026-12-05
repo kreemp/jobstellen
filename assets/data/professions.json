@@ -3,6 +3,8 @@
   "id": "koch",
   "de": "Koch/Köchin",
   "ru": "Повар",
+  "en": "Cook",
+  "uk": "Кухар",
   "synonyms": [
    "Küchenhelfer",
    "Köchin",
@@ -30,6 +32,8 @@
   "id": "fachkraft-gastgewerbe",
   "de": "Fachkraft im Gastgewerbe",
   "ru": "Специалист в гостиничном и ресторанном деле",
+  "en": "Hospitality specialist",
+  "uk": "Фахівець у готельно-ресторанному господарстві",
   "synonyms": [
    "Gastgewerbe",
    "работник гостиничного дела"
@@ -55,6 +59,8 @@
   "id": "restaurantfachmann",
   "de": "Restaurantfachmann/-frau",
   "ru": "Специалист по ресторанному сервису",
+  "en": "Restaurant specialist",
+  "uk": "Фахівець із ресторанного сервісу",
   "synonyms": [
    "Kellner",
    "Servicekraft",
@@ -76,6 +82,8 @@
   "id": "hotelfachmann",
   "de": "Hotelfachmann/-frau",
   "ru": "Специалист по гостиничному делу",
+  "en": "Hotel specialist",
+  "uk": "Фахівець із готельної справи",
   "synonyms": [
    "Rezeption",
    "администратор отеля",
@@ -96,6 +104,8 @@
   "id": "hotelkaufmann",
   "de": "Hotelkaufmann/-frau",
   "ru": "Коммерсант в гостиничном деле",
+  "en": "Hotel business manager",
+  "uk": "Комерсант у готельній справі",
   "synonyms": [
    "Hotelmanagement",
    "менеджер отеля"
@@ -114,6 +124,8 @@
   "id": "fachkraft-fuer-gastronomie",
   "de": "Fachkraft für Gastronomie",
   "ru": "Специалист по гастрономии",
+  "en": "Food service specialist",
+  "uk": "Фахівець із гастрономії",
   "synonyms": [
    "Gastronomie",
    "работник общепита"
@@ -134,6 +146,8 @@
   "id": "fachmann-systemgastronomie",
   "de": "Fachmann/-frau für Systemgastronomie",
   "ru": "Специалист по системной гастрономии",
+  "en": "System catering specialist",
+  "uk": "Фахівець із системної гастрономії",
   "synonyms": [
    "Fast Food",
    "фастфуд",
@@ -154,6 +168,8 @@
   "id": "baecker",
   "de": "Bäcker/in",
   "ru": "Пекарь",
+  "en": "Baker",
+  "uk": "Пекар",
   "synonyms": [
    "Bäckerei",
    "Backwaren",
@@ -180,6 +196,8 @@
   "id": "konditor",
   "de": "Konditor/in",
   "ru": "Кондитер",
+  "en": "Pastry chef",
+  "uk": "Кондитер",
   "synonyms": [
    "Patissier",
    "Torten",
@@ -206,6 +224,8 @@
   "id": "fleischer",
   "de": "Fleischer/in",
   "ru": "Мясник",
+  "en": "Butcher",
+  "uk": "М'ясник",
   "synonyms": [
    "Metzger",
    "Fleischerei",
@@ -232,6 +252,8 @@
   "id": "fachverkaeufer-lebensmittelhandwerk",
   "de": "Fachverkäufer/in im Lebensmittelhandwerk",
   "ru": "Продавец в пищевом ремесле",
+  "en": "Food trade sales specialist",
+  "uk": "Продавець у харчовому ремеслі",
   "synonyms": [
    "Bäckereiverkäufer",
    "продавец в пекарне",
@@ -252,6 +274,8 @@
   "id": "brauer-und-maelzer",
   "de": "Brauer/in und Mälzer/in",
   "ru": "Пивовар и солодовник",
+  "en": "Brewer and maltster",
+  "uk": "Пивовар і солодівник",
   "synonyms": [
    "Brauerei",
    "Bier",
@@ -271,6 +295,8 @@
   "id": "weintechnologe",
   "de": "Weintechnologe/-technologin",
   "ru": "Технолог виноделия",
+  "en": "Wine technologist",
+  "uk": "Технолог виноробства",
   "synonyms": [
    "Winzer",
    "Weinbau",
@@ -291,6 +317,8 @@
   "id": "fachkraft-lebensmitteltechnik",
   "de": "Fachkraft für Lebensmitteltechnik",
   "ru": "Специалист по пищевой технологии",
+  "en": "Food technology specialist",
+  "uk": "Фахівець із харчової технології",
   "synonyms": [
    "Lebensmittelproduktion",
    "пищевое производство"
@@ -302,6 +330,8 @@
   "id": "fachkraft-suesswarentechnik",
   "de": "Fachkraft für Süßwarentechnik",
   "ru": "Специалист по кондитерским изделиям",
+  "en": "Confectionery technology specialist",
+  "uk": "Фахівець із кондитерських виробів",
   "synonyms": [
    "Süßwaren",
    "сладости",
@@ -314,6 +344,8 @@
   "id": "milchtechnologe",
   "de": "Milchtechnologe/-technologin",
   "ru": "Технолог молочной продукции",
+  "en": "Dairy technologist",
+  "uk": "Технолог молочної продукції",
   "synonyms": [
    "Molkerei",
    "молочное производство"
@@ -325,6 +357,8 @@
   "id": "milchwirtschaftlicher-laborant",
   "de": "Milchwirtschaftliche/r Laborant/in",
   "ru": "Лаборант молочной промышленности",
+  "en": "Dairy laboratory technician",
+  "uk": "Лаборант молочної промисловості",
   "synonyms": [
    "Molkereilabor",
    "лаборант молочного производства"
@@ -336,6 +370,8 @@
   "id": "fachkraft-fruchtsafttechnik",
   "de": "Fachkraft für Fruchtsafttechnik",
   "ru": "Специалист по производству соков",
+  "en": "Fruit juice technology specialist",
+  "uk": "Фахівець із виробництва соків",
   "synonyms": [
    "Fruchtsaft",
    "соки"
@@ -347,6 +383,8 @@
   "id": "destillateur",
   "de": "Destillateur/in",
   "ru": "Винокур",
+  "en": "Distiller",
+  "uk": "Винокур",
   "synonyms": [
    "Brennerei",
    "спирт",
@@ -359,6 +397,8 @@
   "id": "bestattungsfachkraft",
   "de": "Bestattungsfachkraft",
   "ru": "Специалист по организации похорон",
+  "en": "Funeral specialist",
+  "uk": "Фахівець із організації похоронів",
   "synonyms": [
    "Bestatter",
    "ритуальные услуги"
@@ -377,6 +417,8 @@
   "id": "kaufmann-einzelhandel",
   "de": "Kaufmann/-frau im Einzelhandel",
   "ru": "Коммерсант в розничной торговле",
+  "en": "Retail clerk",
+  "uk": "Комерсант у роздрібній торгівлі",
   "synonyms": [
    "Einzelhandel",
    "Verkäufer",
@@ -399,6 +441,8 @@
   "id": "verkaeufer",
   "de": "Verkäufer/in",
   "ru": "Продавец",
+  "en": "Sales assistant",
+  "uk": "Продавець",
   "synonyms": [
    "Verkauf",
    "Handel",
@@ -420,6 +464,8 @@
   "id": "kaufmann-grosshandelsmanagement",
   "de": "Kaufmann/-frau für Groß- und Außenhandelsmanagement",
   "ru": "Коммерсант по управлению оптовой торговлей",
+  "en": "Wholesale and foreign trade management clerk",
+  "uk": "Комерсант з управління оптовою торгівлею",
   "synonyms": [
    "Außenhandelsmanagement",
    "внешняя торговля"
@@ -438,6 +484,8 @@
   "id": "kaufmann-e-commerce",
   "de": "Kaufmann/-frau im E-Commerce",
   "ru": "Коммерсант в электронной коммерции",
+  "en": "E-commerce clerk",
+  "uk": "Комерсант в електронній комерції",
   "synonyms": [
    "Online-Handel",
    "онлайн-торговля",
@@ -457,6 +505,8 @@
   "id": "kaufmann-bueromanagement",
   "de": "Kaufmann/-frau für Büromanagement",
   "ru": "Коммерсант по офисному менеджменту",
+  "en": "Office management clerk",
+  "uk": "Комерсант з офісного менеджменту",
   "synonyms": [
    "Büromanagement",
    "Bürokaufmann",
@@ -477,6 +527,8 @@
   "id": "kaufmann-digitalisierungsmanagement",
   "de": "Kaufmann/-frau für Digitalisierungsmanagement",
   "ru": "Коммерсант по управлению цифровизацией",
+  "en": "Digitalization management clerk",
+  "uk": "Комерсант з управління цифровізацією",
   "synonyms": [
    "Digitalisierung",
    "цифровизация"
@@ -496,6 +548,8 @@
   "id": "kaufmann-it-system-management",
   "de": "Kaufmann/-frau für IT-System-Management",
   "ru": "Коммерсант по управлению IT-системами",
+  "en": "IT system management clerk",
+  "uk": "Комерсант з управління IT-системами",
   "synonyms": [
    "IT-System-Management",
    "IT-менеджмент"
@@ -515,6 +569,8 @@
   "id": "industriekaufmann",
   "de": "Industriekaufmann/-frau",
   "ru": "Промышленный коммерсант",
+  "en": "Industrial clerk",
+  "uk": "Промисловий комерсант",
   "synonyms": [
    "Industriekaufleute",
    "Industrie",
@@ -534,6 +590,8 @@
   "id": "bankkaufmann",
   "de": "Bankkaufmann/-frau",
   "ru": "Банковский служащий",
+  "en": "Bank clerk",
+  "uk": "Банківський службовець",
   "synonyms": [
    "Bank",
    "Sparkasse",
@@ -554,6 +612,8 @@
   "id": "kaufmann-versicherungen-finanzanlagen",
   "de": "Kaufmann/-frau für Versicherungen und Finanzanlagen",
   "ru": "Коммерсант по страхованию и финансовым вложениям",
+  "en": "Insurance and financial investments clerk",
+  "uk": "Комерсант зі страхування та фінансових вкладень",
   "synonyms": [
    "Versicherungskaufmann",
    "страховой агент",
@@ -573,6 +633,8 @@
   "id": "immobilienkaufmann",
   "de": "Immobilienkaufmann/-frau",
   "ru": "Коммерсант по недвижимости",
+  "en": "Real estate clerk",
+  "uk": "Комерсант з нерухомості",
   "synonyms": [
    "Immobilien",
    "Makler",
@@ -593,6 +655,8 @@
   "id": "steuerfachangestellter",
   "de": "Steuerfachangestellte/r",
   "ru": "Налоговый ассистент",
+  "en": "Tax clerk",
+  "uk": "Податковий асистент",
   "synonyms": [
    "Steuerberater",
    "Steuerkanzlei",
@@ -612,6 +676,8 @@
   "id": "rechtsanwaltsfachangestellter",
   "de": "Rechtsanwaltsfachangestellte/r",
   "ru": "Помощник адвоката",
+  "en": "Law firm clerk",
+  "uk": "Помічник адвоката",
   "synonyms": [
    "Anwaltsgehilfe",
    "Kanzlei",
@@ -632,6 +698,8 @@
   "id": "notarfachangestellter",
   "de": "Notarfachangestellte/r",
   "ru": "Помощник нотариуса",
+  "en": "Notary clerk",
+  "uk": "Помічник нотаріуса",
   "synonyms": [
    "Notar",
    "нотариальный ассистент"
@@ -650,6 +718,8 @@
   "id": "rechtsanwalts-und-notarfachangestellter",
   "de": "Rechtsanwalts- und Notarfachangestellte/r",
   "ru": "Помощник адвоката и нотариуса",
+  "en": "Law firm and notary clerk",
+  "uk": "Помічник адвоката і нотаріуса",
   "synonyms": [
    "Anwaltskanzlei",
    "Notariat",
@@ -670,6 +740,8 @@
   "id": "verwaltungsfachangestellter",
   "de": "Verwaltungsfachangestellte/r",
   "ru": "Служащий администрации",
+  "en": "Public administration clerk",
+  "uk": "Службовець адміністрації",
   "synonyms": [
    "Verwaltung",
    "Behörde",
@@ -691,6 +763,8 @@
   "id": "sozialversicherungsfachangestellter",
   "de": "Sozialversicherungsfachangestellte/r",
   "ru": "Специалист по социальному страхованию",
+  "en": "Social insurance clerk",
+  "uk": "Фахівець із соціального страхування",
   "synonyms": [
    "Krankenkasse",
    "Rentenversicherung",
@@ -710,6 +784,8 @@
   "id": "fachangestellter-arbeitsmarktdienstleistungen",
   "de": "Fachangestellte/r für Arbeitsmarktdienstleistungen",
   "ru": "Специалист по услугам рынка труда",
+  "en": "Employment services clerk",
+  "uk": "Фахівець із послуг ринку праці",
   "synonyms": [
    "Arbeitsagentur",
    "Jobcenter",
@@ -729,6 +805,8 @@
   "id": "personaldienstleistungskaufmann",
   "de": "Personaldienstleistungskaufmann/-frau",
   "ru": "Коммерсант по кадровым услугам",
+  "en": "Personnel services clerk",
+  "uk": "Комерсант з кадрових послуг",
   "synonyms": [
    "Personalvermittlung",
    "Zeitarbeit",
@@ -749,6 +827,8 @@
   "id": "kaufmann-marketingkommunikation",
   "de": "Kaufmann/-frau für Marketingkommunikation",
   "ru": "Коммерсант по маркетинговым коммуникациям",
+  "en": "Marketing communications clerk",
+  "uk": "Комерсант з маркетингових комунікацій",
   "synonyms": [
    "Marketing",
    "Werbung",
@@ -770,6 +850,8 @@
   "id": "kaufmann-spedition-logistik",
   "de": "Kaufmann/-frau für Spedition und Logistikdienstleistung",
   "ru": "Коммерсант по экспедированию и логистике",
+  "en": "Freight forwarding and logistics clerk",
+  "uk": "Комерсант з експедирування та логістики",
   "synonyms": [
    "Spedition",
    "Logistik",
@@ -791,6 +873,8 @@
   "id": "kaufmann-verkehrsservice",
   "de": "Kaufmann/-frau für Verkehrsservice",
   "ru": "Коммерсант по транспортному сервису",
+  "en": "Transport services clerk",
+  "uk": "Комерсант з транспортного сервісу",
   "synonyms": [
    "Bahn",
    "Verkehrsbetriebe",
@@ -803,6 +887,8 @@
   "id": "kaufmann-tourismus-freizeit",
   "de": "Kaufmann/-frau für Tourismus und Freizeit",
   "ru": "Коммерсант по туризму и досугу",
+  "en": "Tourism and leisure clerk",
+  "uk": "Комерсант з туризму та дозвілля",
   "synonyms": [
    "Tourismus",
    "Freizeit",
@@ -822,6 +908,8 @@
   "id": "kaufmann-privat-geschaeftsreisen",
   "de": "Kaufmann/-frau für Privat- und Geschäftsreisen",
   "ru": "Коммерсант по частным и деловым поездкам",
+  "en": "Leisure and business travel clerk",
+  "uk": "Комерсант з приватних і ділових поїздок",
   "synonyms": [
    "Reisebüro",
    "Reisekaufmann",
@@ -842,6 +930,8 @@
   "id": "kaufmann-hotelmanagement",
   "de": "Kaufmann/-frau für Hotelmanagement",
   "ru": "Коммерсант по управлению отелем",
+  "en": "Hotel management clerk",
+  "uk": "Комерсант з управління готелем",
   "synonyms": [
    "Hotelmanagement",
    "гостиничный менеджмент"
@@ -860,6 +950,8 @@
   "id": "veranstaltungskaufmann",
   "de": "Veranstaltungskaufmann/-frau",
   "ru": "Коммерсант по организации мероприятий",
+  "en": "Event management clerk",
+  "uk": "Комерсант з організації заходів",
   "synonyms": [
    "Eventmanagement",
    "Event",
@@ -873,6 +965,8 @@
   "id": "sport-und-fitnesskaufmann",
   "de": "Sport- und Fitnesskaufmann/-frau",
   "ru": "Коммерсант в спорте и фитнесе",
+  "en": "Sports and fitness clerk",
+  "uk": "Комерсант у спорті та фітнесі",
   "synonyms": [
    "Fitnessstudio",
    "Fitness",
@@ -893,6 +987,8 @@
   "id": "kaufmann-gesundheitswesen",
   "de": "Kaufmann/-frau im Gesundheitswesen",
   "ru": "Коммерсант в здравоохранении",
+  "en": "Healthcare clerk",
+  "uk": "Комерсант в охороні здоров'я",
   "synonyms": [
    "Gesundheitsverwaltung",
    "Krankenhausverwaltung",
@@ -912,6 +1008,8 @@
   "id": "kaufmann-audiovisuelle-medien",
   "de": "Kaufmann/-frau für audiovisuelle Medien",
   "ru": "Коммерсант по аудиовизуальным медиа",
+  "en": "Audiovisual media clerk",
+  "uk": "Комерсант з аудіовізуальних медіа",
   "synonyms": [
    "Medien",
    "Film",
@@ -925,6 +1023,8 @@
   "id": "buchhaendler",
   "de": "Buchhändler/in",
   "ru": "Книготорговец",
+  "en": "Bookseller",
+  "uk": "Книготорговець",
   "synonyms": [
    "Buchhandlung",
    "Buchhandel",
@@ -945,6 +1045,8 @@
   "id": "medienkaufmann",
   "de": "Medienkaufmann/-frau Digital und Print",
   "ru": "Медиакоммерсант (цифровые и печатные медиа)",
+  "en": "Media clerk – digital and print",
+  "uk": "Медіакомерсант (цифрові та друковані медіа)",
   "synonyms": [
    "Verlag",
    "Medien",
@@ -964,6 +1066,8 @@
   "id": "fachangestellter-medien-informationsdienste",
   "de": "Fachangestellte/r für Medien- und Informationsdienste",
   "ru": "Специалист по медиа и информационным службам",
+  "en": "Media and information services specialist",
+  "uk": "Фахівець із медіа та інформаційних служб",
   "synonyms": [
    "Bibliothek",
    "Archiv",
@@ -984,6 +1088,8 @@
   "id": "investmentfondskaufmann",
   "de": "Investmentfondskaufmann/-frau",
   "ru": "Коммерсант по инвестиционным фондам",
+  "en": "Investment fund clerk",
+  "uk": "Комерсант з інвестиційних фондів",
   "synonyms": [
    "Fonds",
    "Kapitalanlage",
@@ -1003,6 +1109,8 @@
   "id": "finanzassistent",
   "de": "Finanzassistent/in",
   "ru": "Финансовый ассистент",
+  "en": "Financial assistant",
+  "uk": "Фінансовий асистент",
   "synonyms": [
    "Finanzen",
    "финансы",
@@ -1022,6 +1130,8 @@
   "id": "fluggeraetmechaniker",
   "de": "Fluggerätmechaniker/in",
   "ru": "Механик авиационной техники",
+  "en": "Aircraft mechanic",
+  "uk": "Механік авіаційної техніки",
   "synonyms": [
    "Flugzeugmechaniker",
    "Flughafen",
@@ -1042,6 +1152,8 @@
   "id": "luftverkehrskaufmann",
   "de": "Luftverkehrskaufmann/-frau",
   "ru": "Коммерсант в воздушном транспорте",
+  "en": "Air transport clerk",
+  "uk": "Комерсант у повітряному транспорті",
   "synonyms": [
    "Flughafen",
    "Airline",
@@ -1062,6 +1174,8 @@
   "id": "fluggeraeteelektroniker",
   "de": "Fluggerätelektroniker/in",
   "ru": "Электронщик авиационной техники",
+  "en": "Aircraft electronics technician",
+  "uk": "Електронік авіаційної техніки",
   "synonyms": [
    "Avionik",
    "авионика"
@@ -1073,6 +1187,8 @@
   "id": "fachkraft-lagerlogistik",
   "de": "Fachkraft für Lagerlogistik",
   "ru": "Специалист по складской логистике",
+  "en": "Warehouse logistics specialist",
+  "uk": "Фахівець зі складської логістики",
   "synonyms": [
    "Lagerist",
    "Lager",
@@ -1086,6 +1202,8 @@
   "id": "fachlagerist",
   "de": "Fachlagerist/in",
   "ru": "Квалифицированный кладовщик",
+  "en": "Warehouse specialist",
+  "uk": "Кваліфікований комірник",
   "synonyms": [
    "Lagerarbeiter",
    "Lagerhelfer",
@@ -1098,6 +1216,8 @@
   "id": "fachkraft-kurier-express-post",
   "de": "Fachkraft für Kurier-, Express- und Postdienstleistungen",
   "ru": "Специалист по курьерским, экспресс и почтовым услугам",
+  "en": "Courier, express and postal services specialist",
+  "uk": "Фахівець із кур'єрських, експрес- і поштових послуг",
   "synonyms": [
    "Paketzusteller",
    "Post",
@@ -1118,6 +1238,8 @@
   "id": "fachkraft-hafenlogistik",
   "de": "Fachkraft für Hafenlogistik",
   "ru": "Специалист по портовой логистике",
+  "en": "Port logistics specialist",
+  "uk": "Фахівець із портової логістики",
   "synonyms": [
    "Hafen",
    "порт"
@@ -1129,6 +1251,8 @@
   "id": "berufskraftfahrer",
   "de": "Berufskraftfahrer/in",
   "ru": "Профессиональный водитель",
+  "en": "Professional driver",
+  "uk": "Професійний водій",
   "synonyms": [
    "LKW-Fahrer",
    "Busfahrer",
@@ -1142,6 +1266,8 @@
   "id": "eisenbahner-betriebsdienst",
   "de": "Eisenbahner/in im Betriebsdienst",
   "ru": "Железнодорожник (эксплуатация)",
+  "en": "Railway operations worker",
+  "uk": "Залізничник (експлуатація)",
   "synonyms": [
    "Lokführer",
    "Bahn",
@@ -1162,6 +1288,8 @@
   "id": "fachkraft-schutz-sicherheit",
   "de": "Fachkraft für Schutz und Sicherheit",
   "ru": "Специалист по охране и безопасности",
+  "en": "Protection and security specialist",
+  "uk": "Фахівець з охорони та безпеки",
   "synonyms": [
    "Sicherheitsdienst",
    "охранник",
@@ -1181,6 +1309,8 @@
   "id": "servicekraft-schutz-sicherheit",
   "de": "Servicekraft für Schutz und Sicherheit",
   "ru": "Сотрудник службы безопасности",
+  "en": "Protection and security service worker",
+  "uk": "Співробітник служби безпеки",
   "synonyms": [
    "Wachdienst",
    "охрана"
@@ -1199,6 +1329,8 @@
   "id": "binnenschiffer",
   "de": "Binnenschiffer/in",
   "ru": "Речной судоводитель",
+  "en": "Inland waterway sailor",
+  "uk": "Річковий судноводій",
   "synonyms": [
    "Schiffer",
    "Binnenschifffahrt",
@@ -1211,6 +1343,8 @@
   "id": "schiffsmechaniker",
   "de": "Schiffsmechaniker/in",
   "ru": "Судовой механик",
+  "en": "Ship mechanic",
+  "uk": "Судновий механік",
   "synonyms": [
    "Seemann",
    "Seeschifffahrt",
@@ -1224,6 +1358,8 @@
   "id": "fachinformatiker",
   "de": "Fachinformatiker/in",
   "ru": "Программист (Фахинформатик)",
+  "en": "IT specialist",
+  "uk": "Програміст (Fachinformatiker)",
   "synonyms": [
    "IT",
    "Informatiker",
@@ -1246,6 +1382,8 @@
   "id": "fachinformatiker-anwendungsentwicklung",
   "de": "Fachinformatiker/in - Anwendungsentwicklung",
   "ru": "Программист (разработка приложений)",
+  "en": "IT specialist – application development",
+  "uk": "Програміст (розроблення застосунків)",
   "synonyms": [
    "Softwareentwickler",
    "Programmierer",
@@ -1267,6 +1405,8 @@
   "id": "fachinformatiker-systemintegration",
   "de": "Fachinformatiker/in - Systemintegration",
   "ru": "Системный администратор (интеграция систем)",
+  "en": "IT specialist – system integration",
+  "uk": "Системний адміністратор (інтеграція систем)",
   "synonyms": [
    "Systemadministrator",
    "IT-Administrator",
@@ -1288,6 +1428,8 @@
   "id": "fachinformatiker-daten-und-prozessanalyse",
   "de": "Fachinformatiker/in - Daten- und Prozessanalyse",
   "ru": "Аналитик данных и процессов",
+  "en": "IT specialist – data and process analysis",
+  "uk": "Аналітик даних і процесів",
   "synonyms": [
    "Datenanalyse",
    "аналитик данных",
@@ -1308,6 +1450,8 @@
   "id": "fachinformatiker-digitale-vernetzung",
   "de": "Fachinformatiker/in - Digitale Vernetzung",
   "ru": "Специалист по цифровым сетям",
+  "en": "IT specialist – digital networking",
+  "uk": "Фахівець із цифрових мереж",
   "synonyms": [
    "Vernetzung",
    "IoT",
@@ -1329,6 +1473,8 @@
   "id": "it-systemelektroniker",
   "de": "IT-Systemelektroniker/in",
   "ru": "IT-системный электронщик",
+  "en": "IT systems electronics technician",
+  "uk": "IT-системний електронік",
   "synonyms": [
    "IT-Elektroniker",
    "Netzwerktechnik",
@@ -1349,6 +1495,8 @@
   "id": "mathematisch-technischer-softwareentwickler",
   "de": "Mathematisch-technische/r Softwareentwickler/in",
   "ru": "Математико-технический разработчик ПО",
+  "en": "Mathematical-technical software developer",
+  "uk": "Математико-технічний розробник ПЗ",
   "synonyms": [
    "Mathe",
    "Softwareentwicklung",
@@ -1370,6 +1518,8 @@
   "id": "mediengestalter-digital-print",
   "de": "Mediengestalter/in Digital und Print",
   "ru": "Медиадизайнер (цифровые и печатные медиа)",
+  "en": "Media designer – digital and print",
+  "uk": "Медіадизайнер (цифрові та друковані медіа)",
   "synonyms": [
    "Grafikdesign",
    "Grafiker",
@@ -1396,6 +1546,8 @@
   "id": "mediengestalter-bild-und-ton",
   "de": "Mediengestalter/in Bild und Ton",
   "ru": "Медиадизайнер (изображение и звук)",
+  "en": "Media designer – image and sound",
+  "uk": "Медіадизайнер (зображення та звук)",
   "synonyms": [
    "Video",
    "Tontechnik",
@@ -1409,6 +1561,8 @@
   "id": "medientechnologe-druck",
   "de": "Medientechnologe/-technologin Druck",
   "ru": "Медиатехнолог (печать)",
+  "en": "Media technologist – printing",
+  "uk": "Медіатехнолог (друк)",
   "synonyms": [
    "Drucker",
    "Druckerei",
@@ -1429,6 +1583,8 @@
   "id": "medientechnologe-siebdruck",
   "de": "Medientechnologe/-technologin Siebdruck",
   "ru": "Медиатехнолог (трафаретная печать)",
+  "en": "Media technologist – screen printing",
+  "uk": "Медіатехнолог (трафаретний друк)",
   "synonyms": [
    "Siebdruck",
    "шелкография"
@@ -1447,6 +1603,8 @@
   "id": "medientechnologe-druckverarbeitung",
   "de": "Medientechnologe/-technologin Druckverarbeitung",
   "ru": "Медиатехнолог (послепечатная обработка)",
+  "en": "Media technologist – print finishing",
+  "uk": "Медіатехнолог (післядрукарська обробка)",
   "synonyms": [
    "Druckweiterverarbeitung",
    "послепечатная обработка"
@@ -1465,6 +1623,8 @@
   "id": "packmitteltechnologe",
   "de": "Packmitteltechnologe/-technologin",
   "ru": "Технолог упаковочных материалов",
+  "en": "Packaging technologist",
+  "uk": "Технолог пакувальних матеріалів",
   "synonyms": [
    "Verpackung",
    "упаковка"
@@ -1476,6 +1636,8 @@
   "id": "buchbinder",
   "de": "Buchbinder/in",
   "ru": "Переплётчик",
+  "en": "Bookbinder",
+  "uk": "Палітурник",
   "synonyms": [
    "Buchbinderei",
    "книжный переплёт"
@@ -1494,6 +1656,8 @@
   "id": "fotograf",
   "de": "Fotograf/in",
   "ru": "Фотограф",
+  "en": "Photographer",
+  "uk": "Фотограф",
   "synonyms": [
    "Fotografie",
    "Fotostudio",
@@ -1520,6 +1684,8 @@
   "id": "fotomedienfachmann",
   "de": "Fotomedienfachmann/-frau",
   "ru": "Специалист по фотомедиа",
+  "en": "Photo media specialist",
+  "uk": "Фахівець із фотомедіа",
   "synonyms": [
    "Fotolabor",
    "фотолаборатория"
@@ -1538,6 +1704,8 @@
   "id": "film-und-videoeditor",
   "de": "Film- und Videoeditor/in",
   "ru": "Видеомонтажёр",
+  "en": "Film and video editor",
+  "uk": "Відеомонтажер",
   "synonyms": [
    "Schnitt",
    "Videoschnitt",
@@ -1551,6 +1719,8 @@
   "id": "bauzeichner",
   "de": "Bauzeichner/in",
   "ru": "Чертёжник-строитель",
+  "en": "Architectural draftsperson",
+  "uk": "Кресляр-будівельник",
   "synonyms": [
    "Zeichner",
    "Architekturbüro",
@@ -1571,6 +1741,8 @@
   "id": "technischer-systemplaner",
   "de": "Technische/r Systemplaner/in",
   "ru": "Технический проектировщик систем",
+  "en": "Technical systems planner",
+  "uk": "Технічний проєктувальник систем",
   "synonyms": [
    "Systemplaner",
    "Konstruktion",
@@ -1590,6 +1762,8 @@
   "id": "technischer-produktdesigner",
   "de": "Technische/r Produktdesigner/in",
   "ru": "Технический продакт-дизайнер",
+  "en": "Technical product designer",
+  "uk": "Технічний продакт-дизайнер",
   "synonyms": [
    "Konstruktion",
    "CAD",
@@ -1610,6 +1784,8 @@
   "id": "technischer-modellbauer",
   "de": "Technische/r Modellbauer/in",
   "ru": "Технический макетчик",
+  "en": "Technical model maker",
+  "uk": "Технічний макетник",
   "synonyms": [
    "Modellbau",
    "моделирование"
@@ -1621,6 +1797,8 @@
   "id": "vermessungstechniker",
   "de": "Vermessungstechniker/in",
   "ru": "Геодезист-техник",
+  "en": "Surveying technician",
+  "uk": "Геодезист-технік",
   "synonyms": [
    "Vermessung",
    "Geodäsie",
@@ -1640,6 +1818,8 @@
   "id": "geomatiker",
   "de": "Geomatiker/in",
   "ru": "Геоматик",
+  "en": "Geomatics technician",
+  "uk": "Геоматик",
   "synonyms": [
    "Kartografie",
    "GIS",
@@ -1659,6 +1839,8 @@
   "id": "kartograph",
   "de": "Kartograf/in",
   "ru": "Картограф",
+  "en": "Cartographer",
+  "uk": "Картограф",
   "synonyms": [
    "Karten",
    "карты"
@@ -1670,6 +1852,8 @@
   "id": "bauwerksmechaniker",
   "de": "Bauwerksmechaniker/in für Abbruch und Betontrenntechnik",
   "ru": "Механик по сносу и резке бетона",
+  "en": "Structural demolition and concrete cutting mechanic",
+  "uk": "Механік зі знесення та різання бетону",
   "synonyms": [
    "Abbruch",
    "снос"
@@ -1681,6 +1865,8 @@
   "id": "maurer",
   "de": "Maurer/in",
   "ru": "Каменщик",
+  "en": "Bricklayer",
+  "uk": "Муляр",
   "synonyms": [
    "Mauer",
    "Bau",
@@ -1701,6 +1887,8 @@
   "id": "beton-und-stahlbetonbauer",
   "de": "Beton- und Stahlbetonbauer/in",
   "ru": "Бетонщик и арматурщик",
+  "en": "Concrete and reinforced concrete builder",
+  "uk": "Бетонник і арматурник",
   "synonyms": [
    "Betonbauer",
    "бетонные работы"
@@ -1719,6 +1907,8 @@
   "id": "zimmerer",
   "de": "Zimmerer/Zimmerin",
   "ru": "Плотник-кровельщик",
+  "en": "Carpenter (timber construction)",
+  "uk": "Тесля-покрівельник",
   "synonyms": [
    "Zimmermann",
    "Holzbau",
@@ -1738,6 +1928,8 @@
   "id": "dachdecker",
   "de": "Dachdecker/in",
   "ru": "Кровельщик",
+  "en": "Roofer",
+  "uk": "Покрівельник",
   "synonyms": [
    "Dach",
    "Dachdeckerei",
@@ -1758,6 +1950,8 @@
   "id": "tiefbaufacharbeiter",
   "de": "Tiefbaufacharbeiter/in",
   "ru": "Квалифицированный рабочий подземного строительства",
+  "en": "Civil engineering worker",
+  "uk": "Кваліфікований робітник підземного будівництва",
   "synonyms": [
    "Tiefbau",
    "подземное строительство"
@@ -1776,6 +1970,8 @@
   "id": "strassenbauer",
   "de": "Straßenbauer/in",
   "ru": "Дорожный строитель",
+  "en": "Road builder",
+  "uk": "Дорожній будівельник",
   "synonyms": [
    "Straßenbau",
    "Asphalt",
@@ -1795,6 +1991,8 @@
   "id": "kanalbauer",
   "de": "Kanalbauer/in",
   "ru": "Строитель канализации",
+  "en": "Sewer builder",
+  "uk": "Будівельник каналізації",
   "synonyms": [
    "Kanal",
    "канализация"
@@ -1806,6 +2004,8 @@
   "id": "rohrleitungsbauer",
   "de": "Rohrleitungsbauer/in",
   "ru": "Строитель трубопроводов",
+  "en": "Pipeline builder",
+  "uk": "Будівельник трубопроводів",
   "synonyms": [
    "Rohrleitung",
    "трубопровод"
@@ -1817,6 +2017,8 @@
   "id": "brunnenbauer",
   "de": "Brunnenbauer/in",
   "ru": "Строитель колодцев",
+  "en": "Well builder",
+  "uk": "Будівельник колодязів",
   "synonyms": [
    "Brunnen",
    "колодцы"
@@ -1828,6 +2030,8 @@
   "id": "gleisbauer",
   "de": "Gleisbauer/in",
   "ru": "Строитель железнодорожных путей",
+  "en": "Track builder",
+  "uk": "Будівельник залізничних колій",
   "synonyms": [
    "Gleis",
    "рельсы",
@@ -1840,6 +2044,8 @@
   "id": "spezialtiefbauer",
   "de": "Spezialtiefbauer/in",
   "ru": "Специалист по специальному подземному строительству",
+  "en": "Specialist foundation engineer",
+  "uk": "Фахівець зі спеціального підземного будівництва",
   "synonyms": [
    "Tiefbau",
    "фундаменты"
@@ -1851,6 +2057,8 @@
   "id": "stuckateur",
   "de": "Stuckateur/in",
   "ru": "Штукатур-лепщик",
+  "en": "Plasterer",
+  "uk": "Штукатур-ліпник",
   "synonyms": [
    "Putz",
    "Verputzer",
@@ -1870,6 +2078,8 @@
   "id": "trockenbaumonteur",
   "de": "Trockenbaumonteur/in",
   "ru": "Монтажник сухого строительства",
+  "en": "Drywall installer",
+  "uk": "Монтажник сухого будівництва",
   "synonyms": [
    "Trockenbau",
    "гипсокартон"
@@ -1888,6 +2098,8 @@
   "id": "fliesenleger",
   "de": "Fliesen-, Platten- und Mosaikleger/in",
   "ru": "Плиточник и мозаичник",
+  "en": "Tile, slab and mosaic layer",
+  "uk": "Плиточник і мозаїчник",
   "synonyms": [
    "Fliesenleger",
    "плитка",
@@ -1907,6 +2119,8 @@
   "id": "estrichleger",
   "de": "Estrichleger/in",
   "ru": "Укладчик стяжки",
+  "en": "Screed layer",
+  "uk": "Укладальник стяжки",
   "synonyms": [
    "Estrich",
    "стяжка пола"
@@ -1918,6 +2132,8 @@
   "id": "isolierer",
   "de": "Wärme-, Kälte- und Schallschutzisolierer/in",
   "ru": "Изолировщик (тепло, холод, звук)",
+  "en": "Thermal, cold and sound insulation installer",
+  "uk": "Ізолювальник (тепло, холод, звук)",
   "synonyms": [
    "Isolierer",
    "Dämmung",
@@ -1930,6 +2146,8 @@
   "id": "maler-und-lackierer",
   "de": "Maler/in und Lackierer/in",
   "ru": "Маляр и лакировщик",
+  "en": "Painter and varnisher",
+  "uk": "Маляр і лакувальник",
   "synonyms": [
    "Maler",
    "Lackierer",
@@ -1950,6 +2168,8 @@
   "id": "fahrzeuglackierer",
   "de": "Fahrzeuglackierer/in",
   "ru": "Автомобильный маляр",
+  "en": "Vehicle painter",
+  "uk": "Автомобільний маляр",
   "synonyms": [
    "Autolackierer",
    "Lackierer",
@@ -1975,6 +2195,8 @@
   "id": "bauten-und-objektbeschichter",
   "de": "Bauten- und Objektbeschichter/in",
   "ru": "Специалист по покрытиям зданий и объектов",
+  "en": "Building and object coater",
+  "uk": "Фахівець із покриттів будівель і об'єктів",
   "synonyms": [
    "Beschichter",
    "покрытия"
@@ -1993,6 +2215,8 @@
   "id": "glaser",
   "de": "Glaser/in",
   "ru": "Стекольщик",
+  "en": "Glazier",
+  "uk": "Скляр",
   "synonyms": [
    "Glas",
    "Fensterbau",
@@ -2012,6 +2236,8 @@
   "id": "fensterbauer",
   "de": "Fenster-/Türenbauer",
   "ru": "Мастер по окнам и дверям",
+  "en": "Window and door builder",
+  "uk": "Майстер із вікон і дверей",
   "synonyms": [
    "Fensterbau",
    "окна"
@@ -2030,6 +2256,8 @@
   "id": "rollladen-und-sonnenschutzmechatroniker",
   "de": "Rollladen- und Sonnenschutzmechatroniker/in",
   "ru": "Мехатроник жалюзи и солнцезащитных систем",
+  "en": "Roller shutter and sun protection mechatronics technician",
+  "uk": "Мехатронік жалюзі та сонцезахисних систем",
   "synonyms": [
    "Rollladen",
    "жалюзи"
@@ -2041,6 +2269,8 @@
   "id": "parkettleger",
   "de": "Parkettleger/in",
   "ru": "Паркетчик",
+  "en": "Parquet layer",
+  "uk": "Паркетник",
   "synonyms": [
    "Parkett",
    "паркет"
@@ -2059,6 +2289,8 @@
   "id": "raumausstatter",
   "de": "Raumausstatter/in",
   "ru": "Декоратор интерьеров",
+  "en": "Interior decorator",
+  "uk": "Декоратор інтер'єрів",
   "synonyms": [
    "Polsterer",
    "Gardinen",
@@ -2080,6 +2312,8 @@
   "id": "tischler",
   "de": "Tischler/in",
   "ru": "Столяр",
+  "en": "Joiner",
+  "uk": "Столяр",
   "synonyms": [
    "Schreiner",
    "Möbel",
@@ -2100,6 +2334,8 @@
   "id": "holzmechaniker",
   "de": "Holzmechaniker/in",
   "ru": "Механик по дереву",
+  "en": "Wood mechanic",
+  "uk": "Механік з деревини",
   "synonyms": [
    "Holzverarbeitung",
    "деревообработка"
@@ -2118,6 +2354,8 @@
   "id": "holzbearbeitungsmechaniker",
   "de": "Holzbearbeitungsmechaniker/in",
   "ru": "Механик деревообработки",
+  "en": "Woodworking mechanic",
+  "uk": "Механік деревообробки",
   "synonyms": [
    "Sägewerk",
    "лесопилка"
@@ -2136,6 +2374,8 @@
   "id": "bootsbauer",
   "de": "Boots- und Schiffbauer/in",
   "ru": "Строитель лодок и судов",
+  "en": "Boat and ship builder",
+  "uk": "Будівельник човнів і суден",
   "synonyms": [
    "Bootsbau",
    "Werft",
@@ -2156,6 +2396,8 @@
   "id": "segelmacher",
   "de": "Segelmacher/in",
   "ru": "Парусный мастер",
+  "en": "Sailmaker",
+  "uk": "Майстер вітрил",
   "synonyms": [
    "Segel",
    "паруса"
@@ -2174,6 +2416,8 @@
   "id": "fachkraft-abwassertechnik",
   "de": "Fachkraft für Abwassertechnik",
   "ru": "Специалист по водоотведению",
+  "en": "Wastewater technology specialist",
+  "uk": "Фахівець із водовідведення",
   "synonyms": [
    "Abwasser",
    "Kläranlage",
@@ -2186,6 +2430,8 @@
   "id": "fachkraft-wasserversorgungstechnik",
   "de": "Fachkraft für Wasserversorgungstechnik",
   "ru": "Специалист по водоснабжению",
+  "en": "Water supply technology specialist",
+  "uk": "Фахівець із водопостачання",
   "synonyms": [
    "Wasserwerk",
    "водоснабжение"
@@ -2204,6 +2450,8 @@
   "id": "fachkraft-kreislauf-abfallwirtschaft",
   "de": "Fachkraft für Kreislauf- und Abfallwirtschaft",
   "ru": "Специалист по циркулярной экономике и отходам",
+  "en": "Recycling and waste management specialist",
+  "uk": "Фахівець із циркулярної економіки та відходів",
   "synonyms": [
    "Müllabfuhr",
    "Recycling",
@@ -2223,6 +2471,8 @@
   "id": "fachkraft-rohr-kanal-industrieservice",
   "de": "Fachkraft für Rohr-, Kanal- und Industrieservice",
   "ru": "Специалист по трубам, канализации и промышленному сервису",
+  "en": "Pipe, sewer and industrial services specialist",
+  "uk": "Фахівець із труб, каналізації та промислового сервісу",
   "synonyms": [
    "Kanalreinigung",
    "прочистка труб"
@@ -2234,6 +2484,8 @@
   "id": "umwelttechnologe-abwasser",
   "de": "Umwelttechnologe/-technologin für Abwasserbewirtschaftung",
   "ru": "Экотехнолог (сточные воды)",
+  "en": "Environmental technologist – wastewater management",
+  "uk": "Екотехнолог (стічні води)",
   "synonyms": [
    "Abwasser",
    "Umwelttechnik",
@@ -2246,6 +2498,8 @@
   "id": "umwelttechnologe-wasserversorgung",
   "de": "Umwelttechnologe/-technologin für Wasserversorgung",
   "ru": "Экотехнолог (водоснабжение)",
+  "en": "Environmental technologist – water supply",
+  "uk": "Екотехнолог (водопостачання)",
   "synonyms": [
    "Wasser",
    "вода"
@@ -2257,6 +2511,8 @@
   "id": "umwelttechnologe-rohrnetze",
   "de": "Umwelttechnologe/-technologin für Rohrleitungsnetze und Industrieanlagen",
   "ru": "Экотехнолог (трубопроводные сети)",
+  "en": "Environmental technologist – pipe networks and industrial plants",
+  "uk": "Екотехнолог (трубопровідні мережі)",
   "synonyms": [
    "Rohrnetz",
    "сети"
@@ -2268,6 +2524,8 @@
   "id": "umwelttechnologe-kreislaufwirtschaft",
   "de": "Umwelttechnologe/-technologin für Kreislauf- und Abfallwirtschaft",
   "ru": "Экотехнолог (циркулярная экономика)",
+  "en": "Environmental technologist – recycling and waste management",
+  "uk": "Екотехнолог (циркулярна економіка)",
   "synonyms": [
    "Abfall",
    "отходы"
@@ -2279,6 +2537,8 @@
   "id": "anlagenmechaniker-shk",
   "de": "Anlagenmechaniker/in für Sanitär-, Heizungs- und Klimatechnik",
   "ru": "Механик по сантехнике, отоплению и климатической технике",
+  "en": "Plant mechanic – plumbing, heating and air conditioning",
+  "uk": "Механік із сантехніки, опалення та кліматичної техніки",
   "synonyms": [
    "SHK",
    "Klempner",
@@ -2301,6 +2561,8 @@
   "id": "klempner",
   "de": "Klempner/in",
   "ru": "Жестянщик-сантехник",
+  "en": "Sheet metal plumber",
+  "uk": "Бляхар-сантехнік",
   "synonyms": [
    "Spengler",
    "Flaschner",
@@ -2320,6 +2582,8 @@
   "id": "ofen-und-luftheizungsbauer",
   "de": "Ofen- und Luftheizungsbauer/in",
   "ru": "Печник",
+  "en": "Stove and air heating builder",
+  "uk": "Пічник",
   "synonyms": [
    "Ofenbauer",
    "Kachelofen",
@@ -2339,6 +2603,8 @@
   "id": "behaelter-und-apparatebauer",
   "de": "Behälter- und Apparatebauer/in",
   "ru": "Изготовитель ёмкостей и аппаратов",
+  "en": "Tank and apparatus builder",
+  "uk": "Виробник ємностей і апаратів",
   "synonyms": [
    "Apparatebau",
    "аппаратостроение"
@@ -2350,6 +2616,8 @@
   "id": "elektroniker-energie-gebaeudetechnik",
   "de": "Elektroniker/in für Energie- und Gebäudetechnik",
   "ru": "Электроник по энергетике и инженерии зданий",
+  "en": "Electronics technician – energy and building technology",
+  "uk": "Електронік з енергетики та інженерії будівель",
   "synonyms": [
    "Elektriker",
    "Elektroinstallateur",
@@ -2369,6 +2637,8 @@
   "id": "elektroniker-automatisierungstechnik",
   "de": "Elektroniker/in für Automatisierungstechnik",
   "ru": "Электроник по автоматизации",
+  "en": "Electronics technician – automation technology",
+  "uk": "Електронік з автоматизації",
   "synonyms": [
    "Automatisierung",
    "автоматизация"
@@ -2387,6 +2657,8 @@
   "id": "elektroniker-betriebstechnik",
   "de": "Elektroniker/in für Betriebstechnik",
   "ru": "Электроник по производственной технике",
+  "en": "Electronics technician – industrial engineering",
+  "uk": "Електронік з виробничої техніки",
   "synonyms": [
    "Betriebselektriker",
    "промышленный электрик"
@@ -2405,6 +2677,8 @@
   "id": "elektroniker-geraete-und-systeme",
   "de": "Elektroniker/in für Geräte und Systeme",
   "ru": "Электроник по приборам и системам",
+  "en": "Electronics technician – devices and systems",
+  "uk": "Електронік з приладів і систем",
   "synonyms": [
    "Gerätetechnik",
    "электронные приборы"
@@ -2423,6 +2697,8 @@
   "id": "elektroniker-maschinen-und-antriebstechnik",
   "de": "Elektroniker/in für Maschinen und Antriebstechnik",
   "ru": "Электроник по машинам и приводам",
+  "en": "Electronics technician – machines and drive technology",
+  "uk": "Електронік з машин і приводів",
   "synonyms": [
    "Antriebstechnik",
    "электроприводы"
@@ -2441,6 +2717,8 @@
   "id": "elektroniker-informations-und-systemtechnik",
   "de": "Elektroniker/in für Informations- und Systemtechnik",
   "ru": "Электроник по информационным системам",
+  "en": "Electronics technician – information and systems technology",
+  "uk": "Електронік з інформаційних систем",
   "synonyms": [
    "Kommunikationstechnik",
    "информационные системы"
@@ -2459,6 +2737,8 @@
   "id": "elektroniker-luftfahrttechnische-systeme",
   "de": "Elektroniker/in für luftfahrttechnische Systeme",
   "ru": "Электроник авиационных систем",
+  "en": "Electronics technician – aviation systems",
+  "uk": "Електронік авіаційних систем",
   "synonyms": [
    "Luftfahrt",
    "авиация"
@@ -2470,6 +2750,8 @@
   "id": "elektroniker",
   "de": "Elektroniker/in",
   "ru": "Электроник",
+  "en": "Electronics technician",
+  "uk": "Електронік",
   "synonyms": [
    "Elektriker",
    "Elektrotechnik",
@@ -2490,6 +2772,8 @@
   "id": "elektroniker-gebaeude-infrastruktursysteme",
   "de": "Elektroniker/in für Gebäude- und Infrastruktursysteme",
   "ru": "Электроник по системам зданий и инфраструктуры",
+  "en": "Electronics technician – building and infrastructure systems",
+  "uk": "Електронік із систем будівель та інфраструктури",
   "synonyms": [
    "Gebäudetechnik",
    "Infrastruktur",
@@ -2509,6 +2793,8 @@
   "id": "fachkraft-veranstaltungstechnik",
   "de": "Fachkraft für Veranstaltungstechnik",
   "ru": "Специалист по технике мероприятий",
+  "en": "Event technology specialist",
+  "uk": "Фахівець із техніки заходів",
   "synonyms": [
    "Bühnentechnik",
    "Lichttechnik",
@@ -2523,6 +2809,8 @@
   "id": "mechatroniker",
   "de": "Mechatroniker/in",
   "ru": "Мехатроник",
+  "en": "Mechatronics technician",
+  "uk": "Мехатронік",
   "synonyms": [
    "Mechatronik",
    "мехатроника"
@@ -2541,6 +2829,8 @@
   "id": "mechatroniker-kaeltetechnik",
   "de": "Mechatroniker/in für Kältetechnik",
   "ru": "Мехатроник по холодильной технике",
+  "en": "Refrigeration mechatronics technician",
+  "uk": "Мехатронік із холодильної техніки",
   "synonyms": [
    "Kältetechnik",
    "Klima",
@@ -2561,6 +2851,8 @@
   "id": "kfz-mechatroniker",
   "de": "Kfz-Mechatroniker/in",
   "ru": "Автомеханик-мехатроник",
+  "en": "Automotive mechatronics technician",
+  "uk": "Автомеханік-мехатронік",
   "synonyms": [
    "Autowerkstatt",
    "Autoschlosser",
@@ -2583,6 +2875,8 @@
   "id": "kfz-mechatroniker-pkw",
   "de": "Kfz-Mechatroniker/in - Personenkraftwagentechnik",
   "ru": "Автомеханик-мехатроник (легковые автомобили)",
+  "en": "Automotive mechatronics technician – passenger cars",
+  "uk": "Автомеханік-мехатронік (легкові автомобілі)",
   "synonyms": [
    "Pkw",
    "Autowerkstatt",
@@ -2603,6 +2897,8 @@
   "id": "kfz-mechatroniker-nutzfahrzeug",
   "de": "Kfz-Mechatroniker/in - Nutzfahrzeugtechnik",
   "ru": "Автомеханик-мехатроник (грузовые автомобили)",
+  "en": "Automotive mechatronics technician – commercial vehicles",
+  "uk": "Автомеханік-мехатронік (вантажні автомобілі)",
   "synonyms": [
    "Lkw",
    "Nutzfahrzeug",
@@ -2623,6 +2919,8 @@
   "id": "kfz-mechatroniker-motorrad",
   "de": "Kfz-Mechatroniker/in - Motorradtechnik",
   "ru": "Автомеханик-мехатроник (мотоциклы)",
+  "en": "Automotive mechatronics technician – motorcycles",
+  "uk": "Автомеханік-мехатронік (мотоцикли)",
   "synonyms": [
    "Motorrad",
    "мотоциклы"
@@ -2642,6 +2940,8 @@
   "id": "karosserie-fahrzeugbaumechaniker",
   "de": "Karosserie- und Fahrzeugbaumechaniker/in",
   "ru": "Механик по кузовам и транспортным средствам",
+  "en": "Body and vehicle construction mechanic",
+  "uk": "Механік з кузовів і транспортних засобів",
   "synonyms": [
    "Karosseriebauer",
    "кузовной ремонт",
@@ -2661,6 +2961,8 @@
   "id": "zweiradmechatroniker",
   "de": "Zweiradmechatroniker/in",
   "ru": "Мехатроник по двухколёсным ТС",
+  "en": "Two-wheeler mechatronics technician",
+  "uk": "Мехатронік із двоколісних ТЗ",
   "synonyms": [
    "Fahrrad",
    "Motorrad",
@@ -2682,6 +2984,8 @@
   "id": "land-und-baumaschinenmechatroniker",
   "de": "Land- und Baumaschinenmechatroniker/in",
   "ru": "Мехатроник сельхоз- и строительных машин",
+  "en": "Agricultural and construction machinery mechatronics technician",
+  "uk": "Мехатронік сільгосп- і будівельних машин",
   "synonyms": [
    "Landmaschinen",
    "Baumaschinen",
@@ -2701,6 +3005,8 @@
   "id": "fahrzeuginnenausstatter",
   "de": "Fahrzeuginnenausstatter/in",
   "ru": "Мастер по салонам автомобилей",
+  "en": "Vehicle interior outfitter",
+  "uk": "Майстер із салонів автомобілів",
   "synonyms": [
    "Autosattler",
    "обивка салона"
@@ -2712,6 +3018,8 @@
   "id": "automobilkaufmann",
   "de": "Automobilkaufmann/-frau",
   "ru": "Автомобильный коммерсант",
+  "en": "Automotive clerk",
+  "uk": "Автомобільний комерсант",
   "synonyms": [
    "Autohaus",
    "Autoverkauf",
@@ -2732,6 +3040,8 @@
   "id": "fahrradmonteur",
   "de": "Fahrradmonteur/in",
   "ru": "Сборщик велосипедов",
+  "en": "Bicycle mechanic",
+  "uk": "Складальник велосипедів",
   "synonyms": [
    "Fahrrad",
    "Radmonteur",
@@ -2751,6 +3061,8 @@
   "id": "industriemechaniker",
   "de": "Industriemechaniker/in",
   "ru": "Промышленный механик",
+  "en": "Industrial mechanic",
+  "uk": "Промисловий механік",
   "synonyms": [
    "Maschinenbau",
    "Mechaniker",
@@ -2771,6 +3083,8 @@
   "id": "zerspanungsmechaniker",
   "de": "Zerspanungsmechaniker/in",
   "ru": "Механик по резанию металла",
+  "en": "Cutting machine operator",
+  "uk": "Механік із різання металу",
   "synonyms": [
    "Dreher",
    "Fräser",
@@ -2792,6 +3106,8 @@
   "id": "werkzeugmechaniker",
   "de": "Werkzeugmechaniker/in",
   "ru": "Инструментальщик",
+  "en": "Toolmaker",
+  "uk": "Інструментальник",
   "synonyms": [
    "Werkzeugbau",
    "инструментальный механик"
@@ -2810,6 +3126,8 @@
   "id": "feinwerkmechaniker",
   "de": "Feinwerkmechaniker/in",
   "ru": "Механик точных изделий",
+  "en": "Precision mechanic",
+  "uk": "Механік точних виробів",
   "synonyms": [
    "Feinmechaniker",
    "точная механика"
@@ -2828,6 +3146,8 @@
   "id": "konstruktionsmechaniker",
   "de": "Konstruktionsmechaniker/in",
   "ru": "Механик по металлоконструкциям",
+  "en": "Structural mechanic",
+  "uk": "Механік із металоконструкцій",
   "synonyms": [
    "Stahlbau",
    "Schweißer",
@@ -2848,6 +3168,8 @@
   "id": "metallbauer",
   "de": "Metallbauer/in",
   "ru": "Металлист-конструктор",
+  "en": "Metalworker",
+  "uk": "Металіст-конструктор",
   "synonyms": [
    "Schlosser",
    "Metallbau",
@@ -2869,6 +3191,8 @@
   "id": "anlagenmechaniker",
   "de": "Anlagenmechaniker/in",
   "ru": "Механик установок",
+  "en": "Plant mechanic",
+  "uk": "Механік установок",
   "synonyms": [
    "Anlagenbau",
    "установки"
@@ -2887,6 +3211,8 @@
   "id": "kunststoff-kautschuktechnologe",
   "de": "Kunststoff- und Kautschuktechnologe/-technologin",
   "ru": "Технолог по пластмассам и каучуку",
+  "en": "Plastics and rubber technologist",
+  "uk": "Технолог із пластмас і каучуку",
   "synonyms": [
    "Kunststoff",
    "Gummi",
@@ -2899,6 +3225,8 @@
   "id": "verfahrensmechaniker-huettentechnik",
   "de": "Verfahrensmechaniker/in in der Hütten- und Halbzeugindustrie",
   "ru": "Механик металлургической промышленности",
+  "en": "Process mechanic – metallurgy and semi-finished products",
+  "uk": "Механік металургійної промисловості",
   "synonyms": [
    "Hütte",
    "металлургия"
@@ -2910,6 +3238,8 @@
   "id": "verfahrensmechaniker-glastechnik",
   "de": "Verfahrensmechaniker/in Glastechnik",
   "ru": "Механик по стеклу",
+  "en": "Process mechanic – glass technology",
+  "uk": "Механік зі скла",
   "synonyms": [
    "Glasherstellung",
    "стекольное производство"
@@ -2921,6 +3251,8 @@
   "id": "verfahrensmechaniker-beschichtungstechnik",
   "de": "Verfahrensmechaniker/in für Beschichtungstechnik",
   "ru": "Механик по технике покрытий",
+  "en": "Process mechanic – coating technology",
+  "uk": "Механік із техніки покриттів",
   "synonyms": [
    "Beschichtung",
    "нанесение покрытий"
@@ -2932,6 +3264,8 @@
   "id": "verfahrensmechaniker-brillenoptik",
   "de": "Verfahrensmechaniker/in Brillenoptik",
   "ru": "Механик очковой оптики",
+  "en": "Process mechanic – eyeglass optics",
+  "uk": "Механік окулярної оптики",
   "synonyms": [
    "Brillenglas",
    "линзы"
@@ -2943,6 +3277,8 @@
   "id": "maschinen-und-anlagenfuehrer",
   "de": "Maschinen- und Anlagenführer/in",
   "ru": "Оператор машин и установок",
+  "en": "Machine and plant operator",
+  "uk": "Оператор машин і установок",
   "synonyms": [
    "Maschinenführer",
    "Anlagenführer",
@@ -2955,6 +3291,8 @@
   "id": "fertigungsmechaniker",
   "de": "Fertigungsmechaniker/in",
   "ru": "Механик производства",
+  "en": "Production mechanic",
+  "uk": "Механік виробництва",
   "synonyms": [
    "Fertigung",
    "производство"
@@ -2966,6 +3304,8 @@
   "id": "industrieelektriker",
   "de": "Industrieelektriker/in",
   "ru": "Промышленный электрик",
+  "en": "Industrial electrician",
+  "uk": "Промисловий електрик",
   "synonyms": [
    "Betriebstechnik",
    "электрик на производстве"
@@ -2984,6 +3324,8 @@
   "id": "fachkraft-metalltechnik",
   "de": "Fachkraft für Metalltechnik",
   "ru": "Специалист по металлообработке",
+  "en": "Metal technology specialist",
+  "uk": "Фахівець із металообробки",
   "synonyms": [
    "Metall",
    "металл"
@@ -3002,6 +3344,8 @@
   "id": "fachkraft-holz-bautenschutz",
   "de": "Fachkraft für Holz- und Bautenschutzarbeiten",
   "ru": "Специалист по защите дерева и зданий",
+  "en": "Wood and building protection specialist",
+  "uk": "Фахівець із захисту деревини та будівель",
   "synonyms": [
    "Holzschutz",
    "защита древесины"
@@ -3013,6 +3357,8 @@
   "id": "werkstoffpruefer",
   "de": "Werkstoffprüfer/in",
   "ru": "Испытатель материалов",
+  "en": "Materials tester",
+  "uk": "Випробувач матеріалів",
   "synonyms": [
    "Materialprüfung",
    "контроль материалов"
@@ -3024,6 +3370,8 @@
   "id": "physiklaborant",
   "de": "Physiklaborant/in",
   "ru": "Лаборант-физик",
+  "en": "Physics laboratory technician",
+  "uk": "Лаборант-фізик",
   "synonyms": [
    "Physik",
    "физика"
@@ -3035,6 +3383,8 @@
   "id": "chemielaborant",
   "de": "Chemielaborant/in",
   "ru": "Лаборант-химик",
+  "en": "Chemistry laboratory technician",
+  "uk": "Лаборант-хімік",
   "synonyms": [
    "Labor",
    "Chemie",
@@ -3055,6 +3405,8 @@
   "id": "chemikant",
   "de": "Chemikant/in",
   "ru": "Химик-технолог",
+  "en": "Chemical plant operator",
+  "uk": "Хімік-технолог",
   "synonyms": [
    "Chemieproduktion",
    "химическое производство"
@@ -3066,6 +3418,8 @@
   "id": "pharmakant",
   "de": "Pharmakant/in",
   "ru": "Фармацевтический оператор",
+  "en": "Pharmaceutical technician",
+  "uk": "Фармацевтичний оператор",
   "synonyms": [
    "Pharmaproduktion",
    "фармацевтическое производство"
@@ -3077,6 +3431,8 @@
   "id": "biologielaborant",
   "de": "Biologielaborant/in",
   "ru": "Лаборант-биолог",
+  "en": "Biology laboratory technician",
+  "uk": "Лаборант-біолог",
   "synonyms": [
    "Biologie",
    "биология"
@@ -3095,6 +3451,8 @@
   "id": "lacklaborant",
   "de": "Lacklaborant/in",
   "ru": "Лаборант по лакокрасочным материалам",
+  "en": "Paint laboratory technician",
+  "uk": "Лаборант із лакофарбових матеріалів",
   "synonyms": [
    "Lack",
    "Farbe",
@@ -3107,6 +3465,8 @@
   "id": "produktionsfachkraft-chemie",
   "de": "Produktionsfachkraft Chemie",
   "ru": "Производственный специалист (химия)",
+  "en": "Chemical production specialist",
+  "uk": "Виробничий фахівець (хімія)",
   "synonyms": [
    "Chemieproduktion",
    "химия"
@@ -3118,6 +3478,8 @@
   "id": "textillaborant",
   "de": "Textillaborant/in",
   "ru": "Лаборант-текстильщик",
+  "en": "Textile laboratory technician",
+  "uk": "Лаборант-текстильник",
   "synonyms": [
    "Textil",
    "текстиль"
@@ -3129,6 +3491,8 @@
   "id": "tierpfleger",
   "de": "Tierpfleger/in",
   "ru": "Смотритель животных",
+  "en": "Animal caretaker",
+  "uk": "Доглядач тварин",
   "synonyms": [
    "Zoo",
    "Tierheim",
@@ -3155,6 +3519,8 @@
   "id": "pferdewirt",
   "de": "Pferdewirt/in",
   "ru": "Коневод",
+  "en": "Horse management specialist",
+  "uk": "Коневод",
   "synonyms": [
    "Pferde",
    "Reitstall",
@@ -3175,6 +3541,8 @@
   "id": "tiermedizinischer-fachangestellter",
   "de": "Tiermedizinische/r Fachangestellte/r",
   "ru": "Ассистент ветеринара",
+  "en": "Veterinary assistant",
+  "uk": "Асистент ветеринара",
   "synonyms": [
    "Tierarzthelfer",
    "Tierarztpraxis",
@@ -3195,6 +3563,8 @@
   "id": "landwirt",
   "de": "Landwirt/in",
   "ru": "Фермер",
+  "en": "Farmer",
+  "uk": "Фермер",
   "synonyms": [
    "Landwirtschaft",
    "Bauer",
@@ -3215,6 +3585,8 @@
   "id": "fachkraft-agrarservice",
   "de": "Fachkraft Agrarservice",
   "ru": "Специалист по агросервису",
+  "en": "Agricultural services specialist",
+  "uk": "Фахівець з агросервісу",
   "synonyms": [
    "Agrarservice",
    "агросервис"
@@ -3226,6 +3598,8 @@
   "id": "tierwirt",
   "de": "Tierwirt/in",
   "ru": "Животновод",
+  "en": "Livestock farmer",
+  "uk": "Тваринник",
   "synonyms": [
    "Tierhaltung",
    "Viehzucht",
@@ -3238,6 +3612,8 @@
   "id": "fischwirt",
   "de": "Fischwirt/in",
   "ru": "Рыбовод",
+  "en": "Fish farmer",
+  "uk": "Рибовод",
   "synonyms": [
    "Fischerei",
    "Fischzucht",
@@ -3250,6 +3626,8 @@
   "id": "forstwirt",
   "de": "Forstwirt/in",
   "ru": "Лесник",
+  "en": "Forestry worker",
+  "uk": "Лісник",
   "synonyms": [
    "Forst",
    "Wald",
@@ -3263,6 +3641,8 @@
   "id": "revierjaeger",
   "de": "Revierjäger/in",
   "ru": "Егерь",
+  "en": "Gamekeeper",
+  "uk": "Єгер",
   "synonyms": [
    "Jäger",
    "охотник"
@@ -3274,6 +3654,8 @@
   "id": "gaertner",
   "de": "Gärtner/in",
   "ru": "Садовник",
+  "en": "Gardener",
+  "uk": "Садівник",
   "synonyms": [
    "Garten",
    "Gartenbau",
@@ -3299,6 +3681,8 @@
   "id": "gaertner-garten-landschaftsbau",
   "de": "Gärtner/in - Garten- und Landschaftsbau",
   "ru": "Садовник (ландшафтное строительство)",
+  "en": "Gardener – landscaping",
+  "uk": "Садівник (ландшафтне будівництво)",
   "synonyms": [
    "Landschaftsgärtner",
    "Landschaftsbau",
@@ -3318,6 +3702,8 @@
   "id": "gaertner-zierpflanzenbau",
   "de": "Gärtner/in - Zierpflanzenbau",
   "ru": "Садовник (декоративные растения)",
+  "en": "Gardener – ornamental plants",
+  "uk": "Садівник (декоративні рослини)",
   "synonyms": [
    "Zierpflanzen",
    "Gärtnerei",
@@ -3337,6 +3723,8 @@
   "id": "gaertner-gemuesebau",
   "de": "Gärtner/in - Gemüsebau",
   "ru": "Садовник (овощеводство)",
+  "en": "Gardener – vegetable growing",
+  "uk": "Садівник (овочівництво)",
   "synonyms": [
    "Gemüse",
    "овощи"
@@ -3348,6 +3736,8 @@
   "id": "gaertner-baumschule",
   "de": "Gärtner/in - Baumschule",
   "ru": "Садовник (питомник)",
+  "en": "Gardener – tree nursery",
+  "uk": "Садівник (розсадник)",
   "synonyms": [
    "Baumschule",
    "питомник растений"
@@ -3366,6 +3756,8 @@
   "id": "florist",
   "de": "Florist/in",
   "ru": "Флорист",
+  "en": "Florist",
+  "uk": "Флорист",
   "synonyms": [
    "Blumen",
    "Blumenladen",
@@ -3386,6 +3778,8 @@
   "id": "winzer",
   "de": "Winzer/in",
   "ru": "Виноградарь",
+  "en": "Winegrower",
+  "uk": "Виноградар",
   "synonyms": [
    "Weinbau",
    "виноградарство"
@@ -3404,6 +3798,8 @@
   "id": "pflanzentechnologe",
   "de": "Pflanzentechnologe/-technologin",
   "ru": "Технолог растений",
+  "en": "Plant technologist",
+  "uk": "Технолог рослин",
   "synonyms": [
    "Pflanzenzucht",
    "селекция растений"
@@ -3415,6 +3811,8 @@
   "id": "hauswirtschafter",
   "de": "Hauswirtschafter/in",
   "ru": "Домоправитель",
+  "en": "Home economics specialist",
+  "uk": "Домоправитель",
   "synonyms": [
    "Hauswirtschaft",
    "домашнее хозяйство"
@@ -3426,6 +3824,8 @@
   "id": "gebaeudereiniger",
   "de": "Gebäudereiniger/in",
   "ru": "Уборщик зданий",
+  "en": "Building cleaner",
+  "uk": "Прибиральник будівель",
   "synonyms": [
    "Reinigung",
    "Reinigungskraft",
@@ -3446,6 +3846,8 @@
   "id": "textil-und-modenaeher",
   "de": "Textil- und Modenäher/in",
   "ru": "Швея-текстильщик",
+  "en": "Textile and fashion sewer",
+  "uk": "Швачка-текстильниця",
   "synonyms": [
    "Näher",
    "швея",
@@ -3465,6 +3867,8 @@
   "id": "textilreiniger",
   "de": "Textilreiniger/in",
   "ru": "Работник химчистки",
+  "en": "Textile cleaner",
+  "uk": "Працівник хімчистки",
   "synonyms": [
    "Wäscherei",
    "химчистка",
@@ -3485,6 +3889,8 @@
   "id": "maskenbildner",
   "de": "Maskenbildner/in",
   "ru": "Гримёр",
+  "en": "Makeup artist (theater and film)",
+  "uk": "Гример",
   "synonyms": [
    "Maske",
    "Theater",
@@ -3497,6 +3903,8 @@
   "id": "friseur",
   "de": "Friseur/in",
   "ru": "Парикмахер",
+  "en": "Hairdresser",
+  "uk": "Перукар",
   "synonyms": [
    "Frisör",
    "Haarschnitt",
@@ -3518,6 +3926,8 @@
   "id": "kosmetiker",
   "de": "Kosmetiker/in",
   "ru": "Косметолог",
+  "en": "Beautician",
+  "uk": "Косметолог",
   "synonyms": [
    "Kosmetik",
    "Kosmetikstudio",
@@ -3537,6 +3947,8 @@
   "id": "medizinische-fachangestellte",
   "de": "Medizinische/r Fachangestellte/r",
   "ru": "Медицинский ассистент",
+  "en": "Medical assistant",
+  "uk": "Медичний асистент",
   "synonyms": [
    "MFA",
    "Arzthelferin",
@@ -3559,6 +3971,8 @@
   "id": "zahnmedizinische-fachangestellte",
   "de": "Zahnmedizinische/r Fachangestellte/r",
   "ru": "Стоматологический ассистент",
+  "en": "Dental assistant",
+  "uk": "Стоматологічний асистент",
   "synonyms": [
    "ZFA",
    "Zahnarzthelferin",
@@ -3580,6 +3994,8 @@
   "id": "pflegefachmann",
   "de": "Pflegefachmann/-frau",
   "ru": "Специалист по уходу (медбрат/медсестра)",
+  "en": "Nurse",
+  "uk": "Фахівець з догляду (медбрат/медсестра)",
   "synonyms": [
    "Pflege",
    "Krankenpfleger",
@@ -3603,6 +4019,8 @@
   "id": "pflegeassistent",
   "de": "Pflegeassistent/in",
   "ru": "Ассистент по уходу",
+  "en": "Nursing assistant",
+  "uk": "Асистент з догляду",
   "synonyms": [
    "Pflegehelfer",
    "помощник по уходу"
@@ -3621,6 +4039,8 @@
   "id": "altenpflegehelfer",
   "de": "Altenpflegehelfer/in",
   "ru": "Помощник по уходу за пожилыми",
+  "en": "Elderly care assistant",
+  "uk": "Помічник з догляду за літніми людьми",
   "synonyms": [
    "Pflegehelfer",
    "помощник сиделки"
@@ -3639,6 +4059,8 @@
   "id": "heilerziehungspfleger",
   "de": "Heilerziehungspfleger/in",
   "ru": "Специальный педагог по уходу",
+  "en": "Special needs caregiver",
+  "uk": "Спеціальний педагог із догляду",
   "synonyms": [
    "Behindertenhilfe",
    "помощь людям с инвалидностью",
@@ -3658,6 +4080,8 @@
   "id": "erzieher",
   "de": "Erzieher/in",
   "ru": "Воспитатель",
+  "en": "Early childhood educator",
+  "uk": "Вихователь",
   "synonyms": [
    "Kita",
    "Kindergarten",
@@ -3678,6 +4102,8 @@
   "id": "kinderpfleger",
   "de": "Kinderpfleger/in",
   "ru": "Няня-помощник воспитателя",
+  "en": "Childcare worker",
+  "uk": "Няня-помічник вихователя",
   "synonyms": [
    "Kita-Helfer",
    "Kinderbetreuung",
@@ -3697,6 +4123,8 @@
   "id": "sozialpaedagogischer-assistent",
   "de": "Sozialpädagogische/r Assistent/in",
   "ru": "Социально-педагогический ассистент",
+  "en": "Social education assistant",
+  "uk": "Соціально-педагогічний асистент",
   "synonyms": [
    "SPA",
    "Kita",
@@ -3716,6 +4144,8 @@
   "id": "ergotherapeut",
   "de": "Ergotherapeut/in",
   "ru": "Эрготерапевт",
+  "en": "Occupational therapist",
+  "uk": "Ерготерапевт",
   "synonyms": [
    "Ergotherapie",
    "трудотерапия",
@@ -3735,6 +4165,8 @@
   "id": "physiotherapeut",
   "de": "Physiotherapeut/in",
   "ru": "Физиотерапевт",
+  "en": "Physiotherapist",
+  "uk": "Фізіотерапевт",
   "synonyms": [
    "Krankengymnast",
    "Physiotherapie",
@@ -3755,6 +4187,8 @@
   "id": "masseur-und-medizinischer-bademeister",
   "de": "Masseur/in und medizinische/r Bademeister/in",
   "ru": "Массажист и бальнеолог",
+  "en": "Masseur and medical bath attendant",
+  "uk": "Масажист і бальнеолог",
   "synonyms": [
    "Massage",
    "Bademeister",
@@ -3774,6 +4208,8 @@
   "id": "logopaede",
   "de": "Logopäde/Logopädin",
   "ru": "Логопед",
+  "en": "Speech therapist",
+  "uk": "Логопед",
   "synonyms": [
    "Logopädie",
    "Sprachtherapie",
@@ -3793,6 +4229,8 @@
   "id": "diaetassistent",
   "de": "Diätassistent/in",
   "ru": "Диетолог-ассистент",
+  "en": "Dietetic assistant",
+  "uk": "Дієтолог-асистент",
   "synonyms": [
    "Ernährung",
    "Diät",
@@ -3813,6 +4251,8 @@
   "id": "pharmazeutisch-kaufmaennischer-angestellter",
   "de": "Pharmazeutisch-kaufmännische/r Angestellte/r",
   "ru": "Фармацевтический коммерческий сотрудник",
+  "en": "Pharmacy business assistant",
+  "uk": "Фармацевтичний комерційний працівник",
   "synonyms": [
    "PKA",
    "Apotheke",
@@ -3832,6 +4272,8 @@
   "id": "pharmazeutisch-technischer-assistent",
   "de": "Pharmazeutisch-technische/r Assistent/in",
   "ru": "Фармацевтический технический ассистент",
+  "en": "Pharmaceutical technical assistant",
+  "uk": "Фармацевтичний технічний асистент",
   "synonyms": [
    "PTA",
    "Apotheke",
@@ -3852,6 +4294,8 @@
   "id": "operationstechnischer-assistent",
   "de": "Operationstechnische/r Assistent/in",
   "ru": "Операционный ассистент",
+  "en": "Surgical technical assistant",
+  "uk": "Операційний асистент",
   "synonyms": [
    "OTA",
    "OP",
@@ -3872,6 +4316,8 @@
   "id": "anaesthesietechnischer-assistent",
   "de": "Anästhesietechnische/r Assistent/in",
   "ru": "Ассистент анестезиолога",
+  "en": "Anesthesia technical assistant",
+  "uk": "Асистент анестезіолога",
   "synonyms": [
    "ATA",
    "Anästhesie",
@@ -3891,6 +4337,8 @@
   "id": "notfallsanitaeter",
   "de": "Notfallsanitäter/in",
   "ru": "Парамедик",
+  "en": "Paramedic",
+  "uk": "Парамедик",
   "synonyms": [
    "Rettungsdienst",
    "Rettungssanitäter",
@@ -3911,6 +4359,8 @@
   "id": "zahntechniker",
   "de": "Zahntechniker/in",
   "ru": "Зубной техник",
+  "en": "Dental technician",
+  "uk": "Зубний технік",
   "synonyms": [
    "Zahnlabor",
    "Dentallabor",
@@ -3930,6 +4380,8 @@
   "id": "augenoptiker",
   "de": "Augenoptiker/in",
   "ru": "Оптик",
+  "en": "Optician",
+  "uk": "Оптик",
   "synonyms": [
    "Brille",
    "Optiker",
@@ -3950,6 +4402,8 @@
   "id": "hoergeraeteakustiker",
   "de": "Hörakustiker/in",
   "ru": "Слухопротезист",
+  "en": "Hearing aid acoustician",
+  "uk": "Слухопротезист",
   "synonyms": [
    "Hörgeräte",
    "слуховые аппараты"
@@ -3968,6 +4422,8 @@
   "id": "orthopaedietechniker",
   "de": "Orthopädietechnik-Mechaniker/in",
   "ru": "Техник-ортопед",
+  "en": "Orthopedic technician",
+  "uk": "Технік-ортопед",
   "synonyms": [
    "Orthopädie",
    "Prothesen",
@@ -3988,6 +4444,8 @@
   "id": "orthopaedieschuhmacher",
   "de": "Orthopädieschuhmacher/in",
   "ru": "Ортопедический сапожник",
+  "en": "Orthopedic shoemaker",
+  "uk": "Ортопедичний швець",
   "synonyms": [
    "Orthopädische Schuhe",
    "ортопедическая обувь"
@@ -4007,6 +4465,8 @@
   "id": "chirurgiemechaniker",
   "de": "Chirurgiemechaniker/in",
   "ru": "Механик хирургических инструментов",
+  "en": "Surgical instrument mechanic",
+  "uk": "Механік хірургічних інструментів",
   "synonyms": [
    "Medizintechnik",
    "медтехника"
@@ -4018,6 +4478,8 @@
   "id": "sportfachmann",
   "de": "Sportfachmann/-frau",
   "ru": "Спортивный специалист",
+  "en": "Sports specialist",
+  "uk": "Спортивний фахівець",
   "synonyms": [
    "Sport",
    "спорт",
@@ -4037,6 +4499,8 @@
   "id": "schwimmmeister",
   "de": "Fachangestellte/r für Bäderbetriebe",
   "ru": "Специалист по банно-бассейновому хозяйству",
+  "en": "Pool and bath attendant",
+  "uk": "Фахівець із банно-басейнового господарства",
   "synonyms": [
    "Schwimmbad",
    "Bademeister",
@@ -4057,6 +4521,8 @@
   "id": "justizfachangestellter",
   "de": "Justizfachangestellte/r",
   "ru": "Специалист по юстиции",
+  "en": "Judicial clerk",
+  "uk": "Фахівець із юстиції",
   "synonyms": [
    "Gericht",
    "Justiz",
@@ -4077,6 +4543,8 @@
   "id": "musikfachhaendler",
   "de": "Musikfachhändler/in",
   "ru": "Продавец музыкальных товаров",
+  "en": "Music retailer",
+  "uk": "Продавець музичних товарів",
   "synonyms": [
    "Musikalienhandel",
    "музыкальный магазин"
@@ -4095,6 +4563,8 @@
   "id": "geigenbauer",
   "de": "Geigenbauer/in",
   "ru": "Скрипичный мастер",
+  "en": "Violin maker",
+  "uk": "Скрипковий майстер",
   "synonyms": [
    "Streichinstrument",
    "скрипки"
@@ -4113,6 +4583,8 @@
   "id": "holzblasinstrumentenmacher",
   "de": "Holzblasinstrumentenmacher/in",
   "ru": "Мастер духовых деревянных инструментов",
+  "en": "Woodwind instrument maker",
+  "uk": "Майстер дерев'яних духових інструментів",
   "synonyms": [
    "Flöte",
    "Klarinette",
@@ -4132,6 +4604,8 @@
   "id": "metallblasinstrumentenmacher",
   "de": "Metallblasinstrumentenmacher/in",
   "ru": "Мастер медных духовых инструментов",
+  "en": "Brass instrument maker",
+  "uk": "Майстер мідних духових інструментів",
   "synonyms": [
    "Trompete",
    "труба",
@@ -4151,6 +4625,8 @@
   "id": "klavier-und-cembalobauer",
   "de": "Klavier- und Cembalobauer/in",
   "ru": "Мастер фортепиано и клавесинов",
+  "en": "Piano and harpsichord maker",
+  "uk": "Майстер фортепіано та клавесинів",
   "synonyms": [
    "Klavier",
    "Piano",
@@ -4171,6 +4647,8 @@
   "id": "orgelbauer",
   "de": "Orgelbauer/in",
   "ru": "Органный мастер",
+  "en": "Organ builder",
+  "uk": "Органний майстер",
   "synonyms": [
    "Orgel",
    "орган"
@@ -4189,6 +4667,8 @@
   "id": "zupfinstrumentenmacher",
   "de": "Zupfinstrumentenmacher/in",
   "ru": "Мастер щипковых инструментов",
+  "en": "Plucked instrument maker",
+  "uk": "Майстер щипкових інструментів",
   "synonyms": [
    "Gitarre",
    "гитара"
@@ -4207,6 +4687,8 @@
   "id": "goldschmied",
   "de": "Goldschmied/in",
   "ru": "Золотых дел мастер",
+  "en": "Goldsmith",
+  "uk": "Золотар",
   "synonyms": [
    "Schmuck",
    "Juwelier",
@@ -4233,6 +4715,8 @@
   "id": "silberschmied",
   "de": "Silberschmied/in",
   "ru": "Серебряных дел мастер",
+  "en": "Silversmith",
+  "uk": "Срібляр",
   "synonyms": [
    "Silber",
    "серебро"
@@ -4251,6 +4735,8 @@
   "id": "uhrmacher",
   "de": "Uhrmacher/in",
   "ru": "Часовщик",
+  "en": "Watchmaker",
+  "uk": "Годинникар",
   "synonyms": [
    "Uhren",
    "Uhrenreparatur",
@@ -4277,6 +4763,8 @@
   "id": "graveur",
   "de": "Graveur/in",
   "ru": "Гравёр",
+  "en": "Engraver",
+  "uk": "Гравер",
   "synonyms": [
    "Gravur",
    "гравировка"
@@ -4295,6 +4783,8 @@
   "id": "steinmetz",
   "de": "Steinmetz/in und Steinbildhauer/in",
   "ru": "Каменотёс и скульптор по камню",
+  "en": "Stonemason and stone sculptor",
+  "uk": "Каменотес і скульптор по каменю",
   "synonyms": [
    "Steinmetz",
    "Bildhauer",
@@ -4315,6 +4805,8 @@
   "id": "natursteinmechaniker",
   "de": "Naturwerksteinmechaniker/in",
   "ru": "Механик по натуральному камню",
+  "en": "Natural stone mechanic",
+  "uk": "Механік з натурального каменю",
   "synonyms": [
    "Naturstein",
    "природный камень"
@@ -4333,6 +4825,8 @@
   "id": "keramiker",
   "de": "Keramiker/in",
   "ru": "Керамист",
+  "en": "Ceramicist",
+  "uk": "Кераміст",
   "synonyms": [
    "Töpfer",
    "Keramik",
@@ -4353,6 +4847,8 @@
   "id": "glasapparatebauer",
   "de": "Glasapparatebauer/in",
   "ru": "Мастер стеклянных приборов",
+  "en": "Glass apparatus maker",
+  "uk": "Майстер скляних приладів",
   "synonyms": [
    "Laborglas",
    "лабораторное стекло"
@@ -4371,6 +4867,8 @@
   "id": "glasveredler",
   "de": "Glasveredler/in",
   "ru": "Мастер по художественной обработке стекла",
+  "en": "Glass finisher",
+  "uk": "Майстер художньої обробки скла",
   "synonyms": [
    "Glasmalerei",
    "витраж"
@@ -4389,6 +4887,8 @@
   "id": "holzbildhauer",
   "de": "Holzbildhauer/in",
   "ru": "Резчик по дереву",
+  "en": "Wood sculptor",
+  "uk": "Різьбяр по дереву",
   "synonyms": [
    "Holzschnitzer",
    "резьба по дереву"
@@ -4407,6 +4907,8 @@
   "id": "drechsler",
   "de": "Drechsler/in (Elfenbeinschnitzer)",
   "ru": "Токарь по дереву",
+  "en": "Wood turner",
+  "uk": "Токар по дереву",
   "synonyms": [
    "Drechselei",
    "деревянные изделия"
@@ -4425,6 +4927,8 @@
   "id": "schuhmacher",
   "de": "Schuhmacher/in",
   "ru": "Сапожник",
+  "en": "Shoemaker",
+  "uk": "Швець",
   "synonyms": [
    "Schuhreparatur",
    "Schuster",
@@ -4451,6 +4955,8 @@
   "id": "sattler",
   "de": "Sattler/in",
   "ru": "Шорник",
+  "en": "Saddler",
+  "uk": "Лимар",
   "synonyms": [
    "Sattlerei",
    "шорное дело"
@@ -4469,6 +4975,8 @@
   "id": "massschneider",
   "de": "Maßschneider/in",
   "ru": "Портной",
+  "en": "Bespoke tailor",
+  "uk": "Кравець",
   "synonyms": [
    "Schneider",
    "Schneiderei",
@@ -4490,6 +4998,8 @@
   "id": "modist",
   "de": "Modist/in",
   "ru": "Модистка",
+  "en": "Milliner",
+  "uk": "Модистка",
   "synonyms": [
    "Hut",
    "Hutmacher",
@@ -4509,6 +5019,8 @@
   "id": "textil-und-modeschneider",
   "de": "Textil- und Modeschneider/in",
   "ru": "Модельер-закройщик",
+  "en": "Textile and fashion tailor",
+  "uk": "Модельєр-закрійник",
   "synonyms": [
    "Mode",
    "Bekleidung",
@@ -4529,6 +5041,8 @@
   "id": "produktveredler-textil",
   "de": "Produktveredler/in Textil",
   "ru": "Мастер отделки текстиля",
+  "en": "Textile finisher",
+  "uk": "Майстер оздоблення текстилю",
   "synonyms": [
    "Textilveredelung",
    "отделка тканей"
@@ -4540,6 +5054,8 @@
   "id": "textilgestalter",
   "de": "Textilgestalter/in im Handwerk",
   "ru": "Дизайнер текстиля",
+  "en": "Textile designer (craft)",
+  "uk": "Дизайнер текстилю",
   "synonyms": [
    "Textil",
    "Stickerei",
@@ -4552,6 +5068,8 @@
   "id": "polster-und-dekorationsnaeher",
   "de": "Polster- und Dekorationsnäher/in",
   "ru": "Швея по обивке и декору",
+  "en": "Upholstery and decoration sewer",
+  "uk": "Швачка з оббивки та декору",
   "synonyms": [
    "Polsterei",
    "Dekoration",
@@ -4571,6 +5089,8 @@
   "id": "schornsteinfeger",
   "de": "Schornsteinfeger/in",
   "ru": "Трубочист",
+  "en": "Chimney sweep",
+  "uk": "Димарник",
   "synonyms": [
    "Kaminkehrer",
    "Kamin",
@@ -4590,6 +5110,8 @@
   "id": "bergbautechnologe",
   "de": "Bergbautechnologe/-technologin",
   "ru": "Технолог горного дела",
+  "en": "Mining technologist",
+  "uk": "Технолог гірничої справи",
   "synonyms": [
    "Bergbau",
    "Bergmann",
@@ -4603,6 +5125,8 @@
   "id": "geruestbauer",
   "de": "Gerüstbauer/in",
   "ru": "Строитель лесов",
+  "en": "Scaffolder",
+  "uk": "Будівельник риштувань",
   "synonyms": [
    "Gerüst",
    "строительные леса"
@@ -4621,6 +5145,8 @@
   "id": "baugeraetefuehrer",
   "de": "Baugeräteführer/in",
   "ru": "Машинист строительной техники",
+  "en": "Construction equipment operator",
+  "uk": "Машиніст будівельної техніки",
   "synonyms": [
    "Baumaschinen",
    "Bagger",
@@ -4641,6 +5167,8 @@
   "id": "feuerungs-und-schornsteinbauer",
   "de": "Feuerungs- und Schornsteinbauer/in",
   "ru": "Печной и дымоходный мастер",
+  "en": "Furnace and chimney builder",
+  "uk": "Пічний і димохідний майстер",
   "synonyms": [
    "Schornsteinbau",
    "дымоходы"
@@ -4652,6 +5180,8 @@
   "id": "bauwerksabdichter",
   "de": "Bauwerksabdichter/in",
   "ru": "Гидроизолировщик",
+  "en": "Building waterproofer",
+  "uk": "Гідроізолювальник",
   "synonyms": [
    "Abdichtung",
    "гидроизоляция"
@@ -4670,6 +5200,8 @@
   "id": "giesserei-mechaniker",
   "de": "Gießereimechaniker/in",
   "ru": "Литейщик-механик",
+  "en": "Foundry mechanic",
+  "uk": "Ливарник-механік",
   "synonyms": [
    "Gießerei",
    "литьё",
@@ -4682,6 +5214,8 @@
   "id": "oberflaechenbeschichter",
   "de": "Oberflächenbeschichter/in",
   "ru": "Специалист по обработке поверхностей",
+  "en": "Surface coater",
+  "uk": "Фахівець з обробки поверхонь",
   "synonyms": [
    "Galvanik",
    "гальваника"
@@ -4693,6 +5227,8 @@
   "id": "fachkraft-fuer-automatenservice",
   "de": "Fachkraft für Automatenservice",
   "ru": "Специалист по обслуживанию автоматов",
+  "en": "Vending machine service specialist",
+  "uk": "Фахівець з обслуговування автоматів",
   "synonyms": [
    "Automaten",
    "торговые автоматы"
@@ -4704,6 +5240,8 @@
   "id": "fachkraft-fuer-moebel-kuechen-umzugsservice",
   "de": "Fachkraft für Möbel-, Küchen- und Umzugsservice",
   "ru": "Специалист по мебели, кухням и переездам",
+  "en": "Furniture, kitchen and moving service specialist",
+  "uk": "Фахівець із меблів, кухонь і переїздів",
   "synonyms": [
    "Umzug",
    "Möbelpacker",
@@ -4717,6 +5255,8 @@
   "id": "elektroniker-gebaeudesystemintegration",
   "de": "Elektroniker/in für Gebäudesystemintegration",
   "ru": "Электроник по интеграции систем зданий",
+  "en": "Electronics technician – building systems integration",
+  "uk": "Електронік з інтеграції систем будівель",
   "synonyms": [
    "Smart Home",
    "Gebäudeautomation",
@@ -4736,6 +5276,8 @@
   "id": "verfahrenstechnologe-metall",
   "de": "Verfahrenstechnologe/-technologin Metall",
   "ru": "Технолог металлургических процессов",
+  "en": "Process technologist – metal",
+  "uk": "Технолог металургійних процесів",
   "synonyms": [
    "Stahlwerk",
    "металлургический технолог"
@@ -4747,6 +5289,8 @@
   "id": "verfahrenstechnologe-muehlen",
   "de": "Verfahrenstechnologe/-technologin in der Mühlen- und Getreidewirtschaft",
   "ru": "Технолог мукомольной промышленности",
+  "en": "Process technologist – milling and grain industry",
+  "uk": "Технолог борошномельної промисловості",
   "synonyms": [
    "Müller",
    "Mühle",
@@ -4767,6 +5311,8 @@
   "id": "fachkraft-strassen-verkehrstechnik",
   "de": "Fachkraft für Straßen- und Verkehrstechnik",
   "ru": "Специалист по дорожной и транспортной технике",
+  "en": "Road and traffic technology specialist",
+  "uk": "Фахівець із дорожньої та транспортної техніки",
   "synonyms": [
    "Straßenmeisterei",
    "дорожная служба"
@@ -4778,6 +5324,8 @@
   "id": "wasserbauer",
   "de": "Wasserbauer/in",
   "ru": "Гидротехник-строитель",
+  "en": "Hydraulic engineering worker",
+  "uk": "Гідротехнік-будівельник",
   "synonyms": [
    "Wasserbau",
    "гидротехника"
@@ -4789,6 +5337,8 @@
   "id": "hochbaufacharbeiter",
   "de": "Hochbaufacharbeiter/in",
   "ru": "Квалифицированный рабочий наземного строительства",
+  "en": "Building construction worker",
+  "uk": "Кваліфікований робітник наземного будівництва",
   "synonyms": [
    "Hochbau",
    "наземное строительство"
@@ -4807,6 +5357,8 @@
   "id": "ausbaufacharbeiter",
   "de": "Ausbaufacharbeiter/in",
   "ru": "Квалифицированный рабочий по отделке",
+  "en": "Finishing trades worker",
+  "uk": "Кваліфікований робітник з оздоблення",
   "synonyms": [
    "Ausbau",
    "отделочные работы"
@@ -4825,6 +5377,8 @@
   "id": "schilder-und-lichtreklamehersteller",
   "de": "Schilder- und Lichtreklamehersteller/in",
   "ru": "Изготовитель вывесок и светореклам",
+  "en": "Sign and illuminated advertising maker",
+  "uk": "Виробник вивісок і світлореклами",
   "synonyms": [
    "Lichtwerbung",
    "Beschriftung",
@@ -4844,6 +5398,8 @@
   "id": "mikrotechnologe",
   "de": "Mikrotechnologe/-technologin",
   "ru": "Микротехнолог",
+  "en": "Microtechnologist",
+  "uk": "Мікротехнолог",
   "synonyms": [
    "Mikrosystemtechnik",
    "Halbleiter",
@@ -4856,6 +5412,8 @@
   "id": "produktionstechnologe",
   "de": "Produktionstechnologe/-technologin",
   "ru": "Технолог производства",
+  "en": "Production technologist",
+  "uk": "Технолог виробництва",
   "synonyms": [
    "Produktionstechnik",
    "производственные технологии"
@@ -4867,6 +5425,8 @@
   "id": "servicefahrer",
   "de": "Servicefahrer/in",
   "ru": "Водитель-сервисмен",
+  "en": "Service driver",
+  "uk": "Водій-сервісмен",
   "synonyms": [
    "Fahrer",
    "Zusteller",
@@ -4880,6 +5440,8 @@
   "id": "gestalter-visuelles-marketing",
   "de": "Gestalter/in für visuelles Marketing",
   "ru": "Дизайнер визуального маркетинга",
+  "en": "Visual marketing designer",
+  "uk": "Дизайнер візуального маркетингу",
   "synonyms": [
    "Dekorateur",
    "Schaufenster",
@@ -4892,6 +5454,8 @@
   "id": "kaufmann-kurier-express-post",
   "de": "Kaufmann/-frau für Kurier-, Express- und Postdienstleistungen",
   "ru": "Коммерсант по курьерским, экспресс и почтовым услугам",
+  "en": "Courier, express and postal services clerk",
+  "uk": "Комерсант з кур'єрських, експрес- і поштових послуг",
   "synonyms": [
    "KEP",
    "Post",
@@ -4911,6 +5475,8 @@
   "id": "leichtflugzeugbauer",
   "de": "Leichtflugzeugbauer/in",
   "ru": "Строитель лёгких самолётов",
+  "en": "Light aircraft builder",
+  "uk": "Будівельник легких літаків",
   "synonyms": [
    "Flugzeugbau",
    "авиастроение"
@@ -4922,6 +5488,8 @@
   "id": "field-marketing",
   "de": "Marketing",
   "ru": "Маркетинг",
+  "en": "Marketing",
+  "uk": "Маркетинг",
   "synonyms": [
    "Werbung",
    "Öffentlichkeitsarbeit",
@@ -4935,6 +5503,8 @@
   "id": "field-it-softwareentwicklung",
   "de": "IT/Softwareentwicklung",
   "ru": "IT / разработка ПО",
+  "en": "IT / software development",
+  "uk": "IT / розроблення ПЗ",
   "synonyms": [
    "Informatik",
    "Programmierung",
@@ -4948,6 +5518,8 @@
   "id": "field-pflege",
   "de": "Pflege",
   "ru": "Уход и медицина (Pflege)",
+  "en": "Nursing",
+  "uk": "Догляд і медицина (Pflege)",
   "synonyms": [
    "Krankenhaus",
    "Altenheim",
@@ -4961,6 +5533,8 @@
   "id": "field-buero-verwaltung",
   "de": "Büro/Verwaltung",
   "ru": "Офис / администрация",
+  "en": "Office / administration",
+  "uk": "Офіс / адміністрація",
   "synonyms": [
    "Büro",
    "Sekretariat",
@@ -4974,6 +5548,8 @@
   "id": "field-handwerk",
   "de": "Handwerk",
   "ru": "Ремесло",
+  "en": "Skilled trades",
+  "uk": "Ремесло",
   "synonyms": [
    "Werkstatt",
    "мастерская",
@@ -4986,6 +5562,8 @@
   "id": "field-einzelhandel",
   "de": "Einzelhandel",
   "ru": "Розничная торговля",
+  "en": "Retail",
+  "uk": "Роздрібна торгівля",
   "synonyms": [
    "Laden",
    "Verkauf",
@@ -4999,6 +5577,8 @@
   "id": "field-gastronomie",
   "de": "Gastronomie",
   "ru": "Гастрономия / общепит",
+  "en": "Food service",
+  "uk": "Гастрономія / громадське харчування",
   "synonyms": [
    "Restaurant",
    "Küche",
@@ -5012,6 +5592,8 @@
   "id": "field-logistik",
   "de": "Logistik",
   "ru": "Логистика",
+  "en": "Logistics",
+  "uk": "Логістика",
   "synonyms": [
    "Lager",
    "Transport",
@@ -5025,6 +5607,8 @@
   "id": "field-erziehung",
   "de": "Erziehung",
   "ru": "Воспитание и образование",
+  "en": "Education",
+  "uk": "Виховання й освіта",
   "synonyms": [
    "Kita",
    "Schule",
@@ -5038,6 +5622,8 @@
   "id": "field-medizin",
   "de": "Medizin",
   "ru": "Медицина",
+  "en": "Medicine",
+  "uk": "Медицина",
   "synonyms": [
    "Arztpraxis",
    "Klinik",
@@ -5051,6 +5637,8 @@
   "id": "field-recht",
   "de": "Recht",
   "ru": "Право",
+  "en": "Law",
+  "uk": "Право",
   "synonyms": [
    "Kanzlei",
    "Jura",
@@ -5064,6 +5652,8 @@
   "id": "field-finanzen",
   "de": "Finanzen",
   "ru": "Финансы",
+  "en": "Finance",
+  "uk": "Фінанси",
   "synonyms": [
    "Bank",
    "Versicherung",
@@ -5077,6 +5667,8 @@
   "id": "field-design",
   "de": "Design",
   "ru": "Дизайн",
+  "en": "Design",
+  "uk": "Дизайн",
   "synonyms": [
    "Grafik",
    "Gestaltung",
@@ -5090,6 +5682,8 @@
   "id": "field-medien",
   "de": "Medien",
   "ru": "Медиа",
+  "en": "Media",
+  "uk": "Медіа",
   "synonyms": [
    "Journalismus",
    "Film",
@@ -5103,6 +5697,8 @@
   "id": "field-elektrotechnik",
   "de": "Elektrotechnik",
   "ru": "Электротехника",
+  "en": "Electrical engineering",
+  "uk": "Електротехніка",
   "synonyms": [
    "Elektrik",
    "Elektronik",
@@ -5116,6 +5712,8 @@
   "id": "field-maschinenbau",
   "de": "Maschinenbau",
   "ru": "Машиностроение",
+  "en": "Mechanical engineering",
+  "uk": "Машинобудування",
   "synonyms": [
    "Mechanik",
    "Konstruktion",
@@ -5129,6 +5727,8 @@
   "id": "field-bau",
   "de": "Bau",
   "ru": "Строительство",
+  "en": "Construction",
+  "uk": "Будівництво",
   "synonyms": [
    "Baustelle",
    "Architektur",
@@ -5142,6 +5742,8 @@
   "id": "field-hotel",
   "de": "Hotel",
   "ru": "Гостиничное дело",
+  "en": "Hotel",
+  "uk": "Готельна справа",
   "synonyms": [
    "Rezeption",
    "Hotellerie",
@@ -5155,6 +5757,8 @@
   "id": "field-tourismus",
   "de": "Tourismus",
   "ru": "Туризм",
+  "en": "Tourism",
+  "uk": "Туризм",
   "synonyms": [
    "Reisebüro",
    "Reisen",
@@ -5168,6 +5772,8 @@
   "id": "field-personalwesen",
   "de": "Personalwesen",
   "ru": "Кадры (HR)",
+  "en": "Human resources",
+  "uk": "Кадри (HR)",
   "synonyms": [
    "HR",
    "Recruiting",
@@ -5181,6 +5787,8 @@
   "id": "field-vertrieb",
   "de": "Vertrieb",
   "ru": "Продажи / сбыт",
+  "en": "Sales",
+  "uk": "Продажі / збут",
   "synonyms": [
    "Verkauf",
    "Sales",
@@ -5194,6 +5802,8 @@
   "id": "field-labor",
   "de": "Labor",
   "ru": "Лаборатория",
+  "en": "Laboratory",
+  "uk": "Лабораторія",
   "synonyms": [
    "Forschung",
    "Chemie",
@@ -5207,6 +5817,8 @@
   "id": "field-sozialarbeit",
   "de": "Sozialarbeit",
   "ru": "Социальная работа",
+  "en": "Social work",
+  "uk": "Соціальна робота",
   "synonyms": [
    "Soziales",
    "Jugendhilfe",
@@ -5220,6 +5832,8 @@
   "id": "field-landwirtschaft",
   "de": "Landwirtschaft",
   "ru": "Сельское хозяйство",
+  "en": "Agriculture",
+  "uk": "Сільське господарство",
   "synonyms": [
    "Bauernhof",
    "Gartenbau",
@@ -5233,6 +5847,8 @@
   "id": "field-kfz",
   "de": "Kfz",
   "ru": "Автомобили (Kfz)",
+  "en": "Automotive",
+  "uk": "Автомобілі (Kfz)",
   "synonyms": [
    "Autowerkstatt",
    "Autohaus",

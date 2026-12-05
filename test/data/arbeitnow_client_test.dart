@@ -93,7 +93,7 @@ void main() {
   Future<List<Vacancy>> run({
     String? keyword,
     int radius = 1000,
-    TypeFilter types = TypeFilter.both,
+    Set<VacancyType> types = kAllVacancyTypes,
   }) => client.fetch(
     keyword: keyword,
     center: _berlin,
@@ -188,11 +188,11 @@ void main() {
     expect(await run(keyword: 'Schreiner'), isEmpty);
   });
 
-  test('respects TypeFilter.ausbildung', () async {
-    final r = await run(types: TypeFilter.ausbildung);
+  test('respects the type filter', () async {
+    final r = await run(types: {VacancyType.ausbildung});
     expect(r.map((v) => v.type).toSet(), {VacancyType.ausbildung});
     expect(r, hasLength(1));
-    final p = await run(types: TypeFilter.praktikum);
+    final p = await run(types: {VacancyType.praktikum});
     expect(p.map((v) => v.type).toSet(), {VacancyType.praktikum});
     expect(p, hasLength(4));
   });

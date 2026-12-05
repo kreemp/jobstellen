@@ -56,7 +56,7 @@ class WikidataClient {
       'action': 'wbgetentities',
       'ids': ids.join('|'),
       'props': 'claims|descriptions|labels|aliases|sitelinks',
-      'languages': 'de|ru',
+      'languages': '$lang|de',
       'format': 'json',
     });
     final entities = _map(_map(data)['entities']);

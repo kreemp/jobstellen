@@ -10,7 +10,7 @@ import 'package:jobstellen/app/settings.dart';
 import 'package:jobstellen/domain/models.dart';
 import 'package:jobstellen/features/profession/profession_name.dart';
 
-enum LetterKind { ausbildung, praktikum, initiativ }
+enum LetterKind { ausbildung, praktikum, initiativ, dualesStudium }
 
 /// Placeholders the user fills in themselves.
 const letterPlaceholderStrengths = '[Ihre Stärken]';
@@ -105,6 +105,10 @@ String buildLetter(
       'Bewerbung um einen Praktikumsplatz${profession == letterPlaceholderProfession ? '' : ' im Bereich $profession'}',
     LetterKind.initiativ =>
       'Initiativbewerbung um einen Ausbildungsplatz als $profession',
+    LetterKind.dualesStudium =>
+      vacancy == null
+          ? 'Bewerbung um einen dualen Studienplatz'
+          : 'Bewerbung um einen dualen Studienplatz: ${vacancy.title.trim()}',
   };
 
   final intro = switch (kind) {
@@ -124,6 +128,14 @@ String buildLetter(
       'auch wenn Sie derzeit keine Ausbildungsstelle ausgeschrieben haben, '
           'möchte ich mich bei Ihnen $startText um einen Ausbildungsplatz '
           'als $profession bewerben.',
+    LetterKind.dualesStudium =>
+      vacancy == null
+          ? 'mit großem Interesse habe ich erfahren, dass Sie $startText '
+                'duale Studienplätze anbieten. Hiermit bewerbe ich mich um '
+                'einen dualen Studienplatz in Ihrem Unternehmen.'
+          : 'mit großem Interesse habe ich Ihre Stellenanzeige '
+                '„${vacancy.title.trim()}“ gelesen. Hiermit bewerbe ich mich '
+                '$startText um diesen dualen Studienplatz.',
   };
 
   final about =

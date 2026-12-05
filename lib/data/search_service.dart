@@ -87,6 +87,18 @@ class SearchOutcome {
     );
   }
 
+  /// Only the companies [keep] accepts, in both lists.
+  SearchOutcome where(bool Function(Company c) keep) => SearchOutcome(
+    withVacancies: withVacancies.where(keep).toList(),
+    initiative: initiative.where(keep).toList(),
+    status: status,
+    canLoadMore: canLoadMore,
+    totalBa: totalBa,
+    initiativeUnmatched: initiativeUnmatched,
+    initiativePending: initiativePending,
+    sort: sort,
+  );
+
   /// The pending initiative gave up: status osm failed, nothing pending.
   SearchOutcome initiativeFailed() => SearchOutcome(
     withVacancies: withVacancies,
@@ -302,11 +314,13 @@ class SearchService {
   Future<SearchOutcome> run(SearchQuery query) async {
     final q = query.copyWith(sources: effectiveSources(query.sources));
     final on = q.sources.contains;
-    final types = switch (q.types) {
-      TypeFilter.ausbildung => [VacancyType.ausbildung],
-      TypeFilter.praktikum => [VacancyType.praktikum],
-      TypeFilter.both => [VacancyType.ausbildung, VacancyType.praktikum],
-    };
+    // BA lists Ausbildung and Duales Studium under one offer type.
+    final types = [
+      if (q.types.contains(VacancyType.ausbildung) ||
+          q.types.contains(VacancyType.dualesStudium))
+        VacancyType.ausbildung,
+      if (q.types.contains(VacancyType.praktikum)) VacancyType.praktikum,
+    ];
     final s = _Session(q, [
       if (on(SourceKind.ba))
         for (final t in types) _BaCursor(t),
@@ -503,18 +517,10 @@ class SearchService {
   bool _anyVacancySourceOk(_Session s) =>
       kVacancySources.any((k) => s.status[k] == SourceStatus.ok);
 
-  List<Vacancy> _ofTypes(List<Vacancy> list, TypeFilter types) =>
-      switch (types) {
-        TypeFilter.both => list,
-        TypeFilter.ausbildung => [
-          for (final v in list)
-            if (v.type == VacancyType.ausbildung) v,
-        ],
-        TypeFilter.praktikum => [
-          for (final v in list)
-            if (v.type == VacancyType.praktikum) v,
-        ],
-      };
+  List<Vacancy> _ofTypes(List<Vacancy> list, Set<VacancyType> types) => [
+    for (final v in list)
+      if (types.contains(v.type)) v,
+  ];
 
   void _applyOsm(_Session s, List<OsmPlace>? places) {
     s.places = places ?? const [];
@@ -600,22 +606,35 @@ class SearchService {
       }
     }
 
-    // Within a search, the company page follows the search filters too.
-    final filter = inSearch ? session?.query : null;
-    if (filter != null) vacancies.retainWhere(filter.accepts);
-
-    final refined = _evaluate(
+    final radius = inSearch
+        ? session?.query.radiusKm ?? _defaultRadiusKm
+        : null;
+    final full = _evaluate(
       c.copyWith(
         vacancies: dedupeVacancies(vacancies),
         info: info,
         website: website,
         contacts: contacts,
       ),
-      inSearch ? session?.query.radiusKm ?? _defaultRadiusKm : null,
+      radius,
     );
+    // Within a search, the company page follows the search filters too; the
+    // cache (and so Favorites) keeps every vacancy.
+    final filter = inSearch ? session?.query : null;
+    final refined = filter == null || !filter.filtersVacancies
+        ? full
+        : _evaluate(
+            full.copyWith(
+              vacancies: [
+                for (final v in full.vacancies)
+                  if (filter.accepts(v)) v,
+              ],
+            ),
+            radius,
+          );
     session?.refined[c.id] = refined;
     try {
-      await _cache.putJson('company:${c.id}', refined.toJson(), _companyTtl);
+      await _cache.putJson('company:${c.id}', full.toJson(), _companyTtl);
     } catch (_) {
       // cache is best-effort
     }
@@ -729,7 +748,7 @@ class SearchService {
   /// not to fit are dropped, companies left without vacancies disappear and
   /// the others are re-rated.
   List<Company> _filtered(List<Company> companies, SearchQuery q) {
-    if (q.startYear == null && q.mySchool == null) return companies;
+    if (!q.filtersVacancies) return companies;
     final out = <Company>[];
     for (final c in companies) {
       final kept = [

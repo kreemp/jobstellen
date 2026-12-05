@@ -8,6 +8,8 @@ class Profession {
     required this.id,
     required this.de,
     required this.ru,
+    this.en = '',
+    this.uk = '',
     this.synonyms = const [],
     this.osm = const [],
     this.praktikumField = false,
@@ -16,6 +18,10 @@ class Profession {
   final String id;
   final String de;
   final String ru;
+
+  /// English and Ukrainian names; empty when unknown.
+  final String en;
+  final String uk;
   final List<String> synonyms;
   final List<OsmTagFilter> osm;
   final bool praktikumField;
@@ -24,11 +30,32 @@ class Profession {
     id: j['id'] as String,
     de: j['de'] as String,
     ru: j['ru'] as String,
+    en: (j['en'] as String?) ?? '',
+    uk: (j['uk'] as String?) ?? '',
     synonyms: ((j['synonyms'] as List?) ?? const []).cast<String>(),
     osm: ((j['osm'] as List?) ?? const [])
         .map((e) => OsmTagFilter.fromJson(e as Map<String, dynamic>))
         .toList(),
     praktikumField: (j['praktikumField'] as bool?) ?? false,
+  );
+
+  /// The name shown in the UI language [lang] (German when unknown).
+  String labelIn(String lang) => switch (lang) {
+    'ru' => ru,
+    'en' when en.isNotEmpty => en,
+    'uk' when uk.isNotEmpty => uk,
+    _ => de,
+  };
+
+  /// The second name under [labelIn]: German, or Russian in a German UI.
+  String secondaryIn(String lang) => lang == 'de' ? ru : de;
+
+  /// A suggestion for this profession in UI language [lang].
+  Suggestion suggestionIn(String lang) => Suggestion(
+    label: labelIn(lang),
+    secondary: secondaryIn(lang),
+    queryValue: de,
+    professionId: id,
   );
 }
 
@@ -68,7 +95,7 @@ String _fold(String s) => s
     .replaceAll('ß', 's')
     .replaceAll('ё', 'е');
 
-final _tokenSplit = RegExp(r'[^a-zа-я0-9]+');
+final _tokenSplit = RegExp(r'[^a-zа-яіїєґ0-9]+');
 
 /// Edit distance with adjacent transpositions counted as one edit.
 int _distance(String a, String b) {
@@ -101,26 +128,40 @@ int _distance(String a, String b) {
 class _Entry {
   _Entry(this.profession)
     : nDe = _normalize(profession.de),
-      nRu = _normalize(profession.ru),
+      nNames = [
+        for (final s in [
+          profession.de,
+          profession.ru,
+          profession.en,
+          profession.uk,
+        ])
+          if (s.isNotEmpty) _normalize(s),
+      ],
       nSyn = profession.synonyms.map(_normalize).toList(),
       tokens = {
-        for (final s in [profession.de, profession.ru, ...profession.synonyms])
+        for (final s in [
+          profession.de,
+          profession.ru,
+          profession.en,
+          profession.uk,
+          ...profession.synonyms,
+        ])
           ..._fold(s).split(_tokenSplit).where((t) => t.length >= 3),
       };
 
   final Profession profession;
   final String nDe;
-  final String nRu;
+
+  /// de, ru, en and uk names, normalized.
+  final List<String> nNames;
   final List<String> nSyn;
   final Set<String> tokens;
 
-  /// 3 prefix of de/ru, 2 prefix of synonym, 1 substring, 0.5 typo, 0 none.
+  /// 3 prefix of a name, 2 prefix of synonym, 1 substring, 0.5 typo, 0 none.
   double rank(String nq, String fq) {
-    if (nDe.startsWith(nq) || nRu.startsWith(nq)) return 3;
+    if (nNames.any((n) => n.startsWith(nq))) return 3;
     if (nSyn.any((s) => s.startsWith(nq))) return 2;
-    if (nDe.contains(nq) ||
-        nRu.contains(nq) ||
-        nSyn.any((s) => s.contains(nq))) {
+    if (nNames.any((n) => n.contains(nq)) || nSyn.any((s) => s.contains(nq))) {
       return 1;
     }
     if (fq.length >= 4) {
@@ -181,8 +222,8 @@ class ProfessionIndex {
     }
   }
 
-  /// [uiLang] ('ru' or 'de') decides which language is the label; the other
-  /// becomes `secondary`. `queryValue` is always German.
+  /// [uiLang] ('ru', 'de', 'en' or 'uk') decides the label (see
+  /// [Profession.labelIn]). `queryValue` is always German.
   List<Suggestion> suggest(
     String q, {
     List<String> recent = const [],
@@ -209,7 +250,6 @@ class ProfessionIndex {
     if (nq.length < 2) return out;
 
     final fq = _fold(q.trim());
-    final ru = uiLang == 'ru';
     // (rank, tier, order, suggestion): learned (tier 0) wins ties and the
     // most recently learned comes first; professions keep dictionary order.
     final ranked = <(double, int, int, Suggestion)>[];
@@ -229,17 +269,7 @@ class ProfessionIndex {
       final r = _entries[i].rank(nq, fq);
       if (r <= 0) continue;
       final p = _entries[i].profession;
-      ranked.add((
-        r,
-        1,
-        i,
-        Suggestion(
-          label: ru ? p.ru : p.de,
-          secondary: ru ? p.de : p.ru,
-          queryValue: p.de,
-          professionId: p.id,
-        ),
-      ));
+      ranked.add((r, 1, i, p.suggestionIn(uiLang)));
     }
     ranked.sort((a, b) {
       var c = b.$1.compareTo(a.$1);

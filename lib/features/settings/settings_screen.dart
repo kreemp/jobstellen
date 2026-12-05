@@ -14,6 +14,7 @@ import 'package:jobstellen/data/providers.dart';
 import 'package:jobstellen/data/update_checker.dart';
 import 'package:jobstellen/domain/models.dart';
 import 'package:jobstellen/features/company/links.dart';
+import 'package:jobstellen/features/hidden/hidden_companies.dart';
 import 'package:jobstellen/features/letter/sender_profile_dialog.dart';
 import 'package:jobstellen/l10n/app_localizations.dart';
 import 'package:jobstellen/l10n/labels.dart';
@@ -226,19 +227,24 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             children: [
               _Group(
                 title: l.settingsLanguage,
-                child: SegmentedButton<String>(
-                  showSelectedIcon: false,
-                  segments: [
-                    ButtonSegment(
-                      value: 'system',
-                      label: Text(l.settingsLanguageSystem),
-                    ),
-                    ButtonSegment(value: 'ru', label: Text(l.languageRussian)),
-                    ButtonSegment(value: 'de', label: Text(l.languageGerman)),
+                child: DropdownButtonFormField<String>(
+                  key: const Key('settings.language'),
+                  initialValue: settings.locale?.languageCode ?? 'system',
+                  decoration: const InputDecoration(
+                    prefixIcon: Icon(Icons.translate_rounded),
+                  ),
+                  items: [
+                    for (final (code, name) in [
+                      ('system', l.settingsLanguageSystem),
+                      ('ru', l.languageRussian),
+                      ('de', l.languageGerman),
+                      ('en', l.languageEnglish),
+                      ('uk', l.languageUkrainian),
+                    ])
+                      DropdownMenuItem(value: code, child: Text(name)),
                   ],
-                  selected: {settings.locale?.languageCode ?? 'system'},
-                  onSelectionChanged: (s) => notifier.setLocale(
-                    s.first == 'system' ? null : Locale(s.first),
+                  onChanged: (code) => notifier.setLocale(
+                    code == null || code == 'system' ? null : Locale(code),
                   ),
                 ),
               ),
@@ -302,6 +308,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       subtitle: Text(l.settingsReduceMotionHint),
                       value: settings.reduceMotion,
                       onChanged: notifier.setReduceMotion,
+                    ),
+                    ListTile(
+                      key: const Key('settings.hidden'),
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.visibility_off_outlined),
+                      title: Text(l.hiddenTitle),
+                      subtitle: Text(
+                        l.hiddenCount(ref.watch(hiddenListProvider).length),
+                      ),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => context.push(AppRoutes.hidden),
                     ),
                     ListTile(
                       contentPadding: EdgeInsets.zero,

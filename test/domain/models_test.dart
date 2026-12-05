@@ -148,14 +148,32 @@ void main() {
         lon: 10.0,
       ),
       radiusKm: 25,
-      types: TypeFilter.both,
+      types: kAllVacancyTypes,
       includeInitiative: true,
     );
     final r = SearchQuery.fromJson(q.toJson());
     expect(r.keyword, 'bäcker');
     expect(r.city.plz, '20095');
-    expect(r.types, TypeFilter.both);
+    expect(r.types, kAllVacancyTypes);
     expect(r.includeInitiative, isTrue);
+
+    // Queries saved by 1.2 had one type value; "ausbildung" then included
+    // dual study programmes.
+    Map<String, dynamic> legacy(String types) => {
+      ...q.toJson(),
+      'types': types,
+    };
+    expect(SearchQuery.fromJson(legacy('both')).types, kAllVacancyTypes);
+    expect(SearchQuery.fromJson(legacy('ausbildung')).types, {
+      VacancyType.ausbildung,
+      VacancyType.dualesStudium,
+    });
+    expect(SearchQuery.fromJson(legacy('praktikum')).types, {
+      VacancyType.praktikum,
+    });
+    final only = q.copyWith(types: {VacancyType.praktikum});
+    expect(only.filtersVacancies, isTrue);
+    expect(q.filtersVacancies, isFalse);
     const p = OsmPlace(
       id: 'n1',
       name: 'N',

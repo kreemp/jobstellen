@@ -2,9 +2,34 @@
 /// Enums serialize by `.name`, DateTime as ISO-8601 strings.
 library;
 
-enum VacancyType { ausbildung, praktikum }
+enum VacancyType { ausbildung, praktikum, dualesStudium }
 
-enum TypeFilter { ausbildung, praktikum, both }
+/// Every [VacancyType]; the default of [SearchQuery.types].
+const Set<VacancyType> kAllVacancyTypes = {
+  VacancyType.ausbildung,
+  VacancyType.praktikum,
+  VacancyType.dualesStudium,
+};
+
+/// [SearchQuery.types] of a query saved by version 1.2 or older, when the
+/// type was one value: `ausbildung` included dual study programmes then.
+Set<VacancyType> _legacyTypes(String name) => switch (name) {
+  'ausbildung' => {VacancyType.ausbildung, VacancyType.dualesStudium},
+  'praktikum' => {VacancyType.praktikum},
+  _ => kAllVacancyTypes,
+};
+
+Set<VacancyType> _typesFromJson(Object? v) {
+  if (v is String) return _legacyTypes(v);
+  if (v is List) {
+    final out = {
+      for (final n in v)
+        ?VacancyType.values.where((t) => t.name == n).firstOrNull,
+    };
+    if (out.isNotEmpty) return out;
+  }
+  return kAllVacancyTypes;
+}
 
 enum SourceKind { ba, arbeitnow, osm, ihk, ausbildungde, careers }
 
@@ -706,7 +731,7 @@ class SearchQuery {
     this.professionId,
     required this.city,
     required this.radiusKm,
-    required this.types,
+    this.types = kAllVacancyTypes,
     required this.includeInitiative,
     this.sources = kAllSources,
     this.startYear,
@@ -717,7 +742,9 @@ class SearchQuery {
   final String? professionId;
   final CityPoint city;
   final int radiusKm;
-  final TypeFilter types;
+
+  /// Vacancy types to show; never empty.
+  final Set<VacancyType> types;
   final bool includeInitiative;
 
   /// Sources to ask for this search.
@@ -730,9 +757,16 @@ class SearchQuery {
   /// hidden.
   final SchoolLevel? mySchool;
 
-  /// Whether [v] passes the start-year and certificate filters. Unknown data
-  /// never excludes a vacancy.
+  /// Whether the type, start-year or certificate filter can drop vacancies.
+  bool get filtersVacancies =>
+      startYear != null ||
+      mySchool != null ||
+      !kAllVacancyTypes.every(types.contains);
+
+  /// Whether [v] passes the type, start-year and certificate filters.
+  /// Unknown data never excludes a vacancy.
   bool accepts(Vacancy v) {
+    if (!types.contains(v.type)) return false;
     final year = startYear, school = mySchool;
     if (year != null && v.startDate != null && v.startDate!.year != year) {
       return false;
@@ -749,7 +783,7 @@ class SearchQuery {
     String? professionId,
     CityPoint? city,
     int? radiusKm,
-    TypeFilter? types,
+    Set<VacancyType>? types,
     bool? includeInitiative,
     Set<SourceKind>? sources,
     Object? startYear = _unset,
@@ -775,7 +809,10 @@ class SearchQuery {
     'professionId': professionId,
     'city': city.toJson(),
     'radiusKm': radiusKm,
-    'types': types.name,
+    'types': [
+      for (final t in VacancyType.values)
+        if (types.contains(t)) t.name,
+    ],
     'includeInitiative': includeInitiative,
     'sources': [for (final s in sources) s.name],
     if (startYear != null) 'startYear': startYear,
@@ -787,7 +824,7 @@ class SearchQuery {
     professionId: j['professionId'] as String?,
     city: CityPoint.fromJson(j['city'] as Map<String, dynamic>),
     radiusKm: j['radiusKm'] as int,
-    types: _enumByName(TypeFilter.values, j['types']),
+    types: _typesFromJson(j['types']),
     includeInitiative: j['includeInitiative'] as bool,
     sources: j['sources'] == null
         ? kAllSources

@@ -27,7 +27,7 @@ const _query = SearchQuery(
   keyword: 'Koch',
   city: _hamburg,
   radiusKm: 25,
-  types: TypeFilter.both,
+  types: kAllVacancyTypes,
   includeInitiative: true,
 );
 
@@ -482,7 +482,7 @@ void main() {
   testWidgets('header summarises the query; card shows counts, distance '
       'and at most 3 insight chips, positives first', (tester) async {
     await pumpResults(tester, () => _outcome());
-    expect(find.text('Koch · Hamburg · 25 км · Оба'), findsOneWidget);
+    expect(find.text('Koch · Hamburg · 25 км · Все типы'), findsOneWidget);
     expect(find.text('4 компании'), findsOneWidget);
 
     final otto = find.ancestor(
@@ -611,7 +611,7 @@ void main() {
       );
       expect(
         find.textContaining(
-          '25 км · Оба · 2027 · Realschule',
+          '25 км · Все типы · 2027 · Realschule',
           findRichText: true,
         ),
         findsOneWidget,

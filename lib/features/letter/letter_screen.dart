@@ -130,6 +130,7 @@ class _LetterScreenState extends ConsumerState<LetterScreen> {
     null => LetterKind.initiativ,
     VacancyType.ausbildung => LetterKind.ausbildung,
     VacancyType.praktikum => LetterKind.praktikum,
+    VacancyType.dualesStudium => LetterKind.dualesStudium,
   };
 
   Future<void> _load() async {
@@ -324,18 +325,19 @@ class _LetterScreenState extends ConsumerState<LetterScreen> {
                       key: const Key('letter.kind'),
                       showSelectedIcon: false,
                       segments: [
-                        ButtonSegment(
-                          value: LetterKind.ausbildung,
-                          label: Text(l.letterKindAusbildung),
-                        ),
-                        ButtonSegment(
-                          value: LetterKind.praktikum,
-                          label: Text(l.letterKindPraktikum),
-                        ),
-                        ButtonSegment(
-                          value: LetterKind.initiativ,
-                          label: Text(l.letterKindInitiativ),
-                        ),
+                        for (final (kind, text) in [
+                          (LetterKind.ausbildung, l.letterKindAusbildung),
+                          (LetterKind.dualesStudium, l.typeDualesStudium),
+                          (LetterKind.praktikum, l.letterKindPraktikum),
+                          (LetterKind.initiativ, l.letterKindInitiativ),
+                        ])
+                          ButtonSegment(
+                            value: kind,
+                            label: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(text, maxLines: 1),
+                            ),
+                          ),
                       ],
                       selected: {_kind},
                       onSelectionChanged: (s) => _change(kind: s.first),

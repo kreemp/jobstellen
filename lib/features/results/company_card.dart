@@ -26,17 +26,20 @@ String formatDistance(AppLocalizations l, double km) =>
 
 /// "3 Ausbildung · 2 Praktikum"; empty when the company has no vacancies.
 String vacancyCountsLabel(AppLocalizations l, Company c) {
-  var ausbildung = 0, praktikum = 0;
+  var ausbildung = 0, praktikum = 0, dual = 0;
   for (final v in c.vacancies) {
     switch (v.type) {
       case VacancyType.ausbildung:
         ausbildung++;
       case VacancyType.praktikum:
         praktikum++;
+      case VacancyType.dualesStudium:
+        dual++;
     }
   }
   return [
     if (ausbildung > 0) l.vacancyCountAusbildung(ausbildung),
+    if (dual > 0) l.vacancyCountDual(dual),
     if (praktikum > 0) l.vacancyCountPraktikum(praktikum),
   ].join(' · ');
 }
@@ -53,6 +56,7 @@ class CompanyCard extends StatefulWidget {
     super.key,
     this.compact = false,
     this.onTap,
+    this.onLongPress,
     this.animateStars = false,
     this.starDelay = Duration.zero,
     this.hero = true,
@@ -72,6 +76,9 @@ class CompanyCard extends StatefulWidget {
   /// Smaller paddings and avatar, one-line name, no insight chips.
   final bool compact;
   final VoidCallback? onTap;
+
+  /// Long press (the result list: hide the company).
+  final VoidCallback? onLongPress;
 
   /// Fill the stars with an animation (when motion is enabled).
   final bool animateStars;
@@ -120,6 +127,7 @@ class _CompanyCardState extends State<CompanyCard> {
           child: InkWell(
             borderRadius: AppTokens.brLg,
             onTap: widget.onTap,
+            onLongPress: widget.onLongPress,
             onHighlightChanged: (v) => setState(() => _pressed = v),
             onHover: (v) => setState(() => _hovered = v),
             child: Padding(

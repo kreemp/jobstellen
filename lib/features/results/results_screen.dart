@@ -13,6 +13,8 @@ import 'package:jobstellen/app/theme.dart';
 import 'package:jobstellen/data/providers.dart';
 import 'package:jobstellen/data/search_service.dart';
 import 'package:jobstellen/domain/models.dart';
+import 'package:jobstellen/features/hidden/hidden_companies.dart';
+import 'package:jobstellen/features/hidden/hidden_screen.dart';
 import 'package:jobstellen/features/results/company_card.dart';
 import 'package:jobstellen/features/results/results_map.dart';
 import 'package:jobstellen/features/results/skeleton.dart';
@@ -162,7 +164,16 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
     final async = ref.watch(searchControllerProvider);
     final query = ref.watch(lastQueryProvider);
     final l = context.l10n;
-    final outcome = async.isLoading || async.hasError ? null : async.value;
+    final raw = async.isLoading || async.hasError ? null : async.value;
+    final outcome = raw == null
+        ? null
+        : withoutHidden(raw, ref.watch(hiddenListProvider));
+    final hiddenHere = raw == null || outcome == null
+        ? 0
+        : raw.withVacancies.length +
+              raw.initiative.length -
+              outcome.withVacancies.length -
+              outcome.initiative.length;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -209,7 +220,9 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
           body = _MessageState(
             illustration: const _EmptyIllustration(),
             title: l.emptyResultsTitle,
-            body: l.emptyResultsBody,
+            body: hiddenHere > 0
+                ? '${l.emptyResultsBody}\n${l.hiddenInResults(hiddenHere)}'
+                : l.emptyResultsBody,
             banners: _failedSources(outcome),
             action: OutlinedButton.icon(
               onPressed: _editSearch,
@@ -226,7 +239,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
           kind = 'list';
           body = NotificationListener<ScrollNotification>(
             onNotification: _onScroll,
-            child: _buildList(outcome, inset),
+            child: _buildList(outcome, inset, hiddenHere),
           );
         }
 
@@ -290,7 +303,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
       if (o.status[s] == SourceStatus.failed) s,
   ];
 
-  Widget _buildList(SearchOutcome outcome, double inset) {
+  Widget _buildList(SearchOutcome outcome, double inset, int hiddenHere) {
     final newKeys = ref.watch(newVacancyKeysProvider);
     final vacancies = outcome.withVacancies;
     final initiative = outcome.initiative;
@@ -314,6 +327,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
         newCount: newVacancyCount(c, newKeys),
         onEntered: _entered.add,
         onTap: () => context.push(AppRoutes.company(c.id)),
+        onLongPress: () => hideCompanyWithUndo(context, ref, c),
       ),
     );
 
@@ -376,6 +390,20 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen> {
                 child: _LoadMoreButton(
                   loading: _loadingMore,
                   onPressed: _loadMore,
+                ),
+              ),
+            ),
+          ),
+        if (hiddenHere > 0)
+          SliverPadding(
+            padding: pad(top: AppTokens.spaceSm),
+            sliver: SliverToBoxAdapter(
+              child: Center(
+                child: TextButton.icon(
+                  key: const Key('results.hidden'),
+                  onPressed: () => context.push(AppRoutes.hidden),
+                  icon: const Icon(Icons.visibility_off_outlined, size: 18),
+                  label: Text(context.l10n.hiddenInResults(hiddenHere)),
                 ),
               ),
             ),
@@ -802,6 +830,7 @@ class _CascadeCard extends StatefulWidget {
     required this.newCount,
     required this.onEntered,
     required this.onTap,
+    this.onLongPress,
   });
 
   final Company company;
@@ -809,6 +838,7 @@ class _CascadeCard extends StatefulWidget {
   final int newCount;
   final ValueChanged<String> onEntered;
   final VoidCallback onTap;
+  final VoidCallback? onLongPress;
 
   @override
   State<_CascadeCard> createState() => _CascadeCardState();
@@ -852,6 +882,7 @@ class _CascadeCardState extends State<_CascadeCard>
     final card = CompanyCard(
       widget.company,
       onTap: widget.onTap,
+      onLongPress: widget.onLongPress,
       newCount: widget.newCount,
       animateStars: _controller != null,
       starDelay: _delay + AppTokens.durFast,

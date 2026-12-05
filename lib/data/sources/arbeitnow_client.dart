@@ -5,6 +5,7 @@ import 'package:jobstellen/core/geo.dart';
 import 'package:jobstellen/core/http.dart';
 import 'package:jobstellen/data/sources/photon_client.dart';
 import 'package:jobstellen/domain/models.dart';
+import 'package:jobstellen/domain/vacancy_type.dart';
 
 /// Arbeitnow job board (keyless, global feed). Only Ausbildung/Praktikum
 /// titles within the search radius are kept; locations are geocoded.
@@ -19,20 +20,11 @@ class ArbeitnowClient {
   static const _maxPages = 5;
   static const _ttl = Duration(hours: 24);
 
-  static final _ausbildung = RegExp(
-    r'Ausbildung|Azubi|Auszubildende',
-    caseSensitive: false,
-  );
-  static final _praktikum = RegExp(
-    r'Praktikum|Praktikant|Pflichtpraktikum|Intern(ship)?\b',
-    caseSensitive: false,
-  );
-
   Future<List<Vacancy>> fetch({
     String? keyword,
     required CityPoint center,
     required int radiusKm,
-    required TypeFilter types,
+    required Set<VacancyType> types,
   }) async {
     final jobs = <Map<String, dynamic>>[];
     for (var page = 1; page <= _maxPages; page++) {
@@ -52,8 +44,8 @@ class ArbeitnowClient {
     final out = <Vacancy>[];
     for (final j in jobs) {
       final title = (j['title'] as String?)?.trim() ?? '';
-      final type = _detectType(title);
-      if (type == null || !_typeAllowed(type, types)) continue;
+      final type = classifyTrainingTitle(title);
+      if (type == null || !types.contains(type)) continue;
       if (!_matchesKeyword(kw, title, j['tags'])) continue;
       final slug = j['slug'] as String?;
       final url = j['url'] as String?;
@@ -148,18 +140,6 @@ class ArbeitnowClient {
       return null;
     }
   }
-
-  VacancyType? _detectType(String title) {
-    if (_ausbildung.hasMatch(title)) return VacancyType.ausbildung;
-    if (_praktikum.hasMatch(title)) return VacancyType.praktikum;
-    return null;
-  }
-
-  bool _typeAllowed(VacancyType t, TypeFilter f) => switch (f) {
-    TypeFilter.both => true,
-    TypeFilter.ausbildung => t == VacancyType.ausbildung,
-    TypeFilter.praktikum => t == VacancyType.praktikum,
-  };
 
   /// Lowercased keyword plus its part before "/" (e.g. "Koch/Köchin").
   List<String> _keywordParts(String? keyword) {

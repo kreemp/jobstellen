@@ -75,7 +75,7 @@ class AusbildungDeClient {
     String? keyword,
     required CityPoint city,
     required int radiusKm,
-    required TypeFilter types,
+    required Set<VacancyType> types,
   }) async {
     final kw = (keyword ?? '').replaceAll('|', ' ').trim();
     final where = (city.name.trim().isEmpty ? city.plz ?? '' : city.name)
@@ -85,7 +85,8 @@ class AusbildungDeClient {
         'adde:list:${kw.toLowerCase().replaceAll(RegExp(r'\s+'), ' ')}|'
         '${city.name}|${city.plz ?? ''}|'
         '${city.lat.toStringAsFixed(2)},${city.lon.toStringAsFixed(2)}|'
-        '$radiusKm|${types.name}';
+        '$radiusKm|${[for (final t in VacancyType.values)
+          if (types.contains(t)) t.name].join(',')}';
     final cached = await _readCache(key);
     if (cached is List) {
       try {
@@ -124,7 +125,7 @@ class AusbildungDeClient {
 
     final typed = <(_Item, VacancyType)>[
       for (final i in items.values)
-        if (classifyTrainingTitle(i.title) case final t? when _wanted(t, types))
+        if (classifyTrainingTitle(i.title) case final t? when types.contains(t))
           (i, t),
     ];
     final (result, geocoded) = await _vacancies(typed, city, radiusKm);
@@ -213,12 +214,6 @@ class AusbildungDeClient {
     }
   }
 }
-
-bool _wanted(VacancyType t, TypeFilter types) => switch (types) {
-  TypeFilter.both => true,
-  TypeFilter.ausbildung => t == VacancyType.ausbildung,
-  TypeFilter.praktikum => t == VacancyType.praktikum,
-};
 
 /// [_parseResults] in a background isolate (pages are about 200 KB). A
 /// top-level function, so the closure captures nothing but [body].

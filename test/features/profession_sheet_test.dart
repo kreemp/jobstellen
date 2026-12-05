@@ -37,7 +37,7 @@ class FixedQuery extends LastQueryNotifier {
 SearchQuery queryIn(String state) => SearchQuery(
   city: CityPoint(name: 'X', state: state, lat: 53.5, lon: 10),
   radiusKm: 25,
-  types: TypeFilter.both,
+  types: kAllVacancyTypes,
   includeInitiative: false,
 );
 

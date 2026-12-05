@@ -42,7 +42,8 @@ bool sameSearch(SearchQuery a, SearchQuery b) =>
     _norm(a.city.name) == _norm(b.city.name) &&
     _norm(a.city.plz) == _norm(b.city.plz) &&
     a.radiusKm == b.radiusKm &&
-    a.types == b.types &&
+    a.types.length == b.types.length &&
+    a.types.containsAll(b.types) &&
     a.startYear == b.startYear &&
     a.mySchool == b.mySchool;
 

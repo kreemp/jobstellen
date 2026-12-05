@@ -1,0 +1,661 @@
+{
+  "@@locale": "uk",
+  "appTitle": "Jobstellen",
+  "navSearch": "Пошук",
+  "navFavorites": "Обране",
+  "navSettings": "Налаштування",
+  "placeholderNote": "Цей екран ще в роботі.",
+  "actionRetry": "Повторити",
+  "actionCancel": "Скасувати",
+  "actionClose": "Закрити",
+  "actionCopy": "Копіювати",
+  "actionCopied": "Скопійовано",
+  "actionUndo": "Відмінити",
+  "actionDelete": "Видалити",
+  "actionSave": "Зберегти",
+  "actionShowMore": "Показати більше",
+  "actionShowLess": "Згорнути",
+  "actionOpenWebsite": "Відкрити сайт",
+  "noData": "Немає даних",
+  "linkOpenFailed": "Не вдалося відкрити посилання",
+  "searchTitle": "Ausbildung і практика поруч",
+  "searchProfessionLabel": "Бажана вакансія або професія",
+  "searchProfessionHint": "Наприклад, Koch або кухар",
+  "searchProfessionHelper": "Можна залишити порожнім, тоді покажемо все",
+  "searchRecentQuery": "Нещодавній запит",
+  "searchCityLabel": "Місто або PLZ",
+  "searchCityHint": "Hamburg або 20095",
+  "searchCityNotFound": "Місто не знайдено. Перевірте написання або введіть PLZ.",
+  "searchCityError": "Не вдалося завантажити підказки міст.",
+  "searchMyLocation": "Моє місцеперебування",
+  "searchLocating": "Визначаємо місцеперебування…",
+  "searchLocationFailed": "Не вдалося визначити місцеперебування.",
+  "searchRadiusLabel": "Радіус",
+  "radiusKm": "{km} км",
+  "@radiusKm": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "distanceKm": "{distance} км",
+  "@distanceKm": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "searchTypeLabel": "Тип місця",
+  "typeAusbildung": "Ausbildung",
+  "typePraktikum": "Praktikum",
+  "searchIncludeInitiative": "Компанії без вакансій",
+  "searchIncludeInitiativeHint": "Для ініціативної заявки (Initiativbewerbung)",
+  "searchSubmit": "Знайти",
+  "searchNeedCity": "Спочатку оберіть місто",
+  "searchRecentCities": "Нещодавні міста",
+  "searchSubtitle": "Вакансії Bundesagentur für Arbeit та Arbeitnow, а також компанії поруч з OpenStreetMap",
+  "searchProfessionQueryAs": "До запиту піде: {query}",
+  "@searchProfessionQueryAs": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "actionClear": "Очистити",
+  "resultsTitle": "Результати",
+  "resultsAnyProfession": "Усі професії",
+  "resultsCount": "{count, plural, one{{count} компанія} few{{count} компанії} many{{count} компаній} other{{count} компанії}}",
+  "@resultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsNoSearch": "Оберіть місто на вкладці «Пошук», і тут з'являться компанії.",
+  "resultsLoading": "Шукаємо компанії…",
+  "sortLabel": "Сортування",
+  "sortRating": "За рейтингом",
+  "sortDistance": "За відстанню",
+  "sortDate": "За датою",
+  "viewList": "Список",
+  "viewMap": "Мапа",
+  "mapNoCoords": "{count} без координат",
+  "@mapNoCoords": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "initiativeTitle": "Ініціативна заявка",
+  "initiativeHeader": "Ініціативна заявка ({count})",
+  "@initiativeHeader": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "initiativeExplain": "Вакансій зараз немає, але можна надіслати ініціативну заявку.",
+  "initiativeUnmatched": "Не підібрано за професією, показано всі компанії поруч",
+  "initiativeSearching": "Шукаємо компанії поблизу…",
+  "loadMore": "Завантажити ще",
+  "loadMoreFailed": "Не вдалося завантажити ще. Спробуйте знову.",
+  "vacancyCountAusbildung": "{count} Ausbildung",
+  "@vacancyCountAusbildung": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vacancyCountPraktikum": "{count} Praktikum",
+  "@vacancyCountPraktikum": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "emptyResultsTitle": "Нічого не знайдено",
+  "emptyResultsBody": "Збільште радіус або приберіть професію із запиту.",
+  "emptyResultsAction": "Змінити пошук",
+  "searchFailedTitle": "Пошук не вдався",
+  "searchFailedBody": "Жодне джерело не відповіло. Перевірте підключення до інтернету.",
+  "sourceBa": "Bundesagentur für Arbeit",
+  "sourceArbeitnow": "Arbeitnow",
+  "sourceOsm": "OpenStreetMap",
+  "sourceIhk": "IHK Azubi-Stellenmarkt",
+  "sourceAusbildungde": "ausbildung.de",
+  "sourceCareers": "Сайт компанії",
+  "sourceFailedBa": "Вакансії Bundesagentur für Arbeit зараз недоступні.",
+  "sourceFailedArbeitnow": "Вакансії Arbeitnow зараз недоступні.",
+  "sourceFailedOsm": "Компанії без вакансій тимчасово недоступні.",
+  "sourceFailedIhk": "Вакансії IHK Azubi-Stellenmarkt зараз недоступні.",
+  "sourceFailedAusbildungde": "Вакансії ausbildung.de зараз недоступні.",
+  "sourceFailedCareers": "Вакансії з сайту компанії зараз недоступні.",
+  "mapAttribution": "© OpenStreetMap",
+  "mapMissingCoordinates": "{count, plural, one{{count} компанію без координат не показано} few{{count} компанії без координат не показано} many{{count} компаній без координат не показано} other{{count} компанії без координат не показано}}",
+  "@mapMissingCoordinates": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ratingCaption": "Оцінка за відкритими даними",
+  "ratingPreliminary": "попередня",
+  "ratingValue": "{value} з 5",
+  "@ratingValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "ratingWhy": "Чому така оцінка",
+  "ratingFewerData": "Мало даних: враховано лише прозорість і відомість.",
+  "ratingPoints": "{points} з {max}",
+  "@ratingPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ratingNotApplicable": "не враховується",
+  "score_hiring": "Активність найму",
+  "score_pay": "Оплата",
+  "score_perspective": "Перспектива",
+  "score_transparency": "Прозорість",
+  "score_freshness": "Свіжість",
+  "score_known": "Відомість",
+  "companyAbout": "Про компанію",
+  "companyEmployees": "Працівників: {count}",
+  "@companyEmployees": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "companyIndustry": "Галузь",
+  "companyVacancies": "Вакансії ({count})",
+  "@companyVacancies": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companyPros": "Плюси",
+  "companyCons": "Мінуси",
+  "insightCount": "{count} з {total}",
+  "@insightCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "companyContacts": "Контакти",
+  "contactsNone": "Контакти не знайдено",
+  "contactCall": "Зателефонувати",
+  "contactWrite": "Написати",
+  "contactWebsite": "Сайт",
+  "contactSourceVacancy": "з тексту вакансії",
+  "contactSourceOsm": "з OpenStreetMap",
+  "contactSourceWebsite": "із сайту компанії",
+  "contactSourceWikidata": "з Wikidata",
+  "openVacancyBa": "На arbeitsagentur.de",
+  "openVacancy": "Відкрити вакансію",
+  "openVacancyIhk": "На IHK",
+  "openVacancyAusbildungde": "На ausbildung.de",
+  "openVacancyCareers": "На сайті компанії",
+  "openVacancyArbeitnow": "На Arbeitnow",
+  "vacancyAlsoOn": "Також на:",
+  "contactVacancy": "Вакансія",
+  "contactAddress": "Адреса",
+  "actionBack": "Назад",
+  "companyAttributionWikipedia": "Текст: Wikipedia (CC BY-SA 4.0) · дані: Wikidata",
+  "companyAttributionWikidata": "Дані: Wikidata",
+  "vacancyPublished": "Опубліковано {date}",
+  "@vacancyPublished": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "vacancyStart": "Початок: {date}",
+  "@vacancyStart": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "vacancyShowDescription": "Показати опис",
+  "vacancyHideDescription": "Сховати опис",
+  "vacancyOriginalText": "Текст вакансії німецькою, як в оригіналі.",
+  "companyLoadingDetails": "Завантажуємо подробиці…",
+  "companyNotFound": "Компанію не знайдено. Повторіть пошук.",
+  "companyDetailsFailed": "Не вдалося завантажити подробиці. Показано дані зі списку.",
+  "favoriteAdd": "До обраного",
+  "favoriteRemove": "Прибрати з обраного",
+  "favoriteAdded": "Додано до обраного",
+  "favoritesTitle": "Обране",
+  "favoritesEmptyTitle": "Поки що порожньо",
+  "favoritesEmptyBody": "Натисніть ♡ на сторінці компанії, щоб зберегти її тут.",
+  "favoritesRefreshing": "Оновлюємо застарілі дані…",
+  "statusLabel": "Статус",
+  "statusInterested": "Цікаво",
+  "statusApplied": "Надіслано",
+  "statusInterview": "Співбесіда",
+  "statusAccepted": "Прийнято",
+  "statusRejected": "Відмова",
+  "statusChangedOn": "Статус змінено {date}",
+  "@statusChangedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "favoriteNote": "Нотатка",
+  "favoriteNoteHint": "Наприклад, кому ви писали і коли нагадати про себе",
+  "favoriteRemoved": "Видалено з обраного: {name}",
+  "@favoriteRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTitle": "Налаштування",
+  "settingsLanguage": "Мова",
+  "settingsLanguageSystem": "Як у системі",
+  "languageRussian": "Русский",
+  "languageGerman": "Deutsch",
+  "settingsTheme": "Тема",
+  "themeSystem": "Як у системі",
+  "themeLight": "Світла",
+  "themeDark": "Темна",
+  "settingsReduceMotion": "Менше анімацій",
+  "settingsReduceMotionHint": "Залишаються лише короткі згасання",
+  "settingsSourcesTitle": "Джерела пошуку",
+  "settingsSourceNoteScraped": "Зчитує сторінки сайту, може тимчасово не працювати",
+  "settingsSourceLastHint": "Має лишитися принаймні одне джерело вакансій",
+  "settingsSourceOsmNote": "Компанії без вакансій, адреси та контакти",
+  "settingsSourceCareersNote": "Вакансії з сайту компанії, під час відкриття картки",
+  "settingsClearCache": "Очистити кеш",
+  "settingsClearCacheHint": "Обране збережеться",
+  "settingsClearCacheConfirmTitle": "Очистити кеш?",
+  "settingsClearCacheConfirmBody": "Кеш результатів пошуку та дані компаній буде видалено. Обране, збережені пошуки та чернетки листів залишаться.",
+  "settingsCacheCleared": "Кеш очищено",
+  "settingsAbout": "Джерела даних і як рахується рейтинг",
+  "aboutSourcesTitle": "Джерела даних",
+  "aboutRatingTitle": "Як рахується рейтинг",
+  "aboutRatingIntro": "Рейтинг — це не відгуки людей. Він складається з відкритих даних про вакансії та компанію.",
+  "aboutWeight": "Вага",
+  "settingsVersion": "Версія {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCheckUpdates": "Перевірити оновлення",
+  "updateChecking": "Перевіряємо…",
+  "updateAvailableTitle": "Доступна версія {version}",
+  "@updateAvailableTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateChangelog": "Що нового",
+  "updateDownload": "Завантажити",
+  "updateLater": "Пізніше",
+  "updateUpToDate": "У вас остання версія",
+  "updateFailed": "Не вдалося перевірити оновлення. Перевірте підключення до інтернету.",
+  "updateNoAsset": "У цьому релізі немає файлу для вашого пристрою.",
+  "updateOpenPage": "Відкрити сторінку релізу",
+  "errorNetwork": "Немає підключення до інтернету",
+  "errorTimeout": "Сервер не відповів вчасно",
+  "errorGeneric": "Щось пішло не так. Спробуйте ще раз.",
+  "insight_uebernahme": "Übernahme після навчання",
+  "insight_tarif": "Оплата за Tarif",
+  "insight_bonus_pay": "Weihnachtsgeld або 13-та зарплата",
+  "insight_vacation": "28+ днів відпустки",
+  "insight_ticket": "Jobticket або Deutschlandticket",
+  "insight_training": "Навчання та семінари",
+  "insight_canteen": "Їдальня або доплата на харчування",
+  "insight_homeoffice": "Homeoffice",
+  "insight_device": "Ноутбук або планшет від компанії",
+  "insight_pension": "Корпоративна пенсія",
+  "insight_fitness": "Спорт і фітнес",
+  "insight_mentor": "Наставник і зустрічі Azubi",
+  "insight_pay_given": "Оплату вказано",
+  "insight_shifts": "Зміни, вихідні або ночі",
+  "insight_no_pay": "Оплату не вказано",
+  "insight_temp_agency": "Zeitarbeit",
+  "insight_private_agency": "Через посередника",
+  "insight_far": "Далеко від центру пошуку",
+  "insight_no_contact": "Немає контактів",
+  "insight_stale": "Вакансія старша за 60 днів",
+  "osm_craft_bakery": "Пекарня",
+  "osm_shop_bakery": "Пекарня",
+  "osm_craft_confectionery": "Кондитерська",
+  "osm_shop_confectionery": "Кондитерська",
+  "osm_shop_pastry": "Кондитерська",
+  "osm_craft_butcher": "М'ясна крамниця",
+  "osm_shop_butcher": "М'ясна крамниця",
+  "osm_craft_brewery": "Пивоварня",
+  "osm_craft_carpenter": "Столярна майстерня",
+  "osm_craft_electrician": "Електромонтаж",
+  "osm_craft_plumber": "Сантехніка",
+  "osm_craft_hvac": "Опалення та клімат",
+  "osm_craft_painter": "Малярна майстерня",
+  "osm_craft_roofer": "Покрівельні роботи",
+  "osm_craft_tiler": "Плиткові роботи",
+  "osm_craft_metal_construction": "Металоконструкції",
+  "osm_craft_builder": "Будівельна фірма",
+  "osm_craft_gardener": "Озеленення та сади",
+  "osm_craft_glaziery": "Склярська майстерня",
+  "osm_craft_stonemason": "Каменярська майстерня",
+  "osm_craft_dental_technician": "Зуботехнічна лабораторія",
+  "osm_craft_photographer": "Фотостудія",
+  "osm_craft_printer": "Друкарня",
+  "osm_craft_tailor": "Ательє",
+  "osm_craft_jeweller": "Ювелірна майстерня",
+  "osm_craft_yes": "Ремісницька майстерня",
+  "osm_shop_hairdresser": "Перукарня",
+  "osm_shop_beauty": "Салон краси",
+  "osm_shop_optician": "Оптика",
+  "osm_shop_hearing_aids": "Слухові апарати",
+  "osm_shop_medical_supply": "Медтехніка",
+  "osm_shop_car_repair": "Автосервіс",
+  "osm_shop_car": "Автосалон",
+  "osm_shop_bicycle": "Веломагазин",
+  "osm_shop_supermarket": "Супермаркет",
+  "osm_shop_convenience": "Продуктова крамниця",
+  "osm_shop_department_store": "Універмаг",
+  "osm_shop_clothes": "Магазин одягу",
+  "osm_shop_florist": "Квітковий магазин",
+  "osm_shop_books": "Книгарня",
+  "osm_office_it": "IT-компанія",
+  "osm_office_company": "Офіс компанії",
+  "osm_office_lawyer": "Адвокатська контора",
+  "osm_office_notary": "Нотаріус",
+  "osm_office_tax_advisor": "Податковий консультант",
+  "osm_office_insurance": "Страхування",
+  "osm_office_financial": "Фінансові послуги",
+  "osm_office_architect": "Архітектурне бюро",
+  "osm_office_engineer": "Інженерне бюро",
+  "osm_office_estate_agent": "Агентство нерухомості",
+  "osm_office_advertising_agency": "Рекламне агентство",
+  "osm_office_logistics": "Логістика",
+  "osm_office_employment_agency": "Кадрове агентство",
+  "osm_office_government": "Державна установа",
+  "osm_office_yes": "Офіс",
+  "osm_industrial_factory": "Завод",
+  "osm_industrial_warehouse": "Склад",
+  "osm_industrial_yes": "Промислове підприємство",
+  "osm_amenity_restaurant": "Ресторан",
+  "osm_amenity_cafe": "Кафе",
+  "osm_amenity_fast_food": "Фастфуд",
+  "osm_amenity_doctors": "Лікарська практика",
+  "osm_amenity_dentist": "Стоматологія",
+  "osm_amenity_clinic": "Клініка",
+  "osm_amenity_hospital": "Лікарня",
+  "osm_amenity_pharmacy": "Аптека",
+  "osm_amenity_kindergarten": "Дитячий садок",
+  "osm_amenity_nursing_home": "Будинок для літніх людей",
+  "osm_amenity_veterinary": "Ветеринарна клініка",
+  "osm_amenity_bank": "Банк",
+  "osm_healthcare_doctor": "Лікарська практика",
+  "osm_healthcare_dentist": "Стоматологія",
+  "osm_healthcare_clinic": "Клініка",
+  "osm_healthcare_hospital": "Лікарня",
+  "osm_healthcare_pharmacy": "Аптека",
+  "osm_healthcare_physiotherapist": "Фізіотерапія",
+  "osm_healthcare_occupational_therapist": "Ерготерапія",
+  "osm_healthcare_speech_therapist": "Логопедія",
+  "osm_tourism_hotel": "Готель",
+  "osm_tourism_guest_house": "Гостьовий будинок",
+  "updateNotConfigured": "Оновлення поки не налаштовано",
+  "updateNoReleases": "Опублікованих версій поки немає",
+  "updateRateLimited": "GitHub тимчасово обмежив запити. Спробуйте пізніше.",
+  "aboutRule_hiring": "Скільки в компанії вакансій: що більше (до 5), то вищий бал.",
+  "aboutRule_pay": "Чи вказано оплату. Додаткові бали за суму в € або тарифну сітку (Tarif, TVöD, IG Metall).",
+  "aboutRule_perspective": "Чи є в тексті вакансії Übernahme, unbefristet або Übernahmegarantie.",
+  "aboutRule_transparency": "Є сайт, є принаймні один контакт, опис довший за 600 символів.",
+  "aboutRule_freshness": "Найсвіжіша вакансія: до 14 днів — повний бал, до 45 днів — половина.",
+  "aboutRule_known": "Компанію знайдено у Wikidata.",
+  "aboutRatingNoVacancies": "Для компаній без вакансій враховуються лише прозорість і відомість, підсумок перераховується до 100.",
+  "aboutRatingPreliminary": "Попередня оцінка рахується за даними списку. Уточнена з'являється після відкриття картки.",
+  "aboutSourcesIntro": "Застосунок звертається до інтернету лише за вашою дією: під час пошуку, відкриття картки та перевірки оновлень.",
+  "aboutSrcBa": "Bundesagentur für Arbeit — основні вакансії Ausbildung і Praktikum.",
+  "aboutSrcArbeitnow": "Arbeitnow — додаткові вакансії.",
+  "aboutSrcOsm": "OpenStreetMap — компанії без вакансій: адреси та контакти.",
+  "aboutSrcPhoton": "Photon — підказки міст і координати.",
+  "aboutSrcWikidata": "Wikidata і Wikipedia — чим займається компанія.",
+  "aboutSrcWebsite": "Сайти компаній — контакти з розділів Impressum і Kontakt.",
+  "aboutSrcIhk": "IHK Azubi-Stellenmarkt — вакансії Ausbildung і Praktikum від торгово-промислових палат (зчитуються зі сторінок сайту).",
+  "aboutSrcAusbildungde": "ausbildung.de — додаткові вакансії Ausbildung (зчитуються зі сторінок сайту).",
+  "aboutSrcCareers": "Кар'єрні сторінки компаній — вакансії з сайту компанії під час відкриття картки.",
+  "aboutNoAi": "Жодного ШІ й особистих ключів API: рейтинг рахується за фіксованими правилами.",
+  "filterTitle": "Фільтри",
+  "filterStartLabel": "Початок навчання",
+  "filterStartAny": "Будь-який",
+  "filterSchoolLabel": "Мій атестат",
+  "filterSchoolAny": "Не важливо",
+  "filterHint": "Вакансії без цих даних не приховуються",
+  "savedSave": "Зберегти пошук",
+  "savedSaved": "Збережено",
+  "savedRemoveTooltip": "Видалити зі збережених",
+  "savedListTitle": "Збережені пошуки",
+  "savedLastRun": "Останній запуск: {date}",
+  "@savedLastRun": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "savedNeverRun": "Ще не запускався",
+  "savedRemove": "Видалити",
+  "savedNewCount": "{count, plural, one{{count} нова} few{{count} нові} many{{count} нових} other{{count} нових}}",
+  "@savedNewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "savedNewBadge": "нове",
+  "profAbout": "Про професію",
+  "profDuration": "Тривалість навчання",
+  "profKind": "Форма навчання",
+  "profWhat": "Чим займаються в цій професії",
+  "profRequirements": "Вимоги для вступу",
+  "profSchool": "Яку освіту мають початківці",
+  "profPay": "Оплата під час навчання (Німеччина)",
+  "profPayState": "Оплата під час навчання ({state})",
+  "@profPayState": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "profGermanTexts": "Тексти німецькою — так їх публікує BERUFENET (Bundesagentur für Arbeit).",
+  "profOpenBerufenet": "BERUFENET",
+  "profNoInfo": "У BERUFENET немає відомостей про професію «{name}».",
+  "@profNoInfo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profFailed": "Не вдалося завантажити відомості про професію",
+  "profLoading": "Завантаження відомостей про професію",
+  "letterTitle": "Anschreiben",
+  "letterKindAusbildung": "Ausbildung",
+  "letterKindPraktikum": "Praktikum",
+  "letterKindInitiativ": "Initiativbewerbung",
+  "letterHint": "Лист німецькою. Замініть текст у [дужках] своїми словами — чернетка зберігається для цієї компанії.",
+  "letterVacancy": "Вакансія",
+  "letterNoVacancy": "Без вакансії",
+  "letterReplaceTitle": "Замінити текст?",
+  "letterReplaceBody": "Ваші правки в листі буде втрачено.",
+  "letterReplace": "Замінити",
+  "letterReset": "Заново із шаблону",
+  "letterNoSender": "Вкажіть свої дані — ім'я та адреса підставляться в лист.",
+  "letterSenderTitle": "Мої дані для листів",
+  "letterSenderHint": "Зберігаються лише на цьому пристрої та підставляються в Anschreiben.",
+  "letterSenderName": "Ім'я та прізвище",
+  "letterSenderStreet": "Вулиця та будинок",
+  "letterSenderPlzCity": "Індекс і місто",
+  "letterSenderPhone": "Телефон",
+  "letterSenderEmail": "E-mail",
+  "letterSenderEmpty": "Не заповнено",
+  "shareAction": "Поділитися",
+  "shareFooter": "Знайдено в Jobstellen",
+  "shareCopied": "Поділитися не вдалося — текст скопійовано",
+  "savedSavedSnack": "Пошук збережено",
+  "savedRemovedSnack": "Пошук видалено зі збережених",
+  "typeDualesStudium": "Duales Studium",
+  "typeAll": "Усі типи",
+  "searchTypeHint": "Можна обрати кілька.",
+  "vacancyCountDual": "{count} Duales Studium",
+  "@vacancyCountDual": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "languageEnglish": "English",
+  "languageUkrainian": "Українська",
+  "hideAction": "Приховати",
+  "hiddenTitle": "Приховані компанії",
+  "hiddenCount": "{count, plural, =0{Немає прихованих} one{{count} компанія} few{{count} компанії} other{{count} компаній}}",
+  "@hiddenCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hiddenEmpty": "Прихованих компаній немає. Приховати компанію можна кнопкою «Приховати» на її сторінці або довгим натисканням на картку в результатах.",
+  "hiddenHint": "Ці компанії не показуються в результатах пошуку.",
+  "hiddenSince": "Прихована {date}",
+  "@hiddenSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "hiddenShowAgain": "Показати",
+  "hiddenDone": "«{name}» приховано",
+  "@hiddenDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hiddenRestored": "«{name}» знову показується",
+  "@hiddenRestored": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hiddenInResults": "Приховано компаній: {count}",
+  "@hiddenInResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commuteTitle": "Дорога",
+  "commuteLoading": "Шукаю маршрут…",
+  "commuteNoOrigin": "Вкажіть свою адресу в «Мої дані для листів» у налаштуваннях — тоді порахую дорогу.",
+  "commuteFailed": "Не вдалося розрахувати маршрут.",
+  "commuteNone": "Поїздок громадським транспортом не знайдено.",
+  "commuteMinutes": "{minutes} хв",
+  "@commuteMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "commuteHours": "{hours} год {minutes} хв",
+  "@commuteHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "commuteWalk": "{duration} пішки",
+  "@commuteWalk": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "commuteDirect": "без пересадок",
+  "commuteTransfers": "{count, plural, one{{count} пересадка} few{{count} пересадки} other{{count} пересадок}}",
+  "@commuteTransfers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commuteFromHome": "Від вашої адреси: {address}",
+  "@commuteFromHome": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "commuteFromCenter": "Від центру пошуку ({city}). Для точного розрахунку вкажіть свою адресу в налаштуваннях.",
+  "@commuteFromCenter": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "commuteArrival": "Прибуття до 8:00 найближчого робочого дня · Transitous",
+  "commuteOpenRoute": "Маршрут на карті",
+  "aboutSrcTransit": "Transitous — час у дорозі громадським транспортом; передаються лише координати початку й кінця поїздки."
+}

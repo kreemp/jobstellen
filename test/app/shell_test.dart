@@ -260,11 +260,33 @@ void main() {
       );
     }
 
-    testWidgets('German UI when system locale is English', (tester) async {
+    testWidgets('English UI when system locale is English', (tester) async {
       await pumpApp(
         tester,
         size: const Size(1000, 800),
         system: const Locale('en'),
+      );
+      expect(find.text('Search'), findsWidgets);
+      expect(find.text('Settings'), findsWidgets);
+    });
+
+    testWidgets('Ukrainian UI when system locale is Ukrainian', (tester) async {
+      await pumpApp(
+        tester,
+        size: const Size(1000, 800),
+        system: const Locale('uk', 'UA'),
+      );
+      expect(find.text('Пошук'), findsWidgets);
+      expect(find.text('Налаштування'), findsWidgets);
+    });
+
+    testWidgets('German UI when the system language is not supported', (
+      tester,
+    ) async {
+      await pumpApp(
+        tester,
+        size: const Size(1000, 800),
+        system: const Locale('fr'),
       );
       expect(find.text('Suche'), findsWidgets);
       expect(find.text('Favoriten'), findsWidgets);
@@ -286,31 +308,38 @@ void main() {
   });
 
   group('l10n', () {
-    test('every key in app_ru.arb exists in app_de.arb', () {
-      final ru = readArb('app_ru.arb').keys.where((k) => !k.startsWith('@'));
-      final de = readArb('app_de.arb').keys.where((k) => !k.startsWith('@'));
-      expect(
-        de.toSet().containsAll(ru),
-        isTrue,
-        reason: 'missing in de: ${ru.toSet().difference(de.toSet())}',
-      );
-      expect(
-        ru.toSet().containsAll(de),
-        isTrue,
-        reason: 'missing in ru: ${de.toSet().difference(ru.toSet())}',
-      );
-    });
+    for (final lang in ['de', 'en', 'uk']) {
+      test('app_ru.arb and app_$lang.arb have the same keys', () {
+        final ru = readArb('app_ru.arb').keys.where((k) => !k.startsWith('@'));
+        final other = readArb('app_$lang.arb').keys
+            .where((k) => !k.startsWith('@'));
+        expect(
+          other.toSet().containsAll(ru),
+          isTrue,
+          reason: 'missing in $lang: ${ru.toSet().difference(other.toSet())}',
+        );
+        expect(
+          ru.toSet().containsAll(other),
+          isTrue,
+          reason: 'missing in ru: ${other.toSet().difference(ru.toSet())}',
+        );
+      });
+    }
 
-    test('ARB placeholders match between ru and de', () {
+    test('ARB placeholders match between ru and de, en, uk', () {
       final ru = readArb('app_ru.arb');
-      final de = readArb('app_de.arb');
+      final others = {
+        for (final lang in ['de', 'en', 'uk']) lang: readArb('app_$lang.arb'),
+      };
       for (final key in ru.keys.where((k) => !k.startsWith('@'))) {
         final used = placeholdersOf(ru[key] as String);
-        expect(
-          placeholdersOf(de[key] as String),
-          used,
-          reason: 'placeholders of $key',
-        );
+        for (final MapEntry(key: lang, value: arb) in others.entries) {
+          expect(
+            placeholdersOf(arb[key] as String),
+            used,
+            reason: 'placeholders of $key in $lang',
+          );
+        }
         final declared =
             ((ru['@$key'] as Map<String, dynamic>?)?['placeholders']
                     as Map<String, dynamic>?)
@@ -324,9 +353,11 @@ void main() {
     test('labels exist for every insight key and score component', () async {
       final ru = await AppLocalizations.delegate.load(const Locale('ru'));
       final de = await AppLocalizations.delegate.load(const Locale('de'));
+      final en = await AppLocalizations.delegate.load(const Locale('en'));
+      final uk = await AppLocalizations.delegate.load(const Locale('uk'));
       final ruleKeys = insightRules.map((r) => r.key).toSet();
       expect(allInsightKeys.toSet().containsAll(ruleKeys), isTrue);
-      for (final l in [ru, de]) {
+      for (final l in [ru, de, en, uk]) {
         for (final k in allInsightKeys) {
           expect(insightLabel(l, k), isNot(k), reason: 'insight $k');
         }

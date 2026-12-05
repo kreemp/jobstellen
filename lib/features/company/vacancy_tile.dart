@@ -256,8 +256,8 @@ class _Description extends StatelessWidget {
   }
 }
 
-/// "● Ausbildung" / "● Praktikum": blue dot for Ausbildung, amber for
-/// Praktikum.
+/// "● Ausbildung" / "● Praktikum" / "● Duales Studium": blue dot for
+/// Ausbildung, amber for Praktikum, green for Duales Studium.
 class _TypeTag extends StatelessWidget {
   const _TypeTag({required this.type});
 
@@ -266,9 +266,11 @@ class _TypeTag extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final dot = type == VacancyType.ausbildung
-        ? c.primary
-        : context.palette.amber;
+    final dot = switch (type) {
+      VacancyType.ausbildung => c.primary,
+      VacancyType.praktikum => context.palette.amber,
+      VacancyType.dualesStudium => context.palette.positive,
+    };
     return DecoratedBox(
       decoration: BoxDecoration(
         color: c.surfaceContainer,

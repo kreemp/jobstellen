@@ -125,9 +125,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get typePraktikum => 'Praktikum';
 
   @override
-  String get typeBoth => 'Beides';
-
-  @override
   String get searchIncludeInitiative => 'Firmen ohne Stellenangebote';
 
   @override
@@ -1234,4 +1231,146 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get savedRemovedSnack => 'Suche aus den gespeicherten entfernt';
+
+  @override
+  String get typeDualesStudium => 'Duales Studium';
+
+  @override
+  String get typeAll => 'Alle Arten';
+
+  @override
+  String get searchTypeHint => 'Mehrfachauswahl möglich.';
+
+  @override
+  String vacancyCountDual(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count duale Studienplätze',
+      one: '$count duales Studium',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageUkrainian => 'Українська';
+
+  @override
+  String get hideAction => 'Ausblenden';
+
+  @override
+  String get hiddenTitle => 'Ausgeblendete Firmen';
+
+  @override
+  String hiddenCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Firmen',
+      one: '$count Firma',
+      zero: 'Noch keine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hiddenEmpty =>
+      'Keine ausgeblendeten Firmen. Ausblenden geht mit „Ausblenden“ auf der Firmenseite oder durch langes Drücken auf eine Karte in den Ergebnissen.';
+
+  @override
+  String get hiddenHint =>
+      'Diese Firmen erscheinen nicht in den Suchergebnissen.';
+
+  @override
+  String hiddenSince(String date) {
+    return 'Ausgeblendet am $date';
+  }
+
+  @override
+  String get hiddenShowAgain => 'Wieder anzeigen';
+
+  @override
+  String hiddenDone(String name) {
+    return '„$name“ ausgeblendet';
+  }
+
+  @override
+  String hiddenRestored(String name) {
+    return '„$name“ wird wieder angezeigt';
+  }
+
+  @override
+  String hiddenInResults(int count) {
+    return 'Ausgeblendete Firmen: $count';
+  }
+
+  @override
+  String get commuteTitle => 'Anfahrt';
+
+  @override
+  String get commuteLoading => 'Verbindung wird gesucht…';
+
+  @override
+  String get commuteNoOrigin =>
+      'Tragen Sie Ihre Adresse unter „Meine Daten für Anschreiben“ in den Einstellungen ein, dann wird die Anfahrt berechnet.';
+
+  @override
+  String get commuteFailed => 'Die Verbindung konnte nicht berechnet werden.';
+
+  @override
+  String get commuteNone =>
+      'Keine Verbindung mit öffentlichen Verkehrsmitteln gefunden.';
+
+  @override
+  String commuteMinutes(int minutes) {
+    return '$minutes Min.';
+  }
+
+  @override
+  String commuteHours(int hours, String minutes) {
+    return '$hours Std. $minutes Min.';
+  }
+
+  @override
+  String commuteWalk(String duration) {
+    return '$duration zu Fuß';
+  }
+
+  @override
+  String get commuteDirect => 'ohne Umstieg';
+
+  @override
+  String commuteTransfers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Umstiege',
+      one: '$count Umstieg',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String commuteFromHome(String address) {
+    return 'Ab Ihrer Adresse: $address';
+  }
+
+  @override
+  String commuteFromCenter(String city) {
+    return 'Ab dem Suchmittelpunkt ($city). Für eine genaue Anfahrt Ihre Adresse in den Einstellungen eintragen.';
+  }
+
+  @override
+  String get commuteArrival =>
+      'Ankunft bis 8:00 Uhr am nächsten Werktag · Transitous';
+
+  @override
+  String get commuteOpenRoute => 'Route in Karten';
+
+  @override
+  String get aboutSrcTransit =>
+      'Transitous — Fahrzeit mit öffentlichen Verkehrsmitteln; übermittelt werden nur Start- und Zielkoordinaten.';
 }

@@ -18,6 +18,7 @@ import 'package:jobstellen/app/router.dart';
 import 'package:jobstellen/app/theme.dart';
 import 'package:jobstellen/data/providers.dart';
 import 'package:jobstellen/domain/models.dart';
+import 'package:jobstellen/features/company/commute.dart';
 import 'package:jobstellen/features/company/contacts_section.dart';
 import 'package:jobstellen/features/company/links.dart';
 import 'package:jobstellen/features/company/score_breakdown.dart';
@@ -25,6 +26,7 @@ import 'package:jobstellen/features/company/share.dart';
 import 'package:jobstellen/features/company/vacancy_tile.dart';
 import 'package:jobstellen/features/favorites/favorites_repository.dart';
 import 'package:jobstellen/features/favorites/favorites_screen.dart';
+import 'package:jobstellen/features/hidden/hidden_screen.dart';
 import 'package:jobstellen/features/letter/letter_screen.dart';
 import 'package:jobstellen/features/results/company_card.dart';
 import 'package:jobstellen/features/results/skeleton.dart';
@@ -88,12 +90,24 @@ class _CompanyScreenState extends ConsumerState<CompanyScreen> {
   void initState() {
     super.initState();
     // A saved company keeps the refined copy, so Favorites does not show the
-    // preliminary one for another day. No-op when it is not saved.
-    ref.listenManual(companyProvider(widget.id), (_, next) {
+    // preliminary one for another day. No-op when it is not saved. The page
+    // may show it narrowed by the search filters: Favorites gets the cached
+    // copy with every vacancy.
+    ref.listenManual(companyProvider(widget.id), (_, next) async {
       final refined = next.value;
-      if (refined != null) {
-        ref.read(favoritesProvider.notifier).updateCompany(refined);
+      if (refined == null) return;
+      final favorites = ref.read(favoritesProvider.notifier);
+      // The service exists whenever a refine ran; never start it from here.
+      final service = ref.read(searchServiceProvider.exists)
+          ? ref.read(searchServiceProvider).value
+          : null;
+      Company? full;
+      try {
+        full = await service?.cachedCompany(refined.id);
+      } catch (_) {
+        full = null;
       }
+      await favorites.updateCompany(full ?? refined);
     }, fireImmediately: true);
   }
 
@@ -211,6 +225,11 @@ class _CompanyScreenState extends ConsumerState<CompanyScreen> {
           vacancyUrl: vacancyUrl,
         ),
       ),
+      if (company.lat case final lat?)
+        if (company.lon case final lon?) ...[
+          _SectionTitle(l.commuteTitle),
+          CommuteCard(lat: lat, lon: lon),
+        ],
     ];
   }
 }
@@ -340,14 +359,14 @@ class _Header extends ConsumerWidget {
   }
 }
 
-/// "Anschreiben" and "Поделиться" under the header.
-class _Actions extends StatelessWidget {
+/// "Anschreiben", "Поделиться" and "Скрыть" under the header.
+class _Actions extends ConsumerWidget {
   const _Actions({required this.company});
 
   final Company company;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     return Padding(
       padding: const EdgeInsets.only(top: AppTokens.spaceLg),
@@ -370,6 +389,15 @@ class _Actions extends StatelessWidget {
             ),
             icon: const Icon(Icons.share_outlined, size: 18),
             label: Text(l.shareAction),
+          ),
+          TextButton.icon(
+            key: const Key('company.hide'),
+            onPressed: () async {
+              await hideCompanyWithUndo(context, ref, company);
+              if (context.mounted && context.canPop()) context.pop();
+            },
+            icon: const Icon(Icons.visibility_off_outlined, size: 18),
+            label: Text(l.hideAction),
           ),
         ],
       ),

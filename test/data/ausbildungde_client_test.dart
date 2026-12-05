@@ -132,7 +132,7 @@ void main() {
     String? keyword = 'Koch',
     CityPoint city = _hamburg,
     int radiusKm = 25,
-    TypeFilter types = TypeFilter.both,
+    Set<VacancyType> types = kAllVacancyTypes,
   }) =>
       c.search(keyword: keyword, city: city, radiusKm: radiusKm, types: types);
 
@@ -190,10 +190,10 @@ void main() {
           '>Ausbildung Koch 2027 (m/w/d)<',
           '>Duales Studium Hotelmanagement mit Praktikum<',
         );
-    Future<List<Vacancy>> run(TypeFilter types) =>
+    Future<List<Vacancy>> run(Set<VacancyType> types) =>
         search(make(_FakeAdapter(clock, pages: {1: page})), types: types);
 
-    final both = await run(TypeFilter.both);
+    final both = await run(kAllVacancyTypes);
     // "Koch (m/w/d)" says neither: skipped
     expect(both, hasLength(6));
     expect(both.map((v) => v.title), isNot(contains('Koch (m/w/d)')));
@@ -207,15 +207,15 @@ void main() {
             (v) => v.title == 'Duales Studium Hotelmanagement mit Praktikum',
           )
           .type,
-      VacancyType.ausbildung,
+      VacancyType.dualesStudium,
     );
 
-    final onlyPraktikum = await run(TypeFilter.praktikum);
+    final onlyPraktikum = await run({VacancyType.praktikum});
     expect(onlyPraktikum.map((v) => v.title), [
       'Schülerpraktikum in der Küche (m/w/d)',
     ]);
-    final onlyAusbildung = await run(TypeFilter.ausbildung);
-    expect(onlyAusbildung, hasLength(5));
+    final onlyAusbildung = await run({VacancyType.ausbildung});
+    expect(onlyAusbildung, hasLength(4));
     expect(onlyAusbildung.map((v) => v.type).toSet(), {VacancyType.ausbildung});
   });
 
@@ -313,7 +313,7 @@ void main() {
     expect(again.first.startDate, first.first.startDate);
 
     // other types, radius or PLZ: a new request
-    await search(client, types: TypeFilter.ausbildung);
+    await search(client, types: {VacancyType.ausbildung});
     await search(client, radiusKm: 50);
     await search(client, city: _hamburg.copyWith(plz: '20095'));
     expect(a.requests, hasLength(4));
